@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KINO.NET — Onlayn Kinolar va Seriallar</title>
+    <style>
+        :root {
+            --bg-main: #12151c;
+            --bg-card: #191e28;
+            --bg-panel: #161a23;
+            --border-color: #29303e;
+            --accent: #18b85c;
+            --accent-hover: #149c4d;
+            --telegram: #229ed9;
+            --telegram-hover: #1b86b8;
+            --danger: #e53935;
+            --text-main: #e8edf5;
+            --text-muted: #8f99ab;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* HEADER */
+        header {
+            background: #0f1218;
+            border-bottom: 1px solid var(--border-color);
+            padding: 13px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            padding: 8px 13px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        /* DROPDOWN MENU (JANR / YIL / MAMLAKAT) */
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #181d27;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+            z-index: 200;
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        .dropdown-menu.genres-menu {
+            width: 460px;
+            display: none;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+        }
+
+        .dropdown-menu.years-menu {
+            width: 240px;
+            display: none;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+        }
+
+        .dropdown-menu.countries-menu {
+            width: 480px;
+            display: none;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+        }
+
+        .nav-dropdown:hover .dropdown-menu,
+        .nav-dropdown.open .dropdown-menu {
+            display: grid;
+        }
+
+        .dropdown-item {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dropdown-item:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .dropdown-menu.genres-menu,
+            .dropdown-menu.countries-menu {
+                width: 300px;
+                grid-template-columns: repeat(2, 1fr);
+                left: auto;
+                right: 0;
+            }
+            .dropdown-menu.years-menu {
+                left: auto;
+                right: 0;
+            }
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1280px;
+            margin: 22px auto 40px;
+            padding: 0 20px;
+        }
+
+        /* AUTH & SEARCH BAR */
+        .top-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .auth-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-auth {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-auth:hover {
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .btn-auth.primary {
+            background: #222938;
+        }
+
+        .user-badge {
+            background: rgba(24, 184, 92, 0.16);
+            border: 1px solid var(--accent);
+            color: #7ef0ae;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 240px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .btn-add {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .btn-add:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-telegram {
+            background: var(--telegram);
+            color: #fff;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+            width: 100%;
+        }
+
+        .btn-telegram:hover {
+            background: var(--telegram-hover);
+        }
+
+        .btn-reset {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .btn-reset:hover {
+            color: #fff;
+            border-color: #556178;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            padding-left: 12px;
+            border-left: 4px solid var(--accent);
+        }
+
+        /* PREMIERE HERO BANNER */
+        .hero-banner {
+            position: relative;
+            height: 410px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+            background: #171c26;
+        }
+
+        .hero-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.62);
+            display: block;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(12, 15, 21, 0.94) 0%, rgba(12, 15, 21, 0.65) 55%, rgba(12, 15, 21, 0.2) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 32px;
+        }
+
+        .hero-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .hero-tag {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .hero-tag.green {
+            background: var(--accent);
+        }
+
+        .hero-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            max-width: 650px;
+        }
+
+        .hero-desc {
+            font-size: 14px;
+            color: #d6dde8;
+            max-width: 560px;
+            margin-bottom: 18px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-watch {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-watch:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-hero-edit {
+            background: rgba(24, 29, 39, 0.85);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 11px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-hero-edit:hover {
+            border-color: var(--accent);
+            background: #222938;
+        }
+
+        .hero-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(15, 18, 24, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-arrow:hover {
+            background: var(--accent);
+        }
+
+        .hero-arrow.prev { left: 14px; }
+        .hero-arrow.next { right: 14px; }
+
+        /* MOVIES GRID */
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 18px;
+        }
+
+        .movie-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            display: block;
+            background: #222834;
+        }
+
+        .badge-type {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(24, 184, 92, 0.92);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 5px;
+            text-transform: uppercase;
+        }
+
+        .badge-year {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(15, 18, 24, 0.85);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
+        .movie-info {
+            padding: 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .movie-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .movie-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .btn-edit {
+            flex: 1;
+            background: #232a38;
+            border: 1px solid #353f52;
+            color: #e8edf5;
+            padding: 6px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.18s;
+        }
+
+        .btn-edit:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .btn-delete {
+            background: rgba(229, 57, 53, 0.14);
+            border: 1px solid rgba(229, 57, 53, 0.45);
+            color: #ff8a80;
+            padding: 6px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.18s;
+        }
+
+        .btn-delete:hover {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #fff;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 999;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal.open {
+            display: block;
+        }
+
+        .modal-content {
+            max-width: 1100px;
+            margin: 20px auto;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: #10141b;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-header h2 {
+            font-size: 18px;
+        }
+
+        .close-btn {
+            background: #2b3240;
+            border: none;
+            color: #fff;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            background: var(--danger);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .details-top {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .details-poster {
+            width: 200px;
+            height: 290px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .details-info {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .details-info p {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .details-info span {
+            color: var(--text-muted);
+            font-weight: 600;
+            display: inline-block;
+            width: 110px;
+        }
+
+        /* VIDEO PLAYER */
+        .player-box {
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            margin-bottom: 18px;
+        }
+
+        .player-box video, .player-box iframe {
+            width: 100%;
+            height: 480px;
+            display: block;
+            border: none;
+        }
+
+        /* UZMOVI USLUBIDAGI 12 USTUNLI QISMLAR PANJARASI */
+        .episodes-section {
+            background: #12151c;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .episodes-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .episodes-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 8px;
+        }
+
+        @media (max-width: 1024px) {
+            .episodes-grid { grid-template-columns: repeat(8, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .episodes-grid { grid-template-columns: repeat(5, 1fr); }
+            .player-box video, .player-box iframe { height: 260px; }
+            .hero-banner { height: 340px; }
+            .hero-title { font-size: 24px; }
+        }
+
+        @media (max-width: 480px) {
+            .episodes-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .ep-grid-btn {
+            background: #1f242e;
+            border: 1px solid #323a4a;
+            color: #d7dee9;
+            padding: 11px 6px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.18s ease;
+        }
+
+        .ep-grid-btn:hover {
+            background: #2b3342;
+            border-color: #4c5870;
+            color: #fff;
+        }
+
+        .ep-grid-btn.active {
+            background: #283142;
+            border-color: var(--accent);
+            color: #ffffff;
+            box-shadow: 0 0 0 1px var(--accent);
+        }
+
+        /* AUTH TABS (TELEGRAM / EMAIL) */
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 16px;
+            background: #11151d;
+            padding: 6px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .auth-tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 9px 10px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .auth-tab-btn.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .auth-tab-btn.tg.active {
+            background: var(--telegram);
+            color: #fff;
+        }
+
+        .auth-divider {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 12px 0;
+        }
+
+        /* FORM */
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 5px;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 560px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="#" class="logo">KINO<span>.NET</span></a>
+        <nav class="nav-links">
+            <button type="button" class="nav-btn active" id="nav-all" onclick="filterCategory('all', this)">Bosh sahifa</button>
+            <button type="button" class="nav-btn" id="nav-kino" onclick="filterCategory('kino', this)">Kinolar</button>
+            <button type="button" class="nav-btn" id="nav-serial" onclick="filterCategory('serial', this)">Seriallar</button>
+
+            <div class="nav-dropdown" id="dropGenre">
+                <button type="button" class="nav-btn" onclick="toggleDropdown('dropGenre', event)">Janr ▾</button>
+                <div class="dropdown-menu genres-menu" id="genreList"></div>
+            </div>
+
+            <div class="nav-dropdown" id="dropYear">
+                <button type="button" class="nav-btn" onclick="toggleDropdown('dropYear', event)">Yil ▾</button>
+                <div class="dropdown-menu years-menu" id="yearList"></div>
+            </div>
+
+            <div class="nav-dropdown" id="dropCountry">
+                <button type="button" class="nav-btn" onclick="toggleDropdown('dropCountry', event)">Mamlakat ▾</button>
+                <div class="dropdown-menu countries-menu" id="countryList"></div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="top-bar">
+        <div class="auth-group" id="authBox">
+            <button type="button" class="btn-auth primary" onclick="openAuthModal('login', 'email')">Kirish</button>
+            <button type="button" class="btn-auth" onclick="openAuthModal('register', 'telegram')">Ro'yxatdan o'tish</button>
+        </div>
+        <input type="text" id="searchInput" class="search-input" placeholder="Kino nomi, janri yoki yili bo‘yicha qidiring..." oninput="renderMovies()" />
+    </div>
+
+    <div class="toolbar">
+        <button type="button" class="btn-add" onclick="openAddModal()">+ Kino / Serial qo‘shish</button>
+        <button type="button" class="btn-reset" onclick="resetAllFilters()">Filtrni tozalash</button>
+    </div>
+
+    <!-- PREMYERALAR BANNERI -->
+    <h2 class="section-title">Premyeralar</h2>
+    <div class="hero-banner" id="heroBanner">
+        <img id="heroBg" class="hero-bg" src="tungi.webp" alt="Premyera" />
+        <button type="button" class="hero-arrow prev" onclick="prevHero()">‹</button>
+        <button type="button" class="hero-arrow next" onclick="nextHero()">›</button>
+        <div class="hero-overlay">
+            <div class="hero-tags">
+                <span class="hero-tag green" id="heroType">SERIAL</span>
+                <span class="hero-tag" id="heroGenre">Fantastika</span>
+                <span class="hero-tag" id="heroYear">2011</span>
+            </div>
+            <h1 class="hero-title" id="heroTitle">Tungi Bo'rilar (O'smir bo'ri)</h1>
+            <p class="hero-desc" id="heroDesc"></p>
+            <div class="hero-actions">
+                <button type="button" class="btn-watch" onclick="openCurrentHero()">▶ Tomosha qilish</button>
+                <button type="button" class="btn-hero-edit" onclick="openEditModal(heroIndex)">✎ Tahrirlash</button>
+                <button type="button" class="btn-delete" style="padding:11px 14px;" onclick="deleteMovie(heroIndex)">🗑 O‘chirish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FILMLAR VA SERIALLAR RO'YXATI -->
+    <h2 class="section-title" id="sectionTitle">Barcha kinolar va seriallar</h2>
+    <div class="movies-grid" id="moviesGrid"></div>
+</main>
+
+<!-- 1. BATAFSIL FILM + VIDEO PLEER OYNASI -->
+<div class="modal" id="movieModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="dHeaderTitle">Film nomi</h2>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button type="button" class="btn-edit" style="padding:7px 12px;" onclick="editFromDetails()">✎ Tahrirlash</button>
+                <button type="button" class="btn-delete" style="padding:7px 12px;" onclick="deleteFromDetails()">🗑 O‘chirish</button>
+                <button type="button" class="close-btn" onclick="closeMovieModal()">✕</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="details-top">
+                <img id="dPoster" class="details-poster" src="" alt="" />
+                <div class="details-info">
+                    <p><span>Nomi:</span> <strong id="dTitle"></strong></p>
+                    <p><span>Turi:</span> <strong id="dType"></strong></p>
+                    <p><span>Janr:</span> <strong id="dGenre"></strong></p>
+                    <p><span>Mamlakat:</span> <strong id="dCountry"></strong></p>
+                    <p><span>Yil:</span> <strong id="dYear"></strong></p>
+                    <p><span>Til:</span> <strong id="dLang"></strong></p>
+                    <p><span>Tavsif:</span> <span id="dDesc" style="width:auto; color:#cbd5e1; font-weight:400;"></span></p>
+                </div>
+            </div>
+
+            <div class="player-box" id="playerContainer"></div>
+
+            <div class="episodes-section" id="episodesSection">
+                <div class="episodes-header">
+                    <span>Qismni tanlang:</span>
+                    <span id="currentEpLabel">1-qism</span>
+                </div>
+                <div class="episodes-grid" id="episodesGrid"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. KINO / SERIAL QO'SHISH VA TAHRIRLASH OYNASI -->
+<div class="modal" id="addModal">
+    <div class="modal-content" style="max-width: 650px;">
+        <div class="modal-header">
+            <h2 id="formModalTitle">Yangi Kino yoki Serial qo‘shish</h2>
+            <button type="button" class="close-btn" onclick="closeAddModal()">✕</button>
+        </div>
+        <div class="modal-body">
+            <form id="addForm" onsubmit="saveNewMovie(event)">
+                <input type="hidden" id="editIndex" value="-1" />
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nomi *</label>
+                        <input type="text" id="fTitle" required placeholder="Masalan: Tungi Bo'rilar" />
+                    </div>
+                    <div class="form-group">
+                        <label>Turi *</label>
+                        <select id="fType">
+                            <option value="serial">Serial</option>
+                            <option value="kino">Kino</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Janr</label>
+                        <input type="text" id="fGenre" placeholder="Fantastika, Jangari" />
+                    </div>
+                    <div class="form-group">
+                        <label>Yil</label>
+                        <input type="number" id="fYear" value="2026" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Mamlakat</label>
+                        <input type="text" id="fCountry" value="AQSH" />
+                    </div>
+                    <div class="form-group">
+                        <label>Poster rasmi (fayl nomi yoki URL)</label>
+                        <input type="text" id="fPoster" placeholder="tungi.webp" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Qismlar (har qatorga bitta qism: masalan `Tungi_Borilar_1_1.mp4` yoki `1-qism | Tungi_Borilar_1_1.mp4`)</label>
+                    <textarea id="fEpisodes" rows="4" placeholder="Tungi_Borilar_1_1.mp4&#10;Tungi_Borilar_1_2.mp4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Tavsif</label>
+                    <textarea id="fDesc" rows="2" placeholder="Film haqida qisqacha ma'lumot..."></textarea>
+                </div>
+                <button type="submit" class="btn-add" style="width: 100%;" id="formSubmitBtn">Saqlash</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- 3. KIRISH / RO'YXATDAN O'TISH OYNASI (TELEGRAM VA EMAIL) -->
+<div class="modal" id="authModal">
+    <div class="modal-content" style="max-width: 460px;">
+        <div class="modal-header">
+            <h2 id="authModalTitle">Ro'yxatdan o'tish</h2>
+            <button type="button" class="close-btn" onclick="closeAuthModal()">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab-btn tg active" id="tabTelegram" onclick="switchAuthMethod('telegram')">✈ Telegram orqali</button>
+                <button type="button" class="auth-tab-btn" id="tabEmail" onclick="switchAuthMethod('email')">✉ Email orqali</button>
+            </div>
+
+            <form id="authForm" onsubmit="submitAuth(event)">
+                <input type="hidden" id="authMode" value="register" />
+                <input type="hidden" id="authMethod" value="telegram" />
+
+                <div class="form-group" id="authNameGroup">
+                    <label>Ismingiz *</label>
+                    <input type="text" id="authName" required placeholder="Masalan: Jasurbek" />
+                </div>
+
+                <!-- TELEGRAM MAYDONLARI -->
+                <div id="telegramFields">
+                    <div class="form-group">
+                        <label>Telegram @username yoki telefon raqam *</label>
+                        <input type="text" id="tgUsername" required placeholder="@username yoki +998 90 123 45 67" />
+                    </div>
+                    <button type="submit" class="btn-telegram" id="tgSubmitBtn">✈ Telegram orqali davom etish</button>
+                </div>
+
+                <!-- EMAIL MAYDONLARI -->
+                <div id="emailFields" style="display:none;">
+                    <div class="form-group">
+                        <label>Email manzil *</label>
+                        <input type="email" id="emailInput" placeholder="nomingiz@gmail.com" />
+                    </div>
+                    <div class="form-group">
+                        <label>Parol *</label>
+                        <input type="password" id="passInput" placeholder="••••••••" />
+                    </div>
+                    <button type="submit" class="btn-add" style="width: 100%;" id="emailSubmitBtn">✉ Email orqali davom etish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const GENRES = [
+        "Jangari", "Drama", "Komediya", "Melodrama", "Sarguzasht",
+        "Qo'rqinchli", "Tarixiy", "Klassika", "Fantastika", "Hayotiy",
+        "Triller", "Detektiv", "Hujjatli film", "Anime", "Kriminal",
+        "Fentezi", "Afsona", "Vester", "Musiqiy"
+    ];
+
+    const YEARS = [
+        2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018,
+        2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010
+    ];
+
+    const COUNTRIES = [
+        "Rossiya", "AQSH", "Turkiya", "Xitoy", "Hindiston", "Avstraliya",
+        "Buyuk britaniya", "Janubiy Koreya", "Ukraina", "Qozog'iston", "Fransiya",
+        "Eron", "Yaponiya", "Ispaniya", "Meksika", "Belgiya", "O'zbekiston",
+        "Indoneziya", "Italiya", "Germaniya", "Kanada", "SSSR", "Shveytsariya",
+        "Braziliya", "Polsha", "Bolgariya", "Shvetsiya", "Filippin", "Finlandiya",
+        "Vengriya", "Yangi Zelandiya", "Tailand", "Daniya", "Malayziya", "Isroil",
+        "Norvegiya"
+    ];
+
+    function initFilterMenus() {
+        document.getElementById("genreList").innerHTML = GENRES
+            .map(g => `<button type="button" class="dropdown-item" onclick="filterByField('genre', '${g.replace(/'/g, "\\'")}', 'Janr: ${g.replace(/'/g, "\\'")}')">• ${g}</button>`)
+            .join("");
+
+        document.getElementById("yearList").innerHTML = YEARS
+            .map(y => `<button type="button" class="dropdown-item" onclick="filterByField('year', '${y}', 'Yil: ${y}')">• ${y}</button>`)
+            .join("");
+
+        document.getElementById("countryList").innerHTML = COUNTRIES
+            .map(c => `<button type="button" class="dropdown-item" onclick="filterByField('country', '${c.replace(/'/g, "\\'")}', 'Mamlakat: ${c.replace(/'/g, "\\'")}')">• ${c}</button>`)
+            .join("");
+    }
+
+    const defaultMovies = [
+        {
+            title: "Tungi Bo'rilar (O'smir bo'ri)",
+            type: "serial",
+            genre: "Fantastika, Drama, Triller",
+            country: "AQSH",
+            year: 2011,
+            lang: "O'zbek tilida",
+            poster: "tungi.webp",
+            desc: "Yosh o'smir Skott MakKoll o'rmonda sirli mavjudot tishlashidan keyin g'ayritabiiy kuchlarga ega bo'ladi va o'z yaqinlarini himoya qilishga kirishadi.",
+            episodes: [
+                { label: "1-qism", url: "Tungi_Borilar_1_1.mp4" },
+                { label: "2-qism", url: "Tungi_Borilar_1_2.mp4" },
+                { label: "3-qism", url: "Tungi_Borilar_1_1.mp4" },
+                { label: "4-qism", url: "Tungi_Borilar_1_2.mp4" },
+                { label: "5-qism", url: "Tungi_Borilar_1_1.mp4" },
+                { label: "6-qism", url: "Tungi_Borilar_1_2.mp4" },
+                { label: "7-qism", url: "Tungi_Borilar_1_1.mp4" },
+                { label: "8-qism", url: "Tungi_Borilar_1_2.mp4" },
+                { label: "9-qism", url: "Tungi_Borilar_1_1.mp4" },
+                { label: "10-qism", url: "Tungi_Borilar_1_2.mp4" },
+                { label: "11-qism", url: "Tungi_Borilar_1_1.mp4" },
+                { label: "12-qism", url: "Tungi_Borilar_1_2.mp4" }
+            ]
+        },
+        {
+            title: "Tungi Bo'rilar: 2-fasl",
+            type: "serial",
+            genre: "Fantastika, Jangari",
+            country: "AQSH",
+            year: 2012,
+            lang: "O'zbek tilida",
+            poster: "tungi2.webp",
+            desc: "Yangi xavf va yangi ovchilar shaharga kirib keladi. Skott va uning do'stlari yangi sinovlarga qarshi kurashishlari kerak.",
+            episodes: [
+                { label: "1-qism", url: "Tungi_Borilar_1_1.mp4" },
+                { label: "2-qism", url: "Tungi_Borilar_1_2.mp4" }
+            ]
+        }
+    ];
+
+    let movies;
+    try {
+        const saved = JSON.parse(localStorage.getItem("kinonet_movies_v9"));
+        movies = Array.isArray(saved) ? saved : defaultMovies;
+    } catch (e) {
+        movies = defaultMovies;
+    }
+
+    let currentCategory = "all";
+    let customFilter = { field: null, value: null, label: null };
+    let currentMovieIndex = 0;
+    let heroIndex = 0;
+
+    function saveMoviesStorage() {
+        try {
+            localStorage.setItem("kinonet_movies_v9", JSON.stringify(movies));
+        } catch (err) {}
+    }
+
+    function toggleDropdown(id, event) {
+        event.stopPropagation();
+        document.querySelectorAll(".nav-dropdown").forEach(d => {
+            if (d.id !== id) d.classList.remove("open");
+        });
+        document.getElementById(id).classList.toggle("open");
+    }
+
+    document.addEventListener("click", () => {
+        document.querySelectorAll(".nav-dropdown").forEach(d => d.classList.remove("open"));
+    });
+
+    function renderHero() {
+        const banner = document.getElementById("heroBanner");
+        if (!movies || movies.length === 0) {
+            banner.style.display = "none";
+            return;
+        }
+        banner.style.display = "block";
+        if (heroIndex >= movies.length) heroIndex = 0;
+        if (heroIndex < 0) heroIndex = movies.length - 1;
+
+        const m = movies[heroIndex];
+        document.getElementById("heroBg").src = m.poster || "tungi.webp";
+        document.getElementById("heroType").textContent = m.type === "serial" ? "SERIAL" : "KINO";
+        document.getElementById("heroGenre").textContent = m.genre || "Premyera";
+        document.getElementById("heroYear").textContent = m.year || "";
+        document.getElementById("heroTitle").textContent = m.title;
+        document.getElementById("heroDesc").textContent = m.desc || "";
+    }
+
+    function prevHero() {
+        heroIndex--;
+        renderHero();
+    }
+
+    function nextHero() {
+        heroIndex++;
+        renderHero();
+    }
+
+    function openCurrentHero() {
+        openMovie(heroIndex);
+    }
+
+    function setActiveNav(id) {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        const target = document.getElementById(id);
+        if (target) target.classList.add("active");
+    }
+
+    function filterCategory(cat, btn) {
+        currentCategory = cat;
+        customFilter = { field: null, value: null, label: null };
+        setActiveNav(btn ? btn.id : `nav-${cat}`);
+
+        const titles = {
+            all: "Barcha kinolar va seriallar",
+            kino: "Kinolar",
+            serial: "Seriallar"
+        };
+        document.getElementById("sectionTitle").textContent = titles[cat];
+        renderMovies();
+    }
+
+    function filterByField(field, value, label) {
+        currentCategory = "all";
+        customFilter = { field, value, label };
+        document.getElementById("sectionTitle").textContent = label;
+        renderMovies();
+    }
+
+    function resetAllFilters() {
+        currentCategory = "all";
+        customFilter = { field: null, value: null, label: null };
+        document.getElementById("searchInput").value = "";
+        document.getElementById("sectionTitle").textContent = "Barcha kinolar va seriallar";
+        setActiveNav("nav-all");
+        renderMovies();
+    }
+
+    function renderMovies() {
+        const grid = document.getElementById("moviesGrid");
+        const query = document.getElementById("searchInput").value.toLowerCase().trim();
+
+        const filtered = movies
+            .map((m, idx) => ({ ...m, originalIndex: idx }))
+            .filter(m => {
+                const matchCat = currentCategory === "all" || m.type === currentCategory;
+
+                let matchCustom = true;
+                if (customFilter.field === "genre") {
+                    matchCustom = (m.genre || "").toLowerCase().includes(customFilter.value.toLowerCase());
+                } else if (customFilter.field === "year") {
+                    matchCustom = String(m.year) === String(customFilter.value);
+                } else if (customFilter.field === "country") {
+                    matchCustom = (m.country || "").toLowerCase().includes(customFilter.value.toLowerCase());
+                }
+
+                const matchQuery =
+                    m.title.toLowerCase().includes(query) ||
+                    (m.genre && m.genre.toLowerCase().includes(query)) ||
+                    (m.country && m.country.toLowerCase().includes(query)) ||
+                    String(m.year).includes(query);
+
+                return matchCat && matchCustom && matchQuery;
+            });
+
+        if (filtered.length === 0) {
+            grid.innerHTML = `<p style="color:#8f99ab;">Hech narsa topilmadi...</p>`;
+            return;
+        }
+
+        grid.innerHTML = filtered.map(m => `
+            <div class="movie-card" onclick="openMovie(${m.originalIndex})">
+                <span class="badge-type">${m.type === "serial" ? "Serial" : "Kino"}</span>
+                <span class="badge-year">${m.year}</span>
+                <img class="movie-poster" src="${m.poster}" alt="${m.title}" onerror="this.src='tungi.webp'" />
+                <div class="movie-info">
+                    <div>
+                        <div class="movie-title">${m.title}</div>
+                        <div class="movie-meta">${m.genre} • ${(m.episodes || []).length} qism</div>
+                    </div>
+                    <div class="card-actions" onclick="event.stopPropagation()">
+                        <button type="button" class="btn-edit" onclick="openEditModal(${m.originalIndex})">✎ Tahrirlash</button>
+                        <button type="button" class="btn-delete" onclick="deleteMovie(${m.originalIndex})">🗑</button>
+                    </div>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    function deleteMovie(index) {
+        const m = movies[index];
+        if (!m) return;
+        const ok = confirm(`"${m.title}" ni rostdan ham o‘chirmoqchimisiz?`);
+        if (!ok) return;
+
+        movies.splice(index, 1);
+        saveMoviesStorage();
+        closeMovieModal();
+        if (heroIndex >= movies.length) heroIndex = 0;
+        renderHero();
+        renderMovies();
+    }
+
+    function deleteFromDetails() {
+        deleteMovie(currentMovieIndex);
+    }
+
+    function openMovie(index) {
+        currentMovieIndex = index;
+        const m = movies[index];
+        if (!m) return;
+
+        document.getElementById("dHeaderTitle").textContent = `${m.title} (${m.year})`;
+        document.getElementById("dPoster").src = m.poster || "tungi.webp";
+        document.getElementById("dTitle").textContent = m.title;
+        document.getElementById("dType").textContent = m.type === "serial" ? "Serial" : "Kino";
+        document.getElementById("dGenre").textContent = m.genre || "—";
+        document.getElementById("dCountry").textContent = m.country || "—";
+        document.getElementById("dYear").textContent = m.year || "—";
+        document.getElementById("dLang").textContent = m.lang || "O'zbek tilida";
+        document.getElementById("dDesc").textContent = m.desc || "";
+
+        renderEpisodesGrid(m, 0);
+        selectEpisode(0);
+        document.getElementById("movieModal").classList.add("open");
+    }
+
+    function renderEpisodesGrid(m, activeIdx = 0) {
+        const grid = document.getElementById("episodesGrid");
+        const eps = m.episodes && m.episodes.length > 0 ? m.episodes : [{ label: "1-qism", url: "Tungi_Borilar_1_1.mp4" }];
+
+        grid.innerHTML = eps.map((ep, idx) => {
+            const isActive = idx === activeIdx;
+            return `
+                <button type="button"
+                        class="ep-grid-btn ${isActive ? "active" : ""}"
+                        onclick="selectEpisode(${idx})">
+                    ${ep.label}${isActive ? " ✓" : ""}
+                </button>
+            `;
+        }).join("");
+    }
+
+    function selectEpisode(epIdx) {
+        const m = movies[currentMovieIndex];
+        if (!m || !m.episodes || !m.episodes[epIdx]) return;
+
+        const chosen = m.episodes[epIdx];
+        document.getElementById("currentEpLabel").textContent = chosen.label;
+        renderEpisodesGrid(m, epIdx);
+
+        const player = document.getElementById("playerContainer");
+        if (chosen.url.includes("youtube.com") || chosen.url.includes("youtu.be") || chosen.url.includes("ok.ru")) {
+            player.innerHTML = `<iframe src="${chosen.url}" allowfullscreen></iframe>`;
+        } else {
+            player.innerHTML = `
+                <video controls autoplay>
+                    <source src="${chosen.url}" type="video/mp4" />
+                    Brauzeringiz videoni qo‘llab-quvvatlamaydi.
+                </video>
+            `;
+        }
+    }
+
+    function closeMovieModal() {
+        document.getElementById("movieModal").classList.remove("open");
+        document.getElementById("playerContainer").innerHTML = "";
+    }
+
+    function openAddModal() {
+        document.getElementById("editIndex").value = "-1";
+        document.getElementById("formModalTitle").textContent = "Yangi Kino yoki Serial qo‘shish";
+        document.getElementById("formSubmitBtn").textContent = "Saqlash";
+        document.getElementById("addForm").reset();
+        document.getElementById("fYear").value = "2026";
+        document.getElementById("fCountry").value = "AQSH";
+        document.getElementById("addModal").classList.add("open");
+    }
+
+    function openEditModal(index) {
+        const m = movies[index];
+        if (!m) return;
+
+        closeMovieModal();
+        document.getElementById("editIndex").value = String(index);
+        document.getElementById("formModalTitle").textContent = "Kino / Serialni tahrirlash";
+        document.getElementById("formSubmitBtn").textContent = "O‘zgarishlarni saqlash";
+
+        document.getElementById("fTitle").value = m.title || "";
+        document.getElementById("fType").value = m.type || "serial";
+        document.getElementById("fGenre").value = m.genre || "";
+        document.getElementById("fYear").value = m.year || 2026;
+        document.getElementById("fCountry").value = m.country || "AQSH";
+        document.getElementById("fPoster").value = m.poster || "";
+        document.getElementById("fDesc").value = m.desc || "";
+        document.getElementById("fEpisodes").value = (m.episodes || [])
+            .map(ep => `${ep.label} | ${ep.url}`)
+            .join("\n");
+
+        document.getElementById("addModal").classList.add("open");
+    }
+
+    function editFromDetails() {
+        openEditModal(currentMovieIndex);
+    }
+
+    function closeAddModal() {
+        document.getElementById("addModal").classList.remove("open");
+        document.getElementById("editIndex").value = "-1";
+    }
+
+    function saveNewMovie(e) {
+        e.preventDefault();
+        const editIdx = Number(document.getElementById("editIndex").value);
+        const title = document.getElementById("fTitle").value.trim();
+        const type = document.getElementById("fType").value;
+        const genre = document.getElementById("fGenre").value.trim() || "Drama";
+        const year = Number(document.getElementById("fYear").value) || 2026;
+        const country = document.getElementById("fCountry").value.trim() || "AQSH";
+        const poster = document.getElementById("fPoster").value.trim() || "tungi.webp";
+        const desc = document.getElementById("fDesc").value.trim();
+        const rawEps = document.getElementById("fEpisodes").value.trim();
+
+        const lines = rawEps ? rawEps.split("\n").map(l => l.trim()).filter(Boolean) : [];
+        const episodes = lines.length > 0
+            ? lines.map((line, i) => {
+                if (line.includes("|")) {
+                    const parts = line.split("|");
+                    return {
+                        label: (parts[0] || `${i + 1}-qism`).trim(),
+                        url: (parts[1] || "Tungi_Borilar_1_1.mp4").trim()
+                    };
+                }
+                return {
+                    label: `${i + 1}-qism`,
+                    url: line
+                };
+            })
+            : [{ label: "1-qism", url: "Tungi_Borilar_1_1.mp4" }];
+
+        const movieData = {
+            title,
+            type,
+            genre,
+            country,
+            year,
+            lang: "O'zbek tilida",
+            poster,
+            desc,
+            episodes
+        };
+
+        if (editIdx >= 0 && movies[editIdx]) {
+            movies[editIdx] = { ...movies[editIdx], ...movieData };
+        } else {
+            movies.unshift(movieData);
+            heroIndex = 0;
+        }
+
+        saveMoviesStorage();
+        document.getElementById("addForm").reset();
+        closeAddModal();
+        renderHero();
+        renderMovies();
+    }
+
+    /* KIRISH / RO'YXATDAN O'TISH (TELEGRAM VA EMAIL) */
+    function openAuthModal(mode, method = "telegram") {
+        document.getElementById("authMode").value = mode;
+        const isReg = mode === "register";
+        document.getElementById("authModalTitle").textContent = isReg ? "Ro'yxatdan o'tish" : "Kirish";
+        document.getElementById("authNameGroup").style.display = isReg ? "block" : "none";
+        document.getElementById("authName").required = isReg;
+        switchAuthMethod(method);
+        document.getElementById("authModal").classList.add("open");
+    }
+
+    function switchAuthMethod(method) {
+        document.getElementById("authMethod").value = method;
+        const isTg = method === "telegram";
+
+        document.getElementById("tabTelegram").classList.toggle("active", isTg);
+        document.getElementById("tabEmail").classList.toggle("active", !isTg);
+
+        document.getElementById("telegramFields").style.display = isTg ? "block" : "none";
+        document.getElementById("emailFields").style.display = isTg ? "none" : "block";
+
+        document.getElementById("tgUsername").required = isTg;
+        document.getElementById("emailInput").required = !isTg;
+        document.getElementById("passInput").required = !isTg;
+    }
+
+    function closeAuthModal() {
+        document.getElementById("authModal").classList.remove("open");
+    }
+
+    function submitAuth(e) {
+        e.preventDefault();
+        const mode = document.getElementById("authMode").value;
+        const method = document.getElementById("authMethod").value;
+        const name = document.getElementById("authName").value.trim();
+
+        let contact = "";
+        let displayName = name || "Foydalanuvchi";
+
+        if (method === "telegram") {
+            contact = document.getElementById("tgUsername").value.trim();
+            if (!name && contact) {
+                displayName = contact.startsWith("@") ? contact : `TG: ${contact}`;
+            }
+        } else {
+            contact = document.getElementById("emailInput").value.trim();
+            if (!name && contact) {
+                displayName = contact.split("@")[0];
+            }
+        }
+
+        localStorage.setItem("kinonet_user", JSON.stringify({
+            name: displayName,
+            contact,
+            method,
+            mode
+        }));
+
+        renderAuthBox();
+        document.getElementById("authForm").reset();
+        closeAuthModal();
+    }
+
+    function logoutUser() {
+        localStorage.removeItem("kinonet_user");
+        renderAuthBox();
+    }
+
+    function renderAuthBox() {
+        const box = document.getElementById("authBox");
+        let user = null;
+        try {
+            user = JSON.parse(localStorage.getItem("kinonet_user"));
+        } catch (e) {}
+
+        if (user && user.name) {
+            const icon = user.method === "telegram" ? "✈" : "✉";
+            box.innerHTML = `
+                <span class="user-badge">${icon} ${user.name}</span>
+                <button type="button" class="btn-auth" onclick="logoutUser()">Chiqish</button>
+            `;
+        } else {
+            box.innerHTML = `
+                <button type="button" class="btn-auth primary" onclick="openAuthModal('login', 'email')">Kirish</button>
+                <button type="button" class="btn-auth" onclick="openAuthModal('register', 'telegram')">Ro'yxatdan o'tish</button>
+            `;
+        }
+    }
+
+    initFilterMenus();
+    renderAuthBox();
+    renderHero();
+    renderMovies();
+</script>
+
+</body>
+</html>
