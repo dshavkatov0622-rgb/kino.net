@@ -230,7 +230,7 @@
     .top10-title { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 4px; }
     .top10-meta { font-size: 12px; color: #94a3b8; }
 
-    /* Faqat "Tomosha qilish" yoki kartochka bosilganda ochiladigan Pleer va Tafsilotlar bloki */
+    /* Pleer va Tafsilotlar bloki */
     .watch-panel {
       display: none;
       background: #121822;
@@ -290,7 +290,7 @@
       padding-top: 14px;
       border-top: 1px solid #1e293b;
     }
-    .share-status {
+    .action-status {
       font-size: 12px;
       font-weight: 700;
       color: #4ade80;
@@ -430,9 +430,12 @@
       align-items: center;
       gap: 6px;
       transition: 0.2s;
+      text-decoration: none;
     }
     .btn-green { background: #16a34a; color: #fff; }
     .btn-green:hover { background: #15803d; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-blue:hover { background: #1d4ed8; }
     .btn-dark { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
     .btn-dark:hover { background: #2c3a52; }
     .btn-red { background: #7f1d1d; color: #fecaca; border: 1px solid #991b1b; }
@@ -528,18 +531,18 @@
       </select>
 
       <input type="text" class="search-box" id="searchInput" placeholder="Qidirish..." oninput="render()" />
-      <button type="button" class="btn btn-green admin-only" onclick="openAddModal()">+ Kino yuklash</button>
+      <button type="button" class="btn btn-green admin-only" onclick="openAddModal()">+ Film qo‘shish</button>
     </div>
   </header>
 
   <main class="container">
-    <!-- 1. Premyeralar banneri (har 3 soniyada keyingi premyeraga o'tadi) -->
+    <!-- 1. Premyeralar banneri -->
     <div class="section-head">
       <div>
         <h2 class="section-title">Premyeralar</h2>
         <p class="section-sub">Har 3 soniyada yangi premyera almashadi</p>
       </div>
-      <button type="button" class="btn btn-green admin-only" onclick="openAddModal()">+ Kino yuklash</button>
+      <button type="button" class="btn btn-green admin-only" onclick="openAddModal()">+ Film qo‘shish</button>
     </div>
 
     <section class="premiere-wrapper" id="premiereSection">
@@ -561,6 +564,7 @@
 
           <div class="premiere-actions">
             <button type="button" class="btn btn-green" onclick="startWatching(currentSlide)">▶ Tomosha qilish</button>
+            <button type="button" class="btn btn-blue" onclick="downloadMovie(currentSlide)">⬇ Yuklab olish</button>
             <button type="button" class="btn btn-dark admin-only" onclick="openEditModal(currentSlide)">✎ Tahrirlash</button>
             <button type="button" class="btn btn-red admin-only" onclick="deleteMovie(currentSlide)">🗑 O‘chirish</button>
           </div>
@@ -590,7 +594,7 @@
       <div class="top10-row" id="top10Grid"></div>
     </section>
 
-    <!-- 3. Faqat "Tomosha qilish" yoki kartochka bosilganda ochiladigan Pleer va Tafsilotlar -->
+    <!-- 3. Pleer va Tafsilotlar bloki -->
     <section class="watch-panel" id="watchPanel">
       <div class="player-header">
         <h2 class="player-title" id="playerTitle">▶ Jigar</h2>
@@ -608,7 +612,8 @@
         </div>
 
         <div class="premiere-actions" style="margin-top:0;">
-          <span class="share-status" id="shareStatus"></span>
+          <span class="action-status" id="actionStatus"></span>
+          <button type="button" class="btn btn-blue" onclick="downloadMovie(activeWatchIdx)">⬇ Yuklab olish</button>
           <button type="button" class="btn btn-green" onclick="shareMovie()">🔗 Ulashish</button>
           <button type="button" class="btn btn-dark admin-only" onclick="openEditModal(activeWatchIdx)">✎ Tahrirlash</button>
         </div>
@@ -680,15 +685,15 @@
     <!-- 4. Barcha kinolar va seriallar katalogi -->
     <div class="section-head">
       <h2 class="section-title">Barcha kinolar va seriallar</h2>
-      <button type="button" class="btn btn-green admin-only" onclick="openAddModal()">+ Kino yuklash</button>
+      <button type="button" class="btn btn-green admin-only" onclick="openAddModal()">+ Film qo‘shish</button>
     </div>
     <div class="grid" id="moviesGrid"></div>
   </main>
 
-  <!-- Add / Edit Modal -->
+  <!-- Add / Edit Modal (?admin=1 uchun) -->
   <div class="modal-overlay" id="editModal">
     <div class="modal-box">
-      <h3 id="modalHeading">Yangi kino / serial yuklash</h3>
+      <h3 id="modalHeading">Yangi kino / serial qo‘shish</h3>
       <form onsubmit="saveMovie(event)">
         <input type="hidden" id="editIdx" />
 
@@ -761,13 +766,18 @@
         </div>
 
         <div class="field">
-          <label>Video havolasi (YouTube havolasi, embed yoki .mp4 / .webm)</label>
-          <input type="text" id="fVideo" placeholder="https://www.youtube.com/watch?v=... yoki https://www.youtube.com/embed/..." />
+          <label>Ko‘rish uchun video havolasi (YouTube havolasi, embed yoki .mp4 / .webm)</label>
+          <input type="text" id="fVideo" placeholder="https://www.youtube.com/watch?v=... yoki .mp4 havola" />
+        </div>
+
+        <div class="field">
+          <label>Yuklab olish fayl havolasi (.mp4 / .webm / fayl havolasi)</label>
+          <input type="text" id="fDownload" placeholder="https://example.com/jigar.mp4 (bo'sh qolsa video havolasi ishlatiladi)" />
         </div>
 
         <div class="modal-actions">
           <button type="button" class="btn btn-dark" onclick="closeEditModal()">Bekor qilish</button>
-          <button type="submit" class="btn btn-green">Kino yuklash</button>
+          <button type="submit" class="btn btn-green">Saqlash</button>
         </div>
       </form>
     </div>
@@ -792,7 +802,8 @@
         director: "—",
         actors: "—",
         desc: "Do‘stlik, sinovlar va hayotiy qarorlar haqidagi drama.",
-        video: "https://www.youtube.com/embed/vtwFkqEk8HE"
+        video: "https://www.youtube.com/embed/vtwFkqEk8HE",
+        downloadUrl: ""
       },
       {
         title: "Tungi Bo'rilar: 2-fasl",
@@ -808,7 +819,8 @@
         director: "—",
         actors: "—",
         desc: "Qorong‘i olam va kutilmagan to‘qnashuvlar davom etadi.",
-        video: ""
+        video: "",
+        downloadUrl: ""
       }
     ];
 
@@ -866,6 +878,60 @@
       }
 
       return { type: "unsupported", src: url };
+    }
+
+    function getWatchUrl(rawUrl) {
+      const url = (rawUrl || "").trim();
+      if (!url) return "";
+      if (url.includes("youtube.com/embed/")) {
+        const id = url.split("embed/")[1].split("?")[0].split("#")[0];
+        return `https://www.youtube.com/watch?v=${id}`;
+      }
+      return url;
+    }
+
+    function showStatus(msg) {
+      const el = document.getElementById("actionStatus");
+      if (!el) return;
+      el.textContent = msg;
+      if (msg) {
+        setTimeout(() => {
+          if (el.textContent === msg) el.textContent = "";
+        }, 3000);
+      }
+    }
+
+    function downloadMovie(idx) {
+      const m = movies[idx];
+      if (!m) return;
+
+      const rawTarget = (m.downloadUrl || m.video || "").trim();
+      if (!rawTarget) {
+        showStatus("Bu film uchun yuklab olish havolasi hali qo‘shilmagan.");
+        return;
+      }
+
+      const cleanUrl = getWatchUrl(rawTarget);
+      const lower = cleanUrl.toLowerCase().split("?")[0];
+      const isDirectFile = lower.endsWith(".mp4") || lower.endsWith(".webm") || lower.endsWith(".ogg") || lower.endsWith(".mkv");
+
+      if (isDirectFile) {
+        const a = document.createElement("a");
+        a.href = cleanUrl;
+        const safeName = (m.title || "kino").replace(/[^\w\s-]/g, "").trim() || "kino";
+        const ext = lower.split(".").pop() || "mp4";
+        a.download = `${safeName}.${ext}`;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showStatus("Yuklab olish boshlandi!");
+        return;
+      }
+
+      window.open(cleanUrl, "_blank", "noopener,noreferrer");
+      showStatus("Video manbasi yangi oynada ochildi.");
     }
 
     function filterType(type, btn) {
@@ -967,7 +1033,7 @@
       document.getElementById("wYear").textContent = m.year || "—";
       document.getElementById("wCountry").textContent = m.country || "—";
       document.getElementById("wRating").textContent = `Reyting ${m.rating || "10"}`;
-      document.getElementById("shareStatus").textContent = "";
+      showStatus("");
 
       if (videoInfo.type === "none") {
         pBox.innerHTML = `
@@ -1014,7 +1080,6 @@
       const m = movies[activeWatchIdx];
       const baseUrl = `${window.location.origin}${window.location.pathname}`;
       const shareUrl = `${baseUrl}?movie=${activeWatchIdx}`;
-      const statusEl = document.getElementById("shareStatus");
 
       if (navigator.share) {
         navigator.share({ title: m.title, text: `${m.title} — KINO.NET`, url: shareUrl }).catch(() => {});
@@ -1022,13 +1087,12 @@
 
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(shareUrl).then(() => {
-          statusEl.textContent = "Havola nusxalandi!";
-          setTimeout(() => { statusEl.textContent = ""; }, 2500);
+          showStatus("Havola nusxalandi!");
         }).catch(() => {
-          statusEl.textContent = shareUrl;
+          showStatus(shareUrl);
         });
       } else {
-        statusEl.textContent = shareUrl;
+        showStatus(shareUrl);
       }
     }
 
@@ -1076,7 +1140,7 @@
 
     function openAddModal() {
       if (!isAdmin) return;
-      document.getElementById("modalHeading").textContent = "Yangi kino / serial yuklash";
+      document.getElementById("modalHeading").textContent = "Yangi kino / serial qo‘shish";
       document.getElementById("editIdx").value = "";
       document.getElementById("fTitle").value = "";
       document.getElementById("fType").value = "Kino";
@@ -1092,6 +1156,7 @@
       document.getElementById("fActors").value = "";
       document.getElementById("fDesc").value = "";
       document.getElementById("fVideo").value = "";
+      document.getElementById("fDownload").value = "";
       document.getElementById("editModal").classList.add("open");
     }
 
@@ -1115,6 +1180,7 @@
       document.getElementById("fActors").value = m.actors || "";
       document.getElementById("fDesc").value = m.desc || "";
       document.getElementById("fVideo").value = m.video || "";
+      document.getElementById("fDownload").value = m.downloadUrl || "";
       document.getElementById("editModal").classList.add("open");
     }
 
@@ -1140,7 +1206,8 @@
         director: document.getElementById("fDirector").value.trim(),
         actors: document.getElementById("fActors").value.trim(),
         desc: document.getElementById("fDesc").value.trim(),
-        video: document.getElementById("fVideo").value.trim()
+        video: document.getElementById("fVideo").value.trim(),
+        downloadUrl: document.getElementById("fDownload").value.trim()
       };
 
       if (idx !== "") {
