@@ -438,6 +438,11 @@
     .btn-red { background: #7f1d1d; color: #fecaca; border: 1px solid #991b1b; }
     .btn-red:hover { background: #991b1b; }
 
+    /* Faqat ?admin=1 bo'lganda ko'rinadi */
+    .admin-only { display: none !important; }
+    body.is-admin .admin-only { display: inline-flex !important; }
+    body.is-admin .card-admin-bar.admin-only { display: flex !important; }
+
     /* Modal */
     .modal-overlay {
       position: fixed;
@@ -523,7 +528,7 @@
       </select>
 
       <input type="text" class="search-box" id="searchInput" placeholder="Qidirish..." oninput="render()" />
-      <button type="button" class="btn btn-green" onclick="openAddModal()">+ Kino yuklash</button>
+      <button type="button" class="btn btn-green admin-only" onclick="openAddModal()">+ Kino yuklash</button>
     </div>
   </header>
 
@@ -534,7 +539,7 @@
         <h2 class="section-title">Premyeralar</h2>
         <p class="section-sub">Har 3 soniyada yangi premyera almashadi</p>
       </div>
-      <button type="button" class="btn btn-green" onclick="openAddModal()">+ Kino yuklash</button>
+      <button type="button" class="btn btn-green admin-only" onclick="openAddModal()">+ Kino yuklash</button>
     </div>
 
     <section class="premiere-wrapper" id="premiereSection">
@@ -556,9 +561,8 @@
 
           <div class="premiere-actions">
             <button type="button" class="btn btn-green" onclick="startWatching(currentSlide)">▶ Tomosha qilish</button>
-            <button type="button" class="btn btn-green" onclick="openAddModal()">+ Kino yuklash</button>
-            <button type="button" class="btn btn-dark" onclick="openEditModal(currentSlide)">✎ Tahrirlash</button>
-            <button type="button" class="btn btn-red" onclick="deleteMovie(currentSlide)">🗑 O‘chirish</button>
+            <button type="button" class="btn btn-dark admin-only" onclick="openEditModal(currentSlide)">✎ Tahrirlash</button>
+            <button type="button" class="btn btn-red admin-only" onclick="deleteMovie(currentSlide)">🗑 O‘chirish</button>
           </div>
         </div>
 
@@ -606,7 +610,7 @@
         <div class="premiere-actions" style="margin-top:0;">
           <span class="share-status" id="shareStatus"></span>
           <button type="button" class="btn btn-green" onclick="shareMovie()">🔗 Ulashish</button>
-          <button type="button" class="btn btn-dark" onclick="openEditModal(activeWatchIdx)">✎ Tahrirlash</button>
+          <button type="button" class="btn btn-dark admin-only" onclick="openEditModal(activeWatchIdx)">✎ Tahrirlash</button>
         </div>
       </div>
 
@@ -676,7 +680,7 @@
     <!-- 4. Barcha kinolar va seriallar katalogi -->
     <div class="section-head">
       <h2 class="section-title">Barcha kinolar va seriallar</h2>
-      <button type="button" class="btn btn-green" onclick="openAddModal()">+ Kino yuklash</button>
+      <button type="button" class="btn btn-green admin-only" onclick="openAddModal()">+ Kino yuklash</button>
     </div>
     <div class="grid" id="moviesGrid"></div>
   </main>
@@ -807,6 +811,11 @@
         video: ""
       }
     ];
+
+    const isAdmin = new URLSearchParams(window.location.search).get("admin") === "1";
+    if (isAdmin) {
+      document.body.classList.add("is-admin");
+    }
 
     let movies = loadMovies();
     let activeType = "all";
@@ -964,7 +973,7 @@
         pBox.innerHTML = `
           <div class="no-video-msg">
             Bu film uchun hali video havolasi kiritilmagan.<br/>
-            <b>Tahrirlash</b> tugmasi orqali YouTube yoki video havolasini qo‘shing.
+            Admin rejimida (<code>?admin=1</code>) <b>Tahrirlash</b> orqali video havolasini qo‘shing.
           </div>`;
       } else if (videoInfo.type === "youtube") {
         pBox.innerHTML = `<iframe src="${videoInfo.src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
@@ -1056,7 +1065,7 @@
               <div class="card-title">${m.title}</div>
               <div class="card-sub">${m.genre || ""}</div>
             </div>
-            <div class="card-admin-bar">
+            <div class="card-admin-bar admin-only">
               <button type="button" class="btn btn-dark btn-edit" onclick="openEditModal(${m._idx})">✎ Tahrirlash</button>
               <button type="button" class="btn btn-red" onclick="deleteMovie(${m._idx})">🗑</button>
             </div>
@@ -1066,6 +1075,7 @@
     }
 
     function openAddModal() {
+      if (!isAdmin) return;
       document.getElementById("modalHeading").textContent = "Yangi kino / serial yuklash";
       document.getElementById("editIdx").value = "";
       document.getElementById("fTitle").value = "";
@@ -1086,6 +1096,7 @@
     }
 
     function openEditModal(idx) {
+      if (!isAdmin) return;
       const m = movies[idx];
       if (!m) return;
       document.getElementById("modalHeading").textContent = "Tahrirlash";
@@ -1113,6 +1124,7 @@
 
     function saveMovie(e) {
       e.preventDefault();
+      if (!isAdmin) return;
       const idx = document.getElementById("editIdx").value;
       const item = {
         title: document.getElementById("fTitle").value.trim(),
@@ -1149,7 +1161,7 @@
     }
 
     function deleteMovie(idx) {
-      if (!movies[idx]) return;
+      if (!isAdmin || !movies[idx]) return;
       if (!confirm(`"${movies[idx].title}" ni o‘chirishni xohlaysizmi?`)) return;
       movies.splice(idx, 1);
       if (!movies.length) {
