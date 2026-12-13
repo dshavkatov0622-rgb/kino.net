@@ -459,13 +459,13 @@
 
         <div class="premiere-content">
           <div class="premiere-kicker" id="pKicker">YANGI PREMYERA</div>
-          <h1 class="premiere-title" id="pTitle">TUNGI BO'RILAR: 2-FASL</h1>
+          <h1 class="premiere-title" id="pTitle">JIGAR</h1>
 
           <div class="premiere-tags">
-            <span class="meta-pill" id="pGenre">Fantastika, Jangari</span>
-            <span class="meta-pill" id="pYear">2012</span>
-            <span class="meta-pill" id="pCountry">AQSH</span>
-            <span class="meta-pill imdb" id="pImdb">Reyting 10</span>
+            <span class="meta-pill" id="pGenre">Drama, Sarguzasht</span>
+            <span class="meta-pill" id="pYear">2026</span>
+            <span class="meta-pill" id="pCountry">Qozog'iston</span>
+            <span class="meta-pill imdb" id="pImdb">Reyting 8.5</span>
           </div>
 
           <p class="premiere-desc" id="pDesc"></p>
@@ -489,29 +489,29 @@
     <section class="detail-panel" id="detailPanel">
       <div class="detail-top">
         <div class="detail-poster-wrap">
-          <img id="dPoster" src="tungi.webp" alt="Poster" onerror="this.src='tungi.webp'" />
-          <span class="rating-badge" id="dRating">10</span>
+          <img id="dPoster" src="83468abf12f7c68e7bd5d4a1ec485fa5.webp" alt="Poster" onerror="this.src='tungi.webp'" />
+          <span class="rating-badge" id="dRating">8.5</span>
         </div>
 
         <div class="info-stack">
           <div class="info-card">
             <div class="info-label">NOMI</div>
-            <div class="info-val" id="dTitle">Tungi Bo'rilar: 2-fasl</div>
+            <div class="info-val" id="dTitle">Jigar</div>
           </div>
 
           <div class="info-card">
             <div class="info-label">JANR</div>
-            <div class="info-val" id="dGenre">Fantastika, Jangari</div>
+            <div class="info-val" id="dGenre">Drama, Sarguzasht</div>
           </div>
 
           <div class="info-grid-2">
             <div class="info-card">
               <div class="info-label">DAVLATI</div>
-              <div class="info-val" id="dCountry">AQSH</div>
+              <div class="info-val" id="dCountry">Qozog'iston</div>
             </div>
             <div class="info-card">
               <div class="info-label">YILI</div>
-              <div class="info-val" id="dYear">2012</div>
+              <div class="info-val" id="dYear">2026</div>
             </div>
           </div>
 
@@ -522,13 +522,13 @@
             </div>
             <div class="info-card">
               <div class="info-label">DAVOMIYLIGI</div>
-              <div class="info-val" id="dDuration">2 soat 10 min</div>
+              <div class="info-val" id="dDuration">1 soat 55 min</div>
             </div>
           </div>
 
           <div class="info-card">
             <div class="info-label">YOSH CHEGARASI</div>
-            <div class="info-val"><span class="age-pill" id="dAge">18+</span></div>
+            <div class="info-val"><span class="age-pill" id="dAge">16+</span></div>
           </div>
 
           <div class="info-grid-2">
@@ -559,6 +559,7 @@
     <!-- 3. Barcha kinolar va seriallar katalogi -->
     <div class="section-head">
       <h2 class="section-title">Barcha kinolar va seriallar</h2>
+      <button type="button" class="btn btn-green admin-only" onclick="openAddModal()">+ Kino yuklash</button>
     </div>
     <div class="grid" id="moviesGrid"></div>
   </main>
@@ -572,7 +573,7 @@
 
         <div class="field">
           <label>Nomi *</label>
-          <input type="text" id="fTitle" required placeholder="Masalan: Begona Yakudza" />
+          <input type="text" id="fTitle" required placeholder="Masalan: Jigar" />
         </div>
 
         <div class="field">
@@ -584,23 +585,23 @@
         </div>
 
         <div class="field">
-          <label>Poster rasm fayli (GitHub repozitoriydagi nom) *</label>
+          <label>Poster rasm fayli (GitHub repozitoriydagi nom yoki rasm havolasi) *</label>
           <input type="text" id="fPoster" required placeholder="tungi.webp" />
         </div>
 
         <div class="field">
           <label>Janr</label>
-          <input type="text" id="fGenre" placeholder="Drama / Kriminal" />
+          <input type="text" id="fGenre" placeholder="Drama, Sarguzasht" />
         </div>
 
         <div class="field">
           <label>Davlati</label>
-          <input type="text" id="fCountry" placeholder="AQSH" />
+          <input type="text" id="fCountry" placeholder="O'zbekiston" />
         </div>
 
         <div class="field">
           <label>Yili</label>
-          <input type="text" id="fYear" placeholder="2017" />
+          <input type="text" id="fYear" placeholder="2026" />
         </div>
 
         <div class="field">
@@ -610,17 +611,17 @@
 
         <div class="field">
           <label>Davomiyligi</label>
-          <input type="text" id="fDuration" placeholder="2 soat 10 min" />
+          <input type="text" id="fDuration" placeholder="1 soat 55 min" />
         </div>
 
         <div class="field">
           <label>Yosh chegarasi</label>
-          <input type="text" id="fAge" placeholder="18+" />
+          <input type="text" id="fAge" placeholder="16+" />
         </div>
 
         <div class="field">
-          <label>Baho / Reyting (masalan: 10 yoki IMDb 7.8)</label>
-          <input type="text" id="fRating" placeholder="10" />
+          <label>Baho / Reyting (masalan: 8.5 yoki 10)</label>
+          <input type="text" id="fRating" placeholder="8.5" />
         </div>
 
         <div class="field">
@@ -639,8 +640,8 @@
         </div>
 
         <div class="field">
-          <label>Video havolasi (YouTube embed, MP4 yoki tashqi havola)</label>
-          <input type="text" id="fVideo" placeholder="https://..." />
+          <label>Video havolasi (YouTube havolasi, embed yoki .mp4 / .webm)</label>
+          <input type="text" id="fVideo" placeholder="https://www.youtube.com/watch?v=... yoki https://www.youtube.com/embed/..." />
         </div>
 
         <div class="modal-actions">
@@ -669,7 +670,7 @@
         director: "—",
         actors: "—",
         desc: "Do‘stlik, sinovlar va hayotiy qarorlar haqidagi drama.",
-        video: "https://www.youtube.com/embed/vtwFkqEk8HE",
+        video: "https://www.youtube.com/embed/vtwFkqEk8HE"
       },
       {
         title: "Tungi Bo'rilar: 2-fasl",
@@ -714,6 +715,38 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
     }
 
+    function normalizeVideoUrl(rawUrl) {
+      const url = (rawUrl || "").trim();
+      if (!url) return { type: "none", src: "" };
+
+      if (url.includes("youtube.com/embed/")) {
+        const clean = url.split("?")[0];
+        return { type: "youtube", src: clean };
+      }
+
+      if (url.includes("watch?v=")) {
+        const id = url.split("watch?v=")[1].split("&")[0].split("#")[0];
+        return { type: "youtube", src: `https://www.youtube.com/embed/${id}` };
+      }
+
+      if (url.includes("youtu.be/")) {
+        const id = url.split("youtu.be/")[1].split("?")[0].split("#")[0];
+        return { type: "youtube", src: `https://www.youtube.com/embed/${id}` };
+      }
+
+      if (url.includes("youtube.com/shorts/")) {
+        const id = url.split("shorts/")[1].split("?")[0].split("#")[0];
+        return { type: "youtube", src: `https://www.youtube.com/embed/${id}` };
+      }
+
+      const lower = url.toLowerCase().split("?")[0];
+      if (lower.endsWith(".mp4") || lower.endsWith(".webm") || lower.endsWith(".ogg")) {
+        return { type: "file", src: url };
+      }
+
+      return { type: "unsupported", src: url };
+    }
+
     function filterType(type, btn) {
       activeType = type;
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -739,7 +772,7 @@
 
       const dotsEl = document.getElementById("slideDots");
       dotsEl.innerHTML = movies.map((_, i) => `
-        <button type="button" class="dot-btn ${i === currentSlide ? "active" : ""}" onclick="selectMovie(${i})" aria-label="Slayd ${i + 1}"></button>
+        <button type="button" class="dot-btn ${i === currentSlide ? "active" : ""}" onclick="selectMovie(${i}, false)" aria-label="Slayd ${i + 1}"></button>
       `).join("");
     }
 
@@ -766,19 +799,23 @@
 
       document.getElementById("playerHeadingTitle").textContent = `▶ ${m.title}`;
       const pBox = document.getElementById("playerContainer");
+      const videoInfo = normalizeVideoUrl(m.video);
 
-      if (!m.video) {
+      if (videoInfo.type === "none") {
         pBox.innerHTML = `
           <div class="no-video-msg">
             Bu film uchun hali video havolasi kiritilmagan.<br/>
             Admin rejimida (<code>?admin=1</code>) <b>Tahrirlash</b> orqali video havolasini qo‘shing.
           </div>`;
-     } else if (m.video.includes("youtube.com/embed/") || m.video.includes("youtu.be/")) {
-    pBox.innerHTML = `<iframe src="${m.video}" style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
-  } else if (m.video.endsWith(".mp4") || m.video.endsWith(".webm")) {
-    pBox.innerHTML = `<video controls src="${m.video}" style="width:100%;max-height:75vh;border-radius:10px;"></video>`;
-  } else {
-    pBox.innerHTML = `<div class="no-video-msg">Video formati qo‘llab-quvvatlanmaydi.</div>`;
+      } else if (videoInfo.type === "youtube") {
+        pBox.innerHTML = `<iframe src="${videoInfo.src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      } else if (videoInfo.type === "file") {
+        pBox.innerHTML = `<video controls src="${videoInfo.src}"></video>`;
+      } else {
+        pBox.innerHTML = `<div class="no-video-msg">Video formati qo‘llab-quvvatlanmaydi.</div>`;
+      }
+    }
+
     function selectMovie(idx, scrollToDetail = false) {
       selectedIdx = idx;
       currentSlide = idx;
@@ -857,12 +894,12 @@
       document.getElementById("fType").value = "Kino";
       document.getElementById("fPoster").value = "tungi.webp";
       document.getElementById("fGenre").value = "";
-      document.getElementById("fCountry").value = "AQSH";
+      document.getElementById("fCountry").value = "O'zbekiston";
       document.getElementById("fYear").value = "2026";
       document.getElementById("fLang").value = "O'zbek tilida";
       document.getElementById("fDuration").value = "";
       document.getElementById("fAge").value = "16+";
-      document.getElementById("fRating").value = "10";
+      document.getElementById("fRating").value = "8.5";
       document.getElementById("fDirector").value = "";
       document.getElementById("fActors").value = "";
       document.getElementById("fDesc").value = "";
@@ -929,14 +966,17 @@
       }
 
       persist();
-      render();
       closeEditModal();
+      render();
     }
 
     function deleteMovie(idx) {
       if (!isAdmin || !movies[idx]) return;
-      if (!confirm(`"${movies[idx].title}" o‘chirilsinmi?`)) return;
+      if (!confirm(`"${movies[idx].title}" ni o‘chirishni xohlaysizmi?`)) return;
       movies.splice(idx, 1);
+      if (!movies.length) {
+        movies = [...DEFAULT_MOVIES];
+      }
       if (selectedIdx >= movies.length) selectedIdx = 0;
       if (currentSlide >= movies.length) currentSlide = 0;
       persist();
@@ -944,17 +984,12 @@
     }
 
     function copyCode() {
-      if (!isAdmin) return;
-      const code = "const DEFAULT_MOVIES = " + JSON.stringify(movies, null, 2) + ";";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(() => {
-          alert("Kod nusxalandi!");
-        }).catch(() => {
-          prompt("Kodni nusxalab oling:", code);
-        });
-      } else {
-        prompt("Kodni nusxalab oling:", code);
-      }
+      const updatedHtml = document.documentElement.outerHTML;
+      navigator.clipboard?.writeText(updatedHtml).then(() => {
+        alert("Sahifa kodi nusxalandi!");
+      }).catch(() => {
+        alert("Kodni qo‘lda nusxalang.");
+      });
     }
 
     render();
