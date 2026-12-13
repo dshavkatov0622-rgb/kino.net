@@ -438,11 +438,6 @@
     .btn-red { background: #7f1d1d; color: #fecaca; border: 1px solid #991b1b; }
     .btn-red:hover { background: #991b1b; }
 
-    /* Faqat ?admin=1 bo'lganda ko'rinadi */
-    .admin-only { display: none !important; }
-    body.is-admin .admin-only { display: inline-flex !important; }
-    body.is-admin .card-admin-bar.admin-only { display: flex !important; }
-
     /* Modal */
     .modal-overlay {
       position: fixed;
@@ -528,16 +523,18 @@
       </select>
 
       <input type="text" class="search-box" id="searchInput" placeholder="Qidirish..." oninput="render()" />
+      <button type="button" class="btn btn-green" onclick="openAddModal()">+ Kino yuklash</button>
     </div>
   </header>
 
   <main class="container">
-    <!-- 1. Premyeralar banneri -->
+    <!-- 1. Premyeralar banneri (har 3 soniyada keyingi premyeraga o'tadi) -->
     <div class="section-head">
       <div>
         <h2 class="section-title">Premyeralar</h2>
+        <p class="section-sub">Har 3 soniyada yangi premyera almashadi</p>
       </div>
-      <button type="button" class="btn btn-green admin-only" onclick="openAddModal()">+ Kino yuklash</button>
+      <button type="button" class="btn btn-green" onclick="openAddModal()">+ Kino yuklash</button>
     </div>
 
     <section class="premiere-wrapper" id="premiereSection">
@@ -559,8 +556,9 @@
 
           <div class="premiere-actions">
             <button type="button" class="btn btn-green" onclick="startWatching(currentSlide)">▶ Tomosha qilish</button>
-            <button type="button" class="btn btn-dark admin-only" onclick="openEditModal(currentSlide)">✎ Tahrirlash</button>
-            <button type="button" class="btn btn-red admin-only" onclick="deleteMovie(currentSlide)">🗑 O‘chirish</button>
+            <button type="button" class="btn btn-green" onclick="openAddModal()">+ Kino yuklash</button>
+            <button type="button" class="btn btn-dark" onclick="openEditModal(currentSlide)">✎ Tahrirlash</button>
+            <button type="button" class="btn btn-red" onclick="deleteMovie(currentSlide)">🗑 O‘chirish</button>
           </div>
         </div>
 
@@ -608,7 +606,7 @@
         <div class="premiere-actions" style="margin-top:0;">
           <span class="share-status" id="shareStatus"></span>
           <button type="button" class="btn btn-green" onclick="shareMovie()">🔗 Ulashish</button>
-          <button type="button" class="btn btn-dark admin-only" onclick="openEditModal(activeWatchIdx)">✎ Tahrirlash</button>
+          <button type="button" class="btn btn-dark" onclick="openEditModal(activeWatchIdx)">✎ Tahrirlash</button>
         </div>
       </div>
 
@@ -678,7 +676,7 @@
     <!-- 4. Barcha kinolar va seriallar katalogi -->
     <div class="section-head">
       <h2 class="section-title">Barcha kinolar va seriallar</h2>
-      <button type="button" class="btn btn-green admin-only" onclick="openAddModal()">+ Kino yuklash</button>
+      <button type="button" class="btn btn-green" onclick="openAddModal()">+ Kino yuklash</button>
     </div>
     <div class="grid" id="moviesGrid"></div>
   </main>
@@ -765,7 +763,7 @@
 
         <div class="modal-actions">
           <button type="button" class="btn btn-dark" onclick="closeEditModal()">Bekor qilish</button>
-          <button type="submit" class="btn btn-green">Saqlash</button>
+          <button type="submit" class="btn btn-green">Kino yuklash</button>
         </div>
       </form>
     </div>
@@ -773,6 +771,7 @@
 
   <script>
     const STORAGE_KEY = "kinonet_layout_v4";
+    const PREMIERE_INTERVAL_MS = 3000;
 
     const DEFAULT_MOVIES = [
       {
@@ -809,16 +808,13 @@
       }
     ];
 
-    const isAdmin = new URLSearchParams(window.location.search).get("admin") === "1";
-    if (isAdmin) {
-      document.body.classList.add("is-admin");
-    }
-
     let movies = loadMovies();
     let activeType = "all";
     let topType = "all";
     let currentSlide = 0;
     let activeWatchIdx = null;
+    let isHovered = false;
+    let premiereTimer = null;
 
     function loadMovies() {
       try {
@@ -925,6 +921,7 @@
     function setSlide(idx) {
       currentSlide = idx;
       renderPremiere();
+      restartPremiereTimer();
     }
 
     function prevSlide() {
@@ -933,6 +930,16 @@
 
     function nextSlide() {
       setSlide((currentSlide + 1) % movies.length);
+    }
+
+    function restartPremiereTimer() {
+      if (premiereTimer) clearInterval(premiereTimer);
+      premiereTimer = setInterval(() => {
+        const modalOpen = document.getElementById("editModal").classList.contains("open");
+        if (isHovered || modalOpen || activeWatchIdx !== null || movies.length < 2) return;
+        currentSlide = (currentSlide + 1) % movies.length;
+        renderPremiere();
+      }, PREMIERE_INTERVAL_MS);
     }
 
     function startWatching(idx) {
@@ -957,7 +964,7 @@
         pBox.innerHTML = `
           <div class="no-video-msg">
             Bu film uchun hali video havolasi kiritilmagan.<br/>
-            Admin rejimida (<code>?admin=1</code>) <b>Tahrirlash</b> orqali video havolasini qo‘shing.
+            <b>Tahrirlash</b> tugmasi orqali YouTube yoki video havolasini qo‘shing.
           </div>`;
       } else if (videoInfo.type === "youtube") {
         pBox.innerHTML = `<iframe src="${videoInfo.src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
@@ -990,6 +997,7 @@
       activeWatchIdx = null;
       document.getElementById("playerContainer").innerHTML = "";
       document.getElementById("watchPanel").classList.remove("active");
+      restartPremiereTimer();
     }
 
     function shareMovie() {
@@ -1048,7 +1056,7 @@
               <div class="card-title">${m.title}</div>
               <div class="card-sub">${m.genre || ""}</div>
             </div>
-            <div class="card-admin-bar admin-only">
+            <div class="card-admin-bar">
               <button type="button" class="btn btn-dark btn-edit" onclick="openEditModal(${m._idx})">✎ Tahrirlash</button>
               <button type="button" class="btn btn-red" onclick="deleteMovie(${m._idx})">🗑</button>
             </div>
@@ -1058,7 +1066,6 @@
     }
 
     function openAddModal() {
-      if (!isAdmin) return;
       document.getElementById("modalHeading").textContent = "Yangi kino / serial yuklash";
       document.getElementById("editIdx").value = "";
       document.getElementById("fTitle").value = "";
@@ -1079,7 +1086,6 @@
     }
 
     function openEditModal(idx) {
-      if (!isAdmin) return;
       const m = movies[idx];
       if (!m) return;
       document.getElementById("modalHeading").textContent = "Tahrirlash";
@@ -1107,7 +1113,6 @@
 
     function saveMovie(e) {
       e.preventDefault();
-      if (!isAdmin) return;
       const idx = document.getElementById("editIdx").value;
       const item = {
         title: document.getElementById("fTitle").value.trim(),
@@ -1137,13 +1142,14 @@
       persist();
       closeEditModal();
       render();
+      restartPremiereTimer();
       if (activeWatchIdx !== null) {
         startWatching(currentSlide);
       }
     }
 
     function deleteMovie(idx) {
-      if (!isAdmin || !movies[idx]) return;
+      if (!movies[idx]) return;
       if (!confirm(`"${movies[idx].title}" ni o‘chirishni xohlaysizmi?`)) return;
       movies.splice(idx, 1);
       if (!movies.length) {
@@ -1155,7 +1161,12 @@
       render();
     }
 
+    const stageEl = document.getElementById("premiereStage");
+    stageEl.addEventListener("mouseenter", () => { isHovered = true; });
+    stageEl.addEventListener("mouseleave", () => { isHovered = false; });
+
     render();
+    restartPremiereTimer();
   </script>
 </body>
 </html>
