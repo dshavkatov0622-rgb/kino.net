@@ -3,131 +3,419 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KINO.NET — Kodli Demo Pleer</title>
+  <title>KINO.NET — Onlayn Kinolar va Seriallar</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: #0d121a; color: #f1f5f9; min-height: 100vh; padding: 24px; }
-    .wrap { max-width: 960px; margin: 0 auto; background: #121822; border: 1px solid #222e42; border-radius: 14px; padding: 22px; }
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-    .title { font-size: 22px; font-weight: 800; }
-    .screen {
-      position: relative;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: #0d121a; color: #f1f5f9; min-height: 100vh; }
+
+    header {
+      background: #121822;
+      border-bottom: 1px solid #1e293b;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .logo { font-size: 22px; font-weight: 900; letter-spacing: 0.5px; color: #ffffff; cursor: pointer; }
+    .logo span { color: #16a34a; }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: 1px solid transparent;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn:hover, .nav-btn.active { background: #1e293b; color: #fff; border-color: #334155; }
+    .search-box {
+      background: #0b0f17;
+      border: 1px solid #283548;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      min-width: 220px;
+      outline: none;
+    }
+    .search-box:focus { border-color: #16a34a; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; }
+    .hero {
+      background: linear-gradient(120deg, rgba(22, 163, 74, 0.16), rgba(15, 23, 42, 0.92));
+      border: 1px solid #223044;
+      border-radius: 16px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .hero-poster {
+      width: 200px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #090d14;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(22, 163, 74, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+    .hero p { color: #94a3b8; font-size: 15px; line-height: 1.55; margin-bottom: 18px; max-width: 680px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #15803d; }
+    .btn-secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .section-title { font-size: 20px; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #121822;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #16a34a; }
+    .card img { width: 100%; height: 265px; object-fit: cover; background: #090d14; }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card-title { font-size: 15px; font-weight: 700; color: #f8fafc; }
+    .card-meta { font-size: 12px; color: #94a3b8; }
+
+    /* Modal Player */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.86);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 920px;
+      background: #121822;
+      border: 1px solid #263347;
+      border-radius: 16px;
+      padding: 20px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .modal-title { font-size: 20px; font-weight: 800; }
+    .close-btn {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    video { width: 100%; max-height: 480px; border-radius: 10px; background: #000; }
+
+    .sim-box {
       aspect-ratio: 16 / 9;
-      background: radial-gradient(circle at top, #1e293b 0%, #06090e 75%);
+      background: radial-gradient(circle at top, #1e293b 0%, #06090e 78%);
       border: 1px solid #253247;
       border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
       text-align: center;
+      padding: 20px;
       gap: 10px;
     }
-    .badge { background: #16a34a; color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
-    .big-time { font-size: 36px; font-weight: 900; letter-spacing: 1px; }
-    .sub { color: #94a3b8; font-size: 14px; max-width: 560px; line-height: 1.5; }
-    .bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    input[type="range"] { flex: 1; min-width: 180px; accent-color: #16a34a; cursor: pointer; }
-    button, select {
-      border: none; border-radius: 8px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    .sim-badge { background: #16a34a; color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .sim-time { font-size: 34px; font-weight: 900; }
+    .sim-desc { color: #94a3b8; font-size: 14px; max-width: 560px; }
+    .sim-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .sim-controls input[type="range"] { flex: 1; min-width: 160px; accent-color: #16a34a; }
+    .modal-desc { color: #94a3b8; font-size: 14px; line-height: 1.55; margin-top: 14px; }
+
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-poster { margin: 0 auto; width: 165px; height: 230px; }
+      .btn-row { justify-content: center; }
     }
-    .btn-green { background: #16a34a; color: #fff; }
-    .btn-dark { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
-    select { background: #0b0f17; color: #fff; border: 1px solid #334155; }
-    .note { margin-top: 14px; font-size: 12px; color: #94a3b8; line-height: 1.5; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <div class="title">Tungi Bo'rilar — 1-qism (Kodli Demo Rejim)</div>
-      <select id="partSelect" onchange="changePart()">
-        <option value="2431">To‘liq vaqt: 40:31 (2431 soniya)</option>
-        <option value="1215">1-bo‘lim: 20:15 (1215 soniya)</option>
-        <option value="1216">2-bo‘lim: 20:16 (1216 soniya)</option>
-      </select>
-    </div>
+  <header>
+    <div class="logo" onclick="setCategory('all')">KINO<span>.NET</span></div>
+    <nav class="nav-links">
+      <button class="nav-btn active" data-cat="all" onclick="setCategory('all')">Barchasi</button>
+      <button class="nav-btn" data-cat="Serial" onclick="setCategory('Serial')">Seriallar</button>
+      <button class="nav-btn" data-cat="Kino" onclick="setCategory('Kino')">Kinolar</button>
+    </nav>
+    <input id="searchInput" class="search-box" type="search" placeholder="Film yoki serial qidirish..." oninput="renderMovies()" />
+  </header>
 
-    <div class="screen">
-      <span class="badge" id="statusBadge">TO‘XTATILGAN</span>
-      <div class="big-time" id="timeDisplay">00:00 / 40:31</div>
-      <p class="sub" id="sceneText">Fayl yuklanmasdan faqat kod orqali ishlaydigan simulyatsiya pleyeri. Haqiqiy tasvir uchun keyin .mp4 havola ulanadi.</p>
-    </div>
+  <main class="container">
+    <section class="hero" id="heroBox"></section>
+    <h2 class="section-title" id="catalogTitle">Katalog</h2>
+    <div class="grid" id="movieGrid"></div>
+  </main>
 
-    <div class="bar">
-      <button type="button" class="btn-green" id="playBtn" onclick="togglePlay()">▶ Boshlash</button>
-      <button type="button" class="btn-dark" onclick="resetPlayer()">↺ Boshiga</button>
-      <input type="range" id="seekBar" min="0" max="2431" value="0" oninput="seekTo(this.value)" />
+  <div class="modal-backdrop" id="playerModal" onclick="backdropClose(event)">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Pleer</div>
+        <button class="close-btn" onclick="closePlayer()">✕ Yopish</button>
+      </div>
+      <div id="playerArea"></div>
+      <p class="modal-desc" id="modalDesc"></p>
     </div>
-
-    <p class="note">
-      Eslatma: bu sahifa faqat kod (HTML/CSS/JS) orqali ishlaydi va hech qanday MB fayl talab qilmaydi. Haqiqiy video tasvirini ko‘rsatish uchun esa `.mp4` fayl havolasi kerak bo‘ladi.
-    </p>
   </div>
 
   <script>
-    let totalSec = 2431;
-    let curSec = 0;
-    let playing = false;
-    let timer = null;
+    // Haqiqiy video ko'rinishi uchun "video" maydoniga to'g'ridan-to'g'ri .mp4 havola yoki 100 MB dan kichik fayl nomini yozing.
+    // Agar "video" bo'sh qoldirilsa, pleer avtomatik simulyatsiya rejimida ishlaydi.
+    const DEFAULT_MOVIES = [
+      {
+        id: "tungi-borilar-1",
+        title: "Tungi Bo'rilar — 1-qism",
+        category: "Serial",
+        genre: "Fantastika, Jangari",
+        year: 2012,
+        durationSec: 2431, // 40:31
+        poster: "tungi.webp",
+        video: "",
+        description: "Oddiy o'smir kutilmagan tungi voqealar va g'ayritabiiy kuchlar bilan to'qnashadi; uning hayoti va atrofidagi odamlar bilan munosabatlari keskin o'zgaradi."
+      },
+      {
+        id: "tungi-borilar-2",
+        title: "Tungi Bo'rilar — 2-qism",
+        category: "Serial",
+        genre: "Fantastika, Drama",
+        year: 2012,
+        durationSec: 2431,
+        poster: "tungi.webp",
+        video: "",
+        description: "Voqealar davomida yangi sirlar ochiladi va qahramonlar oldida muhim tanlovlar paydo bo'ladi."
+      }
+    ];
 
-    function fmt(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
-      return `${m}:${s}`;
+    let currentCat = "all";
+    let simTimer = null;
+    let simPlaying = false;
+    let simCur = 0;
+    let simTotal = 2431;
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
     }
 
-    function updateUI() {
-      document.getElementById("timeDisplay").textContent = `${fmt(curSec)} / ${fmt(totalSec)}`;
-      document.getElementById("seekBar").max = totalSec;
-      document.getElementById("seekBar").value = curSec;
-      const pct = totalSec ? Math.floor((curSec / totalSec) * 100) : 0;
-      document.getElementById("sceneText").textContent =
-        `Kodli simulyatsiya jarayoni: ${pct}% bajarildi. (0 MB fayl ishlatilmoqda)`;
+    function setCategory(cat) {
+      currentCat = cat;
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderMovies();
     }
 
-    function togglePlay() {
-      playing = !playing;
-      document.getElementById("playBtn").textContent = playing ? "⏸ Pauza" : "▶ Boshlash";
-      document.getElementById("statusBadge").textContent = playing ? "IJRO ETILMOQDA" : "PAUZADA";
+    function renderHero() {
+      const mainMovie = DEFAULT_MOVIES[0];
+      const fallbackPoster = "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" viewBox="0 0 300 420">
+          <rect width="300" height="420" fill="#111827"/>
+          <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="20" font-weight="bold">KINO.NET</text>
+          <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#4ade80" font-family="sans-serif" font-size="14">Tungi Bo'rilar</text>
+        </svg>`
+      );
 
-      if (timer) clearInterval(timer);
-      if (playing) {
-        timer = setInterval(() => {
-          if (curSec < totalSec) {
-            curSec++;
-            updateUI();
+      document.getElementById("heroBox").innerHTML = `
+        <img class="hero-poster" src="${mainMovie.poster}" alt="${mainMovie.title}" onerror="this.src='${fallbackPoster}'" />
+        <div>
+          <span class="tag">${mainMovie.category} • ${mainMovie.year} • ${mainMovie.genre}</span>
+          <h1>${mainMovie.title}</h1>
+          <p>${mainMovie.description}</p>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="openMovie('${mainMovie.id}')">▶ Tomosha qilish</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMovies() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filtered = DEFAULT_MOVIES.filter((m) => {
+        const catOk = currentCat === "all" || m.category === currentCat;
+        const qOk = !q || m.title.toLowerCase().includes(q) || m.genre.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      document.getElementById("catalogTitle").textContent =
+        currentCat === "all" ? "Katalog" : `${currentCat}lar`;
+
+      const fallbackPoster = "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" viewBox="0 0 300 420">
+          <rect width="300" height="420" fill="#111827"/>
+          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="18">KINO.NET</text>
+        </svg>`
+      );
+
+      document.getElementById("movieGrid").innerHTML = filtered.map((m) => `
+        <div class="card" onclick="openMovie('${m.id}')">
+          <img src="${m.poster}" alt="${m.title}" onerror="this.src='${fallbackPoster}'" />
+          <div class="card-body">
+            <div class="card-title">${m.title}</div>
+            <div class="card-meta">${m.category} • ${m.year} • ${fmtTime(m.durationSec)}</div>
+          </div>
+        </div>
+      `).join("") || `<p style="color:#94a3b8">Hech narsa topilmadi.</p>`;
+    }
+
+    function stopSim() {
+      simPlaying = false;
+      if (simTimer) {
+        clearInterval(simTimer);
+        simTimer = null;
+      }
+    }
+
+    function updateSimUI() {
+      const timeEl = document.getElementById("simTime");
+      const rangeEl = document.getElementById("simRange");
+      const pctEl = document.getElementById("simPct");
+      if (!timeEl || !rangeEl || !pctEl) return;
+      timeEl.textContent = `${fmtTime(simCur)} / ${fmtTime(simTotal)}`;
+      rangeEl.value = simCur;
+      const pct = simTotal ? Math.floor((simCur / simTotal) * 100) : 0;
+      pctEl.textContent = `Simulyatsiya jarayoni: ${pct}% (.mp4 havola kiritilsa, haqiqiy video chiqadi)`;
+    }
+
+    function toggleSimPlay() {
+      simPlaying = !simPlaying;
+      const btn = document.getElementById("simPlayBtn");
+      const badge = document.getElementById("simBadge");
+      if (btn) btn.textContent = simPlaying ? "⏸ Pauza" : "▶ Boshlash";
+      if (badge) badge.textContent = simPlaying ? "IJRO ETILMOQDA" : "PAUZADA";
+
+      if (simTimer) clearInterval(simTimer);
+      if (simPlaying) {
+        simTimer = setInterval(() => {
+          if (simCur < simTotal) {
+            simCur++;
+            updateSimUI();
           } else {
-            playing = false;
-            clearInterval(timer);
-            document.getElementById("playBtn").textContent = "▶ Boshlash";
-            document.getElementById("statusBadge").textContent = "TUGADI";
+            stopSim();
+            if (btn) btn.textContent = "▶ Boshlash";
+            if (badge) badge.textContent = "TUGADI";
           }
         }, 1000);
       }
     }
 
-    function resetPlayer() {
-      playing = false;
-      if (timer) clearInterval(timer);
-      curSec = 0;
-      document.getElementById("playBtn").textContent = "▶ Boshlash";
-      document.getElementById("statusBadge").textContent = "TO‘XTATILGAN";
-      updateUI();
+    function resetSim() {
+      stopSim();
+      simCur = 0;
+      const btn = document.getElementById("simPlayBtn");
+      const badge = document.getElementById("simBadge");
+      if (btn) btn.textContent = "▶ Boshlash";
+      if (badge) badge.textContent = "TO'XTATILGAN";
+      updateSimUI();
     }
 
-    function seekTo(val) {
-      curSec = Number(val) || 0;
-      updateUI();
+    function seekSim(val) {
+      simCur = Number(val) || 0;
+      updateSimUI();
     }
 
-    function changePart() {
-      totalSec = Number(document.getElementById("partSelect").value) || 2431;
-      resetPlayer();
+    function openMovie(id) {
+      const movie = DEFAULT_MOVIES.find((m) => m.id === id);
+      if (!movie) return;
+
+      stopSim();
+      document.getElementById("modalTitle").textContent = movie.title;
+      document.getElementById("modalDesc").textContent = movie.description;
+
+      const area = document.getElementById("playerArea");
+      if (movie.video && movie.video.trim() !== "") {
+        area.innerHTML = `<video src="${movie.video.trim()}" controls autoplay playsinline></video>`;
+      } else {
+        simTotal = movie.durationSec || 2431;
+        simCur = 0;
+        area.innerHTML = `
+          <div class="sim-box">
+            <span class="sim-badge" id="simBadge">TO'XTATILGAN</span>
+            <div class="sim-time" id="simTime">00:00 / ${fmtTime(simTotal)}</div>
+            <p class="sim-desc" id="simPct">Simulyatsiya jarayoni: 0% (.mp4 havola kiritilsa, haqiqiy video chiqadi)</p>
+          </div>
+          <div class="sim-controls">
+            <button type="button" class="btn-primary" id="simPlayBtn" onclick="toggleSimPlay()">▶ Boshlash</button>
+            <button type="button" class="btn-secondary" onclick="resetSim()">↺ Boshiga</button>
+            <input type="range" id="simRange" min="0" max="${simTotal}" value="0" oninput="seekSim(this.value)" />
+          </div>
+        `;
+        updateSimUI();
+      }
+
+      document.getElementById("playerModal").classList.add("open");
     }
 
-    updateUI();
+    function closePlayer() {
+      stopSim();
+      document.getElementById("playerArea").innerHTML = "";
+      document.getElementById("playerModal").classList.remove("open");
+    }
+
+    function backdropClose(e) {
+      if (e.target.id === "playerModal") closePlayer();
+    }
+
+    renderHero();
+    renderMovies();
   </script>
 </body>
 </html>
