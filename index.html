@@ -256,7 +256,6 @@
       align-items: center;
       justify-content: center;
     }
-    .player-box-wrap iframe,
     .player-box-wrap video {
       width: 100%;
       height: 100%;
@@ -451,7 +450,6 @@
     }
     .field input[type="file"] { padding: 7px; font-size: 13px; }
     .field textarea { resize: vertical; min-height: 68px; }
-    .source-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
     .source-box {
       background: #0c1119;
       border: 1px solid #222f42;
@@ -669,7 +667,7 @@
     <div class="grid" id="moviesGrid"></div>
   </main>
 
-  <!-- Add / Edit Modal (?admin=1 uchun) -->
+  <!-- Add / Edit Modal (?admin=1 uchun — faqat oddiy MP4 / fayl) -->
   <div class="modal-overlay" id="editModal">
     <div class="modal-box">
       <h3 id="modalHeading">Yangi kino / serial qo‘shish</h3>
@@ -690,7 +688,7 @@
         </div>
 
         <div class="field">
-          <label>Poster rasm fayli (GitHub repozitoriydagi nom yoki rasm havolasi) *</label>
+          <label>Poster rasm fayli (repozitoriy nomi yoki rasm fayl yo‘li) *</label>
           <input type="text" id="fPoster" required placeholder="tungi.webp" />
         </div>
 
@@ -744,40 +742,22 @@
           <textarea id="fDesc" placeholder="Film haqida qisqacha ma'lumot..."></textarea>
         </div>
 
-        <!-- Video manbasi: YouTube yoki Oddiy fayl -->
+        <!-- Faqat oddiy MP4 / video fayl -->
         <div class="source-box">
-          <label style="display:block;font-size:13px;color:#cbd5e1;margin-bottom:8px;font-weight:700;">
-            Video manbasini tanlang
-          </label>
-          <div class="source-tabs">
-            <button type="button" class="chip-btn active" id="srcTab-youtube" onclick="switchSourceMode('youtube')">YouTube havola</button>
-            <button type="button" class="chip-btn" id="srcTab-file" onclick="switchSourceMode('file')">Oddiy video fayl (.mp4 / .webm)</button>
+          <div class="field">
+            <label>Ko‘rish uchun MP4 fayl nomi yoki havolasi (.mp4 / .webm)</label>
+            <input type="text" id="fFileUrl" placeholder="masalan: Tungi_Borilar_1_1.mp4" />
           </div>
-
-          <div id="modeYoutubeBox">
-            <div class="field" style="margin-bottom:0;">
-              <label>YouTube video havolasi</label>
-              <input type="text" id="fYoutubeUrl" placeholder="https://www.youtube.com/watch?v=... yoki https://youtu.be/..." />
-              <p class="hint-text">Ochiq (Public) va cheklovsiz YouTube havolasini kiriting.</p>
-            </div>
-          </div>
-
-          <div id="modeFileBox" style="display:none;">
-            <div class="field">
-              <label>Ko‘rish uchun video fayl havolasi (.mp4 / .webm) yoki repozitoriy fayl nomi</label>
-              <input type="text" id="fFileUrl" placeholder="masalan: Tungi_Borilar_1_1.mp4" />
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label>Yoki kompyuterdan video fayl tanlang</label>
-              <input type="file" id="fVideoFile" accept="video/mp4,video/webm,video/ogg,video/*" onchange="handleLocalVideoSelect(event)" />
-              <p class="hint-text" id="localFileInfo">Fayl tanlansa, shu brauzerda darhol ko‘rish mumkin; boshqalar ko‘rishi uchun .mp4 faylni GitHub’ga yuklab, nomini/havolasini yozing.</p>
-            </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Yoki kompyuterdan MP4 / video fayl tanlang</label>
+            <input type="file" id="fVideoFile" accept="video/mp4,video/webm,video/ogg,video/*" onchange="handleLocalVideoSelect(event)" />
+            <p class="hint-text" id="localFileInfo">Fayl tanlansa, shu brauzerda darhol ko‘rish mumkin; boshqalar ham ko‘rishi uchun .mp4 fayl manzilini yozing yoki yuklang.</p>
           </div>
         </div>
 
         <div class="field">
-          <label>Yuklab olish fayl havolasi (.mp4 / .webm / fayl havolasi)</label>
-          <input type="text" id="fDownload" placeholder="masalan: tungi2.webm" />
+          <label>Yuklab olish fayl nomi yoki havolasi (.mp4 / .webm)</label>
+          <input type="text" id="fDownload" placeholder="masalan: tungi2.webm yoki Tungi_Borilar_1_1.mp4" />
         </div>
 
         <div class="modal-actions">
@@ -789,7 +769,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "kinonet_layout_v5";
+    const STORAGE_KEY = "kinonet_layout_v6";
     const PREMIERE_INTERVAL_MS = 3000;
 
     const DEFAULT_MOVIES = [
@@ -824,7 +804,7 @@
         director: "—",
         actors: "—",
         desc: "Do‘stlik, sinovlar va hayotiy qarorlar haqidagi drama.",
-        video: "https://www.youtube.com/embed/vtwFkqEk8HE",
+        video: "",
         downloadUrl: ""
       }
     ];
@@ -841,7 +821,6 @@
     let activeWatchIdx = null;
     let isHovered = false;
     let premiereTimer = null;
-    let currentSourceMode = "youtube";
     let pickedLocalFileUrl = "";
     let pickedLocalFileName = "";
 
@@ -862,11 +841,6 @@
       } catch (e) {}
     }
 
-    function isYouTubeString(str) {
-      const u = (str || "").toLowerCase();
-      return u.includes("youtube.com/") || u.includes("youtu.be/");
-    }
-
     function normalizeVideoUrl(rawUrl) {
       const url = (rawUrl || "").trim();
       if (!url) return { type: "none", src: "" };
@@ -875,38 +849,12 @@
         return { type: "file", src: url };
       }
 
-      if (url.includes("youtube.com/embed/")) {
-        return { type: "youtube", src: url.split("?")[0] };
-      }
-      if (url.includes("watch?v=")) {
-        const id = url.split("watch?v=")[1].split("&")[0].split("#")[0];
-        return { type: "youtube", src: `https://www.youtube.com/embed/${id}` };
-      }
-      if (url.includes("youtu.be/")) {
-        const id = url.split("youtu.be/")[1].split("?")[0].split("#")[0];
-        return { type: "youtube", src: `https://www.youtube.com/embed/${id}` };
-      }
-      if (url.includes("youtube.com/shorts/")) {
-        const id = url.split("shorts/")[1].split("?")[0].split("#")[0];
-        return { type: "youtube", src: `https://www.youtube.com/embed/${id}` };
-      }
-
       const lower = url.toLowerCase().split("?")[0];
       if (lower.endsWith(".mp4") || lower.endsWith(".webm") || lower.endsWith(".ogg") || lower.endsWith(".mkv")) {
         return { type: "file", src: url };
       }
 
       return { type: "unsupported", src: url };
-    }
-
-    function getWatchUrl(rawUrl) {
-      const url = (rawUrl || "").trim();
-      if (!url) return "";
-      if (url.includes("youtube.com/embed/")) {
-        const id = url.split("embed/")[1].split("?")[0].split("#")[0];
-        return `https://www.youtube.com/watch?v=${id}`;
-      }
-      return url;
     }
 
     function showStatus(msg) {
@@ -926,14 +874,13 @@
 
       const rawTarget = (m.downloadUrl || m.video || "").trim();
       if (!rawTarget) {
-        showStatus("Bu film uchun yuklab olish havolasi hali qo‘shilmagan.");
+        showStatus("Bu film uchun yuklab olish fayli hali qo‘shilmagan.");
         return;
       }
 
-      const cleanUrl = getWatchUrl(rawTarget);
-      const lower = cleanUrl.toLowerCase().split("?")[0];
+      const lower = rawTarget.toLowerCase().split("?")[0];
       const isDirectFile =
-        cleanUrl.startsWith("blob:") ||
+        rawTarget.startsWith("blob:") ||
         lower.endsWith(".mp4") ||
         lower.endsWith(".webm") ||
         lower.endsWith(".ogg") ||
@@ -941,9 +888,9 @@
 
       if (isDirectFile) {
         const a = document.createElement("a");
-        a.href = cleanUrl;
+        a.href = rawTarget;
         const safeName = (m.title || "kino").replace(/[^\w\s-]/g, "").trim() || "kino";
-        const ext = (!cleanUrl.startsWith("blob:") && lower.split(".").pop()) || "mp4";
+        const ext = (!rawTarget.startsWith("blob:") && lower.split(".").pop()) || "mp4";
         a.download = `${safeName}.${ext}`;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
@@ -954,16 +901,8 @@
         return;
       }
 
-      window.open(cleanUrl, "_blank", "noopener,noreferrer");
-      showStatus("Video manbasi yangi oynada ochildi.");
-    }
-
-    function switchSourceMode(mode) {
-      currentSourceMode = mode;
-      document.getElementById("srcTab-youtube").classList.toggle("active", mode === "youtube");
-      document.getElementById("srcTab-file").classList.toggle("active", mode === "file");
-      document.getElementById("modeYoutubeBox").style.display = mode === "youtube" ? "block" : "none";
-      document.getElementById("modeFileBox").style.display = mode === "file" ? "block" : "none";
+      window.open(rawTarget, "_blank", "noopener,noreferrer");
+      showStatus("Fayl havolasi yangi oynada ochildi.");
     }
 
     function handleLocalVideoSelect(e) {
@@ -971,7 +910,7 @@
       if (!file) return;
       pickedLocalFileUrl = URL.createObjectURL(file);
       pickedLocalFileName = file.name;
-      document.getElementById("localFileInfo").textContent = `Tanlangan fayl: ${file.name} (brauzer pleeriga ulandi).`;
+      document.getElementById("localFileInfo").textContent = `Tanlangan fayl: ${file.name} (brauzer MP4 pleeriga ulandi).`;
     }
 
     function filterType(type, btn) {
@@ -1078,15 +1017,13 @@
       if (videoInfo.type === "none") {
         pBox.innerHTML = `
           <div class="no-video-msg">
-            Bu film uchun hali video manbasi kiritilmagan.<br/>
-            Admin rejimida (<code>?admin=1</code>) <b>Tahrirlash</b> orqali YouTube yoki video fayl manbasini qo‘shing.
+            Bu film uchun hali MP4 video fayl kiritilmagan.<br/>
+            Admin rejimida (<code>?admin=1</code>) <b>Tahrirlash</b> orqali .mp4 / .webm faylni qo‘shing.
           </div>`;
-      } else if (videoInfo.type === "youtube") {
-        pBox.innerHTML = `<iframe src="${videoInfo.src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
       } else if (videoInfo.type === "file") {
         pBox.innerHTML = `<video controls src="${videoInfo.src}"></video>`;
       } else {
-        pBox.innerHTML = `<div class="no-video-msg">Video formati qo‘llab-quvvatlanmaydi (.mp4/.webm yoki YouTube havola kiriting).</div>`;
+        pBox.innerHTML = `<div class="no-video-msg">Faqat oddiy video fayl (.mp4 / .webm) qo‘llab-quvvatlanadi.</div>`;
       }
 
       const imgEl = document.getElementById("dPoster");
@@ -1182,23 +1119,9 @@
       pickedLocalFileUrl = "";
       pickedLocalFileName = "";
       document.getElementById("fVideoFile").value = "";
+      document.getElementById("fFileUrl").value = (videoVal || "").trim();
       document.getElementById("localFileInfo").textContent =
-        "Fayl tanlansa, shu brauzerda darhol ko‘rish mumkin; boshqalar ko‘rishi uchun .mp4 faylni GitHub’ga yuklab, nomini/havolasini yozing.";
-
-      const v = (videoVal || "").trim();
-      if (isYouTubeString(v)) {
-        document.getElementById("fYoutubeUrl").value = v;
-        document.getElementById("fFileUrl").value = "";
-        switchSourceMode("youtube");
-      } else if (v) {
-        document.getElementById("fFileUrl").value = v;
-        document.getElementById("fYoutubeUrl").value = "";
-        switchSourceMode("file");
-      } else {
-        document.getElementById("fYoutubeUrl").value = "";
-        document.getElementById("fFileUrl").value = "";
-        switchSourceMode("youtube");
-      }
+        "Fayl tanlansa, shu brauzerda darhol ko‘rish mumkin; boshqalar ham ko‘rishi uchun .mp4 fayl manzilini yozing yoki yuklang.";
     }
 
     function openAddModal() {
@@ -1252,13 +1175,8 @@
     }
 
     function resolveSelectedVideo() {
-      const ytVal = document.getElementById("fYoutubeUrl").value.trim();
       const fileUrlVal = document.getElementById("fFileUrl").value.trim();
-
-      if (currentSourceMode === "youtube") {
-        return ytVal || fileUrlVal || pickedLocalFileUrl || "";
-      }
-      return fileUrlVal || pickedLocalFileUrl || ytVal || "";
+      return fileUrlVal || pickedLocalFileUrl || "";
     }
 
     function saveMovie(e) {
