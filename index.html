@@ -172,12 +172,7 @@
 
     /* TOP 10 Bo'limi */
     .top10-section { margin-bottom: 42px; }
-    .top10-filters {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .top10-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .chip-btn {
       background: #141a24;
       color: #cbd5e1;
@@ -249,11 +244,7 @@
       gap: 12px;
       margin-bottom: 14px;
     }
-    .player-title {
-      font-size: 21px;
-      font-weight: 800;
-      color: #ffffff;
-    }
+    .player-title { font-size: 21px; font-weight: 800; color: #ffffff; }
     .player-box-wrap {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -290,11 +281,7 @@
       padding-top: 14px;
       border-top: 1px solid #1e293b;
     }
-    .action-status {
-      font-size: 12px;
-      font-weight: 700;
-      color: #4ade80;
-    }
+    .action-status { font-size: 12px; font-weight: 700; color: #4ade80; }
 
     .detail-top {
       display: grid;
@@ -313,17 +300,8 @@
       background: #0b0f17;
       aspect-ratio: 2 / 3;
     }
-    .detail-poster-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .info-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .detail-poster-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .info-stack { display: flex; flex-direction: column; gap: 10px; }
     .info-card {
       background: #0c1119;
       border: 1px solid #1e283b;
@@ -338,17 +316,8 @@
       color: #94a3b8;
       margin-bottom: 3px;
     }
-    .info-val {
-      font-size: 14px;
-      font-weight: 700;
-      color: #f8fafc;
-      line-height: 1.45;
-    }
-    .info-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .info-val { font-size: 14px; font-weight: 700; color: #f8fafc; line-height: 1.45; }
+    .info-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     /* Umumiy Katalog */
     .grid {
@@ -463,7 +432,7 @@
       border: 1px solid #293548;
       border-radius: 12px;
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       padding: 22px;
       max-height: 92vh;
       overflow-y: auto;
@@ -480,7 +449,17 @@
       color: #fff;
       font-size: 14px;
     }
+    .field input[type="file"] { padding: 7px; font-size: 13px; }
     .field textarea { resize: vertical; min-height: 68px; }
+    .source-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+    .source-box {
+      background: #0c1119;
+      border: 1px solid #222f42;
+      border-radius: 9px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .hint-text { font-size: 12px; color: #94a3b8; margin-top: 6px; line-height: 1.45; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 
     @media (max-width: 820px) {
@@ -765,14 +744,40 @@
           <textarea id="fDesc" placeholder="Film haqida qisqacha ma'lumot..."></textarea>
         </div>
 
-        <div class="field">
-          <label>Ko‘rish uchun video havolasi (YouTube havolasi, embed yoki .mp4 / .webm)</label>
-          <input type="text" id="fVideo" placeholder="https://www.youtube.com/watch?v=... yoki .mp4 havola" />
+        <!-- Video manbasi: YouTube yoki Oddiy fayl -->
+        <div class="source-box">
+          <label style="display:block;font-size:13px;color:#cbd5e1;margin-bottom:8px;font-weight:700;">
+            Video manbasini tanlang
+          </label>
+          <div class="source-tabs">
+            <button type="button" class="chip-btn active" id="srcTab-youtube" onclick="switchSourceMode('youtube')">YouTube havola</button>
+            <button type="button" class="chip-btn" id="srcTab-file" onclick="switchSourceMode('file')">Oddiy video fayl (.mp4 / .webm)</button>
+          </div>
+
+          <div id="modeYoutubeBox">
+            <div class="field" style="margin-bottom:0;">
+              <label>YouTube video havolasi</label>
+              <input type="text" id="fYoutubeUrl" placeholder="https://www.youtube.com/watch?v=... yoki https://youtu.be/..." />
+              <p class="hint-text">Ochiq (Public) va cheklovsiz YouTube havolasini kiriting.</p>
+            </div>
+          </div>
+
+          <div id="modeFileBox" style="display:none;">
+            <div class="field">
+              <label>Video fayl havolasi (.mp4 / .webm) yoki repozitoriy fayl nomi</label>
+              <input type="text" id="fFileUrl" placeholder="masalan: kino.mp4 yoki https://.../kino.mp4" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Yoki kompyuterdan video fayl tanlang</label>
+              <input type="file" id="fVideoFile" accept="video/mp4,video/webm,video/ogg,video/*" onchange="handleLocalVideoSelect(event)" />
+              <p class="hint-text" id="localFileInfo">Fayl tanlansa, shu brauzerda darhol ko‘rish mumkin; boshqalar ko‘rishi uchun .mp4 faylni GitHub’ga yuklab, nomini/havolasini yozing.</p>
+            </div>
+          </div>
         </div>
 
         <div class="field">
-          <label>Yuklab olish fayl havolasi (.mp4 / .webm / fayl havolasi)</label>
-          <input type="text" id="fDownload" placeholder="https://example.com/jigar.mp4 (bo'sh qolsa video havolasi ishlatiladi)" />
+          <label>Yuklab olish havolasi (ixtiyoriy — bo‘sh qolsa video manbasi ishlatiladi)</label>
+          <input type="text" id="fDownload" placeholder="https://.../kino.mp4" />
         </div>
 
         <div class="modal-actions">
@@ -836,6 +841,9 @@
     let activeWatchIdx = null;
     let isHovered = false;
     let premiereTimer = null;
+    let currentSourceMode = "youtube";
+    let pickedLocalFileUrl = "";
+    let pickedLocalFileName = "";
 
     function loadMovies() {
       try {
@@ -849,12 +857,23 @@
     }
 
     function persist() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
+      } catch (e) {}
+    }
+
+    function isYouTubeString(str) {
+      const u = (str || "").toLowerCase();
+      return u.includes("youtube.com/") || u.includes("youtu.be/");
     }
 
     function normalizeVideoUrl(rawUrl) {
       const url = (rawUrl || "").trim();
       if (!url) return { type: "none", src: "" };
+
+      if (url.startsWith("blob:") || url.startsWith("data:video/")) {
+        return { type: "file", src: url };
+      }
 
       if (url.includes("youtube.com/embed/")) {
         return { type: "youtube", src: url.split("?")[0] };
@@ -873,7 +892,7 @@
       }
 
       const lower = url.toLowerCase().split("?")[0];
-      if (lower.endsWith(".mp4") || lower.endsWith(".webm") || lower.endsWith(".ogg")) {
+      if (lower.endsWith(".mp4") || lower.endsWith(".webm") || lower.endsWith(".ogg") || lower.endsWith(".mkv")) {
         return { type: "file", src: url };
       }
 
@@ -913,13 +932,18 @@
 
       const cleanUrl = getWatchUrl(rawTarget);
       const lower = cleanUrl.toLowerCase().split("?")[0];
-      const isDirectFile = lower.endsWith(".mp4") || lower.endsWith(".webm") || lower.endsWith(".ogg") || lower.endsWith(".mkv");
+      const isDirectFile =
+        cleanUrl.startsWith("blob:") ||
+        lower.endsWith(".mp4") ||
+        lower.endsWith(".webm") ||
+        lower.endsWith(".ogg") ||
+        lower.endsWith(".mkv");
 
       if (isDirectFile) {
         const a = document.createElement("a");
         a.href = cleanUrl;
         const safeName = (m.title || "kino").replace(/[^\w\s-]/g, "").trim() || "kino";
-        const ext = lower.split(".").pop() || "mp4";
+        const ext = (!cleanUrl.startsWith("blob:") && lower.split(".").pop()) || "mp4";
         a.download = `${safeName}.${ext}`;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
@@ -932,6 +956,22 @@
 
       window.open(cleanUrl, "_blank", "noopener,noreferrer");
       showStatus("Video manbasi yangi oynada ochildi.");
+    }
+
+    function switchSourceMode(mode) {
+      currentSourceMode = mode;
+      document.getElementById("srcTab-youtube").classList.toggle("active", mode === "youtube");
+      document.getElementById("srcTab-file").classList.toggle("active", mode === "file");
+      document.getElementById("modeYoutubeBox").style.display = mode === "youtube" ? "block" : "none";
+      document.getElementById("modeFileBox").style.display = mode === "file" ? "block" : "none";
+    }
+
+    function handleLocalVideoSelect(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      pickedLocalFileUrl = URL.createObjectURL(file);
+      pickedLocalFileName = file.name;
+      document.getElementById("localFileInfo").textContent = `Tanlangan fayl: ${file.name} (brauzer pleeriga ulandi).`;
     }
 
     function filterType(type, btn) {
@@ -1038,15 +1078,15 @@
       if (videoInfo.type === "none") {
         pBox.innerHTML = `
           <div class="no-video-msg">
-            Bu film uchun hali video havolasi kiritilmagan.<br/>
-            Admin rejimida (<code>?admin=1</code>) <b>Tahrirlash</b> orqali video havolasini qo‘shing.
+            Bu film uchun hali video manbasi kiritilmagan.<br/>
+            Admin rejimida (<code>?admin=1</code>) <b>Tahrirlash</b> orqali YouTube yoki video fayl manbasini qo‘shing.
           </div>`;
       } else if (videoInfo.type === "youtube") {
         pBox.innerHTML = `<iframe src="${videoInfo.src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
       } else if (videoInfo.type === "file") {
         pBox.innerHTML = `<video controls src="${videoInfo.src}"></video>`;
       } else {
-        pBox.innerHTML = `<div class="no-video-msg">Video formati qo‘llab-quvvatlanmaydi.</div>`;
+        pBox.innerHTML = `<div class="no-video-msg">Video formati qo‘llab-quvvatlanmaydi (.mp4/.webm yoki YouTube havola kiriting).</div>`;
       }
 
       const imgEl = document.getElementById("dPoster");
@@ -1138,6 +1178,29 @@
       `).join("");
     }
 
+    function resetVideoFields(videoVal) {
+      pickedLocalFileUrl = "";
+      pickedLocalFileName = "";
+      document.getElementById("fVideoFile").value = "";
+      document.getElementById("localFileInfo").textContent =
+        "Fayl tanlansa, shu brauzerda darhol ko‘rish mumkin; boshqalar ko‘rishi uchun .mp4 faylni GitHub’ga yuklab, nomini/havolasini yozing.";
+
+      const v = (videoVal || "").trim();
+      if (isYouTubeString(v)) {
+        document.getElementById("fYoutubeUrl").value = v;
+        document.getElementById("fFileUrl").value = "";
+        switchSourceMode("youtube");
+      } else if (v) {
+        document.getElementById("fFileUrl").value = v;
+        document.getElementById("fYoutubeUrl").value = "";
+        switchSourceMode("file");
+      } else {
+        document.getElementById("fYoutubeUrl").value = "";
+        document.getElementById("fFileUrl").value = "";
+        switchSourceMode("youtube");
+      }
+    }
+
     function openAddModal() {
       if (!isAdmin) return;
       document.getElementById("modalHeading").textContent = "Yangi kino / serial qo‘shish";
@@ -1155,8 +1218,8 @@
       document.getElementById("fDirector").value = "";
       document.getElementById("fActors").value = "";
       document.getElementById("fDesc").value = "";
-      document.getElementById("fVideo").value = "";
       document.getElementById("fDownload").value = "";
+      resetVideoFields("");
       document.getElementById("editModal").classList.add("open");
     }
 
@@ -1179,8 +1242,8 @@
       document.getElementById("fDirector").value = m.director || "";
       document.getElementById("fActors").value = m.actors || "";
       document.getElementById("fDesc").value = m.desc || "";
-      document.getElementById("fVideo").value = m.video || "";
       document.getElementById("fDownload").value = m.downloadUrl || "";
+      resetVideoFields(m.video || "");
       document.getElementById("editModal").classList.add("open");
     }
 
@@ -1188,10 +1251,22 @@
       document.getElementById("editModal").classList.remove("open");
     }
 
+    function resolveSelectedVideo() {
+      const ytVal = document.getElementById("fYoutubeUrl").value.trim();
+      const fileUrlVal = document.getElementById("fFileUrl").value.trim();
+
+      if (currentSourceMode === "youtube") {
+        return ytVal || fileUrlVal || pickedLocalFileUrl || "";
+      }
+      return fileUrlVal || pickedLocalFileUrl || ytVal || "";
+    }
+
     function saveMovie(e) {
       e.preventDefault();
       if (!isAdmin) return;
       const idx = document.getElementById("editIdx").value;
+      const selectedVideo = resolveSelectedVideo();
+
       const item = {
         title: document.getElementById("fTitle").value.trim(),
         type: document.getElementById("fType").value,
@@ -1206,7 +1281,7 @@
         director: document.getElementById("fDirector").value.trim(),
         actors: document.getElementById("fActors").value.trim(),
         desc: document.getElementById("fDesc").value.trim(),
-        video: document.getElementById("fVideo").value.trim(),
+        video: selectedVideo,
         downloadUrl: document.getElementById("fDownload").value.trim()
       };
 
