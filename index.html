@@ -773,13 +773,12 @@
             Bu film uchun hali video havolasi kiritilmagan.<br/>
             Admin rejimida (<code>?admin=1</code>) <b>Tahrirlash</b> orqali video havolasini qo‘shing.
           </div>`;
-      } else if (m.video.endsWith(".mp4") || m.video.endsWith(".webm")) {
-        pBox.innerHTML = `<video controls src="${m.video}"></video>`;
-      } else {
-        pBox.innerHTML = `<iframe src="${m.video}" allowfullscreen></iframe>`;
-      }
-    }
-
+     } else if (m.video.includes("youtube.com/embed/") || m.video.includes("youtu.be/")) {
+    pBox.innerHTML = `<iframe src="${m.video}" style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  } else if (m.video.endsWith(".mp4") || m.video.endsWith(".webm")) {
+    pBox.innerHTML = `<video controls src="${m.video}" style="width:100%;max-height:75vh;border-radius:10px;"></video>`;
+  } else {
+    pBox.innerHTML = `<div class="no-video-msg">Video formati qo‘llab-quvvatlanmaydi.</div>`;
     function selectMovie(idx, scrollToDetail = false) {
       selectedIdx = idx;
       currentSlide = idx;
