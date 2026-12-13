@@ -441,6 +441,7 @@
       <select class="nav-select" id="countryFilter" onchange="render()">
         <option value="">Mamlakat ▼</option>
         <option value="AQSH">AQSH</option>
+        <option value="Qozog'iston">Qozog'iston</option>
         <option value="O'zbekiston">O'zbekiston</option>
         <option value="Koreya">Koreya</option>
         <option value="Rossiya">Rossiya</option>
@@ -521,13 +522,13 @@
             </div>
             <div class="info-card">
               <div class="info-label">DAVOMIYLIGI</div>
-              <div class="info-val" id="dDuration">2 qism</div>
+              <div class="info-val" id="dDuration">2 soat 10 min</div>
             </div>
           </div>
 
           <div class="info-card">
             <div class="info-label">YOSH CHEGARASI</div>
-            <div class="info-val"><span class="age-pill" id="dAge">16+</span></div>
+            <div class="info-val"><span class="age-pill" id="dAge">18+</span></div>
           </div>
 
           <div class="info-grid-2">
@@ -651,9 +652,25 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "kinonet_layout_v3";
+    const STORAGE_KEY = "kinonet_layout_v4";
 
     const DEFAULT_MOVIES = [
+      {
+        title: "Jigar",
+        type: "Kino",
+        poster: "83468abf12f7c68e7bd5d4a1ec485fa5.webp",
+        genre: "Drama, Sarguzasht",
+        country: "Qozog'iston",
+        year: "2026",
+        lang: "O'zbek tilida",
+        duration: "1 soat 55 min",
+        age: "16+",
+        rating: "8.5",
+        director: "—",
+        actors: "—",
+        desc: "Do‘stlik, sinovlar va hayotiy qarorlar haqidagi drama.",
+        video: "jigar-baurim-bovrim_1796998623.mp4"
+      },
       {
         title: "Tungi Bo'rilar: 2-fasl",
         type: "Serial",
@@ -669,26 +686,9 @@
         actors: "—",
         desc: "Qorong‘i olam va kutilmagan to‘qnashuvlar davom etadi.",
         video: ""
-      },
-      {
-        title: "Jigar",
-        type: "Kino",
-        poster: "83468abf12f7c68e7bd5d4a1ec485fa5.webp",
-        genre: "Drama, Sarguzasht",
-        country: "AQSH",
-        year: "2025",
-        lang: "O'zbek tilida",
-        duration: "1 soat 55 min",
-        age: "16+",
-        rating: "8.5",
-        director: "—",
-        actors: "—",
-        desc: "Do‘stlik, sinovlar va hayotiy qarorlar haqidagi drama.",
-        video: ""
       }
     ];
 
-    // Faqat ?admin=1 bo'lganda admin tugmalari ochiladi
     const isAdmin = new URLSearchParams(window.location.search).get("admin") === "1";
     if (isAdmin) {
       document.body.classList.add("is-admin");
@@ -758,4 +758,207 @@
       document.getElementById("dGenre").textContent = m.genre || "—";
       document.getElementById("dCountry").textContent = m.country || "—";
       document.getElementById("dYear").textContent = m.year || "—";
-      document.getElementById("dLang
+      document.getElementById("dLang").textContent = m.lang || "O'zbek tilida";
+      document.getElementById("dDuration").textContent = m.duration || "—";
+      document.getElementById("dAge").textContent = m.age || "16+";
+      document.getElementById("dDirector").textContent = m.director || "—";
+      document.getElementById("dActors").textContent = m.actors || "—";
+
+      document.getElementById("playerHeadingTitle").textContent = `▶ ${m.title}`;
+      const pBox = document.getElementById("playerContainer");
+
+      if (!m.video) {
+        pBox.innerHTML = `
+          <div class="no-video-msg">
+            Bu film uchun hali video havolasi kiritilmagan.<br/>
+            Admin rejimida (<code>?admin=1</code>) <b>Tahrirlash</b> orqali video havolasini qo‘shing.
+          </div>`;
+      } else if (m.video.endsWith(".mp4") || m.video.endsWith(".webm")) {
+        pBox.innerHTML = `<video controls src="${m.video}"></video>`;
+      } else {
+        pBox.innerHTML = `<iframe src="${m.video}" allowfullscreen></iframe>`;
+      }
+    }
+
+    function selectMovie(idx, scrollToDetail = false) {
+      selectedIdx = idx;
+      currentSlide = idx;
+      renderPremiere();
+      renderDetailAndPlayer();
+      if (scrollToDetail) {
+        document.getElementById("detailPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function jumpToPlayer(idx) {
+      selectedIdx = idx;
+      currentSlide = idx;
+      renderPremiere();
+      renderDetailAndPlayer();
+      document.getElementById("playerSection").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function prevSlide() {
+      const next = (currentSlide - 1 + movies.length) % movies.length;
+      selectMovie(next, false);
+    }
+
+    function nextSlide() {
+      const next = (currentSlide + 1) % movies.length;
+      selectMovie(next, false);
+    }
+
+    function render() {
+      renderPremiere();
+      renderDetailAndPlayer();
+
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const g = document.getElementById("genreFilter").value.toLowerCase();
+      const y = document.getElementById("yearFilter").value;
+      const c = document.getElementById("countryFilter").value.toLowerCase();
+
+      const filtered = movies
+        .map((m, idx) => ({ ...m, _idx: idx }))
+        .filter(m => {
+          if (activeType !== "all" && m.type !== activeType) return false;
+          if (q && !m.title.toLowerCase().includes(q)) return false;
+          if (g && !(m.genre || "").toLowerCase().includes(g)) return false;
+          if (y && m.year !== y) return false;
+          if (c && !(m.country || "").toLowerCase().includes(c)) return false;
+          return true;
+        });
+
+      const grid = document.getElementById("moviesGrid");
+      grid.innerHTML = filtered.map(m => `
+        <article class="card">
+          <div class="poster-box" onclick="selectMovie(${m._idx}, true)">
+            <img src="${m.poster}" alt="${m.title}" onerror="this.src='tungi.webp'" />
+            <span class="tag-type">${m.type || "Kino"}</span>
+            ${m.year ? `<span class="tag-year">${m.year}</span>` : ""}
+          </div>
+          <div class="card-info">
+            <div>
+              <div class="card-title">${m.title}</div>
+              <div class="card-sub">${m.genre || ""}</div>
+            </div>
+            <div class="card-admin-bar admin-only">
+              <button type="button" class="btn btn-dark btn-edit" onclick="openEditModal(${m._idx})">✎ Tahrirlash</button>
+              <button type="button" class="btn btn-red" onclick="deleteMovie(${m._idx})">🗑</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openAddModal() {
+      if (!isAdmin) return;
+      document.getElementById("modalHeading").textContent = "Yangi kino / serial yuklash";
+      document.getElementById("editIdx").value = "";
+      document.getElementById("fTitle").value = "";
+      document.getElementById("fType").value = "Kino";
+      document.getElementById("fPoster").value = "tungi.webp";
+      document.getElementById("fGenre").value = "";
+      document.getElementById("fCountry").value = "AQSH";
+      document.getElementById("fYear").value = "2026";
+      document.getElementById("fLang").value = "O'zbek tilida";
+      document.getElementById("fDuration").value = "";
+      document.getElementById("fAge").value = "16+";
+      document.getElementById("fRating").value = "10";
+      document.getElementById("fDirector").value = "";
+      document.getElementById("fActors").value = "";
+      document.getElementById("fDesc").value = "";
+      document.getElementById("fVideo").value = "";
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    function openEditModal(idx) {
+      if (!isAdmin) return;
+      const m = movies[idx];
+      if (!m) return;
+      document.getElementById("modalHeading").textContent = "Tahrirlash";
+      document.getElementById("editIdx").value = idx;
+      document.getElementById("fTitle").value = m.title || "";
+      document.getElementById("fType").value = m.type || "Kino";
+      document.getElementById("fPoster").value = m.poster || "";
+      document.getElementById("fGenre").value = m.genre || "";
+      document.getElementById("fCountry").value = m.country || "";
+      document.getElementById("fYear").value = m.year || "";
+      document.getElementById("fLang").value = m.lang || "O'zbek tilida";
+      document.getElementById("fDuration").value = m.duration || "";
+      document.getElementById("fAge").value = m.age || "16+";
+      document.getElementById("fRating").value = m.rating || "10";
+      document.getElementById("fDirector").value = m.director || "";
+      document.getElementById("fActors").value = m.actors || "";
+      document.getElementById("fDesc").value = m.desc || "";
+      document.getElementById("fVideo").value = m.video || "";
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModal").classList.remove("open");
+    }
+
+    function saveMovie(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const idx = document.getElementById("editIdx").value;
+      const item = {
+        title: document.getElementById("fTitle").value.trim(),
+        type: document.getElementById("fType").value,
+        poster: document.getElementById("fPoster").value.trim(),
+        genre: document.getElementById("fGenre").value.trim(),
+        country: document.getElementById("fCountry").value.trim(),
+        year: document.getElementById("fYear").value.trim(),
+        lang: document.getElementById("fLang").value.trim(),
+        duration: document.getElementById("fDuration").value.trim(),
+        age: document.getElementById("fAge").value.trim(),
+        rating: document.getElementById("fRating").value.trim(),
+        director: document.getElementById("fDirector").value.trim(),
+        actors: document.getElementById("fActors").value.trim(),
+        desc: document.getElementById("fDesc").value.trim(),
+        video: document.getElementById("fVideo").value.trim()
+      };
+
+      if (idx !== "") {
+        movies[Number(idx)] = item;
+        selectedIdx = Number(idx);
+        currentSlide = Number(idx);
+      } else {
+        movies.unshift(item);
+        selectedIdx = 0;
+        currentSlide = 0;
+      }
+
+      persist();
+      render();
+      closeEditModal();
+    }
+
+    function deleteMovie(idx) {
+      if (!isAdmin || !movies[idx]) return;
+      if (!confirm(`"${movies[idx].title}" o‘chirilsinmi?`)) return;
+      movies.splice(idx, 1);
+      if (selectedIdx >= movies.length) selectedIdx = 0;
+      if (currentSlide >= movies.length) currentSlide = 0;
+      persist();
+      render();
+    }
+
+    function copyCode() {
+      if (!isAdmin) return;
+      const code = "const DEFAULT_MOVIES = " + JSON.stringify(movies, null, 2) + ";";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          alert("Kod nusxalandi!");
+        }).catch(() => {
+          prompt("Kodni nusxalab oling:", code);
+        });
+      } else {
+        prompt("Kodni nusxalab oling:", code);
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
