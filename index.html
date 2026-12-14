@@ -89,7 +89,8 @@
       padding: 2px 6px;
       border-radius: 5px;
     }
-    .admin-btn {
+    .admin-badge-btn {
+      display: none;
       background: #191d26;
       color: #a3e635;
       border: 1px solid #2e3748;
@@ -99,7 +100,8 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .admin-btn.active, .admin-btn:hover { background: #76b900; color: #090c04; border-color: #76b900; }
+    body.is-admin .admin-badge-btn { display: inline-flex; align-items: center; gap: 5px; }
+    .admin-badge-btn.active, .admin-badge-btn:hover { background: #76b900; color: #090c04; border-color: #76b900; }
 
     /* Sub-tags bar */
     .tags-bar {
@@ -133,7 +135,7 @@
 
     .main-wrap { max-width: 1420px; margin: 0 auto; padding: 14px 22px 60px; }
 
-    /* Admin Panel */
+    /* Admin Panel (only visible when ?admin=1 is in URL) */
     .admin-panel {
       display: none;
       background: #14171f;
@@ -142,7 +144,7 @@
       padding: 18px;
       margin-bottom: 20px;
     }
-    .admin-panel.open { display: block; }
+    body.is-admin .admin-panel.open { display: block; }
     .admin-head {
       display: flex;
       justify-content: space-between;
@@ -187,7 +189,7 @@
       font-size: 13px;
     }
 
-    /* Accordion Hero Slider (freekino-style) */
+    /* Accordion Hero Slider */
     .accordion-hero {
       display: flex;
       gap: 12px;
@@ -222,7 +224,6 @@
                   linear-gradient(0deg, rgba(10, 12, 16, 0.95) 0%, rgba(10, 12, 16, 0.1) 50%);
     }
 
-    /* Collapsed vertical card */
     .acc-collapsed {
       position: relative;
       z-index: 2;
@@ -255,7 +256,6 @@
       color: #9ca3af;
     }
 
-    /* Expanded active slide */
     .acc-expanded {
       display: none;
       position: relative;
@@ -556,12 +556,11 @@
           <input id="searchInput" type="search" placeholder="Kino yoki serial qidirish" oninput="renderAll()" />
           <span class="search-slash">/</span>
         </div>
-        <button type="button" class="admin-btn" id="adminToggleBtn" onclick="toggleAdmin()">⚙ Admin</button>
+        <button type="button" class="admin-badge-btn" id="adminToggleBtn" onclick="toggleAdmin()">⚙ Admin</button>
       </div>
     </div>
   </header>
 
-  <!-- Quick Genre / Country Chips -->
   <div class="tags-bar" id="tagsBar">
     <button class="tag-chip active" data-tag="all" onclick="setTag('all')">Tarjima kinolar</button>
     <button class="tag-chip" data-tag="Romantika" onclick="setTag('Romantika')">Romantika kinolar</button>
@@ -575,10 +574,10 @@
   </div>
 
   <main class="main-wrap">
-    <!-- Admin Panel -->
+    <!-- Admin Panel (faqat ?admin=1 bilan kirganda ochiladi) -->
     <section class="admin-panel" id="adminPanel">
       <div class="admin-head">
-        <h3>KINO.NET — Admin Panel</h3>
+        <h3>KINO.NET — Admin Panel (faqat sizga ko‘rinadi)</h3>
         <button type="button" class="btn-ghost" onclick="toggleAdmin(false)">✕ Yopish</button>
       </div>
       <input type="hidden" id="editId" />
@@ -609,18 +608,15 @@
       <div class="admin-btns">
         <button type="button" class="btn-lime" onclick="saveMovie()">💾 Saqlash</button>
         <button type="button" class="btn-ghost" onclick="clearForm()">↺ Tozalash</button>
+        <button type="button" class="btn-ghost" onclick="exportJson()">⬇ JSON nusxalash</button>
         <button type="button" class="btn-ghost" onclick="resetCatalog()">Asl holatga qaytarish</button>
       </div>
       <div class="admin-items" id="adminItems"></div>
     </section>
 
-    <!-- Accordion Hero Slider -->
     <section class="accordion-hero" id="accordionHero"></section>
-
-    <!-- Yangi qismlar lentasi -->
     <section class="episodes-strip" id="episodesStrip"></section>
 
-    <!-- Pastki katalog -->
     <section>
       <div class="bottom-head">
         <div class="bottom-left">
@@ -742,6 +738,9 @@
       }
     ];
 
+    const isAdminMode = new URLSearchParams(window.location.search).get("admin") === "1";
+    if (isAdminMode) document.body.classList.add("is-admin");
+
     function loadData() {
       try {
         const s = localStorage.getItem(STORE_KEY);
@@ -785,6 +784,7 @@
     }
 
     function toggleAdmin(force) {
+      if (!isAdminMode) return;
       const p = document.getElementById("adminPanel");
       const b = document.getElementById("adminToggleBtn");
       const open = typeof force === "boolean" ? force : !p.classList.contains("open");
@@ -808,6 +808,7 @@
     }
 
     function editMovie(id) {
+      if (!isAdminMode) return;
       const m = MOVIES.find((x) => x.id === id);
       if (!m) return;
       const ep = m.episodes[0] || { durationSec: 2431, video: "" };
@@ -826,6 +827,7 @@
     }
 
     function saveMovie() {
+      if (!isAdminMode) return;
       const title = document.getElementById("fTitle").value.trim();
       if (!title) { alert("Nomini kiriting."); return; }
       const editId = document.getElementById("editId").value.trim();
@@ -860,7 +862,7 @@
     }
 
     function deleteMovie(id) {
-      if (MOVIES.length <= 1) return;
+      if (!isAdminMode || MOVIES.length <= 1) return;
       MOVIES = MOVIES.filter((x) => x.id !== id);
       activeHeroIdx = 0;
       saveData();
@@ -869,6 +871,7 @@
     }
 
     function resetCatalog() {
+      if (!isAdminMode) return;
       MOVIES = JSON.parse(JSON.stringify(DEFAULT_DATA));
       activeHeroIdx = 0;
       saveData();
@@ -876,7 +879,18 @@
       renderAdminList();
     }
 
+    function exportJson() {
+      if (!isAdminMode) return;
+      const txt = JSON.stringify(MOVIES, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => alert("JSON katalog nusxalandi."));
+      } else {
+        prompt("JSON katalog:", txt);
+      }
+    }
+
     function renderAdminList() {
+      if (!isAdminMode) return;
       document.getElementById("adminItems").innerHTML = MOVIES.map((m) => `
         <div class="admin-item-row">
           <div><strong>${m.title}</strong> (${m.category}, ${m.year}) — ${m.episodes[0]?.video ? "MP4 ulangan" : "Simulyatsiya"}</div>
@@ -1007,7 +1021,7 @@
       t.textContent = `${fmt(simSec)} / ${fmt(simTotal)}`;
       r.value = simSec;
       const pct = simTotal ? Math.floor((simSec / simTotal) * 100) : 0;
-      n.textContent = `Simulyatsiya: ${pct}% (Admin panelda MP4 havola qo'shilsa, real video chiqadi)`;
+      n.textContent = `Simulyatsiya: ${pct}% (.mp4 havola qo'shilsa, real video chiqadi)`;
     }
 
     function toggleSimPlay() {
@@ -1055,7 +1069,7 @@
           <div class="sim-box">
             <span class="sim-tag" id="sTag">TO'XTATILGAN</span>
             <div class="sim-time" id="sTime">00:00 / ${fmt(simTotal)}</div>
-            <p class="sim-note" id="sNote">Simulyatsiya: 0% (Admin panelda MP4 havola qo'shilsa, real video chiqadi)</p>
+            <p class="sim-note" id="sNote">Simulyatsiya: 0% (.mp4 havola qo'shilsa, real video chiqadi)</p>
           </div>
           <div class="sim-controls">
             <button type="button" class="btn-lime" id="sPlayBtn" onclick="toggleSimPlay()">▶ Boshlash</button>
@@ -1100,7 +1114,7 @@
       }
     });
 
-    if (new URLSearchParams(window.location.search).get("admin") === "1") toggleAdmin(true);
+    if (isAdminMode) toggleAdmin(true);
     renderAll();
   </script>
 </body>
