@@ -40,7 +40,7 @@
     .nav {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
     }
     .nav-btn {
@@ -64,6 +64,7 @@
       background: #22c55e;
       border-radius: 2px;
     }
+    .right-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .search-box {
       background: #141b24;
       border: 1px solid #263244;
@@ -71,12 +72,92 @@
       padding: 7px 12px;
       border-radius: 8px;
       font-size: 13.5px;
-      width: 195px;
+      width: 190px;
       outline: none;
     }
     .search-box:focus { border-color: #22c55e; }
+    .admin-pill-btn {
+      background: #172232;
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .admin-pill-btn:hover, .admin-pill-btn.active { background: #22c55e; color: #07110a; }
 
     .container { max-width: 1380px; margin: 0 auto; padding: 20px 24px 64px; }
+
+    /* Admin Panel */
+    .admin-panel {
+      display: none;
+      background: #111824;
+      border: 1px solid #28374d;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+    .admin-panel.open { display: block; }
+    .admin-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #202c3d;
+    }
+    .admin-title { font-size: 18px; font-weight: 800; color: #4ade80; }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; color: #94a3b8; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      background: #090d14;
+      border: 1px solid #263347;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #22c55e; }
+    .field textarea { min-height: 68px; resize: vertical; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13.5px; color: #cbd5e1; }
+    .admin-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .admin-list { display: flex; flex-direction: column; gap: 8px; }
+    .admin-row {
+      background: #0b0f17;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .admin-row-info { font-size: 13.5px; }
+    .admin-row-info small { color: #94a3b8; display: block; font-size: 12px; margin-top: 2px; }
+    .admin-row-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm {
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #334155;
+      background: #182232;
+      color: #f1f5f9;
+    }
+    .btn-sm.danger { border-color: #7f1d1d; background: #2a1215; color: #fca5a5; }
 
     /* Big Premiere Banner */
     .premiere-wrap {
@@ -103,11 +184,7 @@
       background: linear-gradient(90deg, rgba(7, 10, 15, 0.94) 0%, rgba(7, 10, 15, 0.72) 52%, rgba(7, 10, 15, 0.35) 100%),
                   linear-gradient(0deg, rgba(7, 10, 15, 0.92) 0%, rgba(7, 10, 15, 0.15) 60%);
     }
-    .premiere-content {
-      position: relative;
-      z-index: 2;
-      max-width: 580px;
-    }
+    .premiere-content { position: relative; z-index: 2; max-width: 580px; }
     .prem-label {
       font-size: 12px;
       font-weight: 800;
@@ -124,13 +201,7 @@
       margin-bottom: 12px;
       text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
     }
-    .prem-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
+    .prem-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .meta-badge {
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -228,18 +299,8 @@
       flex-direction: column;
     }
     .card:hover { transform: translateY(-4px); border-color: #22c55e; }
-    .poster-wrap {
-      position: relative;
-      aspect-ratio: 3 / 4;
-      background: #0b0f17;
-      overflow: hidden;
-    }
-    .poster-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .poster-wrap { position: relative; aspect-ratio: 3 / 4; background: #0b0f17; overflow: hidden; }
+    .poster-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .top-quality {
       position: absolute;
       top: 10px;
@@ -268,12 +329,7 @@
       justify-content: center;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
     }
-    .card-body {
-      padding: 12px 14px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
     .card-title {
       font-size: 15px;
       font-weight: 700;
@@ -380,18 +436,91 @@
         <button class="nav-btn" data-cat="Fantastika" onclick="selectCategory('Fantastika')">Fantastika</button>
         <button class="nav-btn" data-cat="Komediya" onclick="selectCategory('Komediya')">Komediya</button>
       </nav>
-      <input id="searchInput" class="search-box" type="search" placeholder="Qidirish..." oninput="renderAll()" />
+      <div class="right-tools">
+        <input id="searchInput" class="search-box" type="search" placeholder="Qidirish..." oninput="renderAll()" />
+        <button type="button" class="admin-pill-btn" id="adminToggleBtn" onclick="toggleAdminPanel()">⚙ Admin</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
+    <!-- Admin Panel -->
+    <section class="admin-panel" id="adminPanel">
+      <div class="admin-head">
+        <div class="admin-title">KINO.NET — Admin Panel</div>
+        <button type="button" class="btn-sm" onclick="toggleAdminPanel()">✕ Panelni yopish</button>
+      </div>
+
+      <input type="hidden" id="editId" />
+      <div class="admin-grid">
+        <div class="field">
+          <label>Nomi</label>
+          <input id="fTitle" type="text" placeholder="Masalan: Tungi Bo'rilar" />
+        </div>
+        <div class="field">
+          <label>Turi</label>
+          <select id="fCategory">
+            <option value="Serial">Serial</option>
+            <option value="Kino">Kino</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Janr</label>
+          <input id="fGenre" type="text" placeholder="Fantastika, Jangari" />
+        </div>
+        <div class="field">
+          <label>Yil</label>
+          <input id="fYear" type="number" value="2012" />
+        </div>
+        <div class="field">
+          <label>Reyting</label>
+          <input id="fRating" type="text" value="8.0" />
+        </div>
+        <div class="field">
+          <label>Sifat</label>
+          <input id="fQuality" type="text" value="HD" />
+        </div>
+        <div class="field">
+          <label>Poster (rasm nomi yoki havola)</label>
+          <input id="fPoster" type="text" value="tungi.webp" />
+        </div>
+        <div class="field">
+          <label>MP4 havola yoki fayl nomi (bo‘sh = simulyatsiya)</label>
+          <input id="fVideo" type="text" placeholder="https://.../video.mp4" />
+        </div>
+        <div class="field">
+          <label>Davomiylik (soniyada, masalan 2431 = 40:31)</label>
+          <input id="fDuration" type="number" value="2431" />
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom: 12px;">
+        <label>Tavsif</label>
+        <textarea id="fDesc" placeholder="Film yoki serial haqida qisqa ma'lumot..."></textarea>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="fPremiere" checked />
+        Yuqoridagi katta **Premyera** bannerida chiqsin
+      </label>
+
+      <div class="admin-actions">
+        <button type="button" class="btn-watch" onclick="saveMovieFromAdmin()">💾 Saqlash</button>
+        <button type="button" class="btn-ep" onclick="clearAdminForm()">↺ Tozalash</button>
+        <button type="button" class="btn-ep" onclick="exportJson()">⬇ JSON nusxalash</button>
+        <button type="button" class="btn-ep" onclick="resetDefaultCatalog()">Asl ro‘yxatga qaytarish</button>
+      </div>
+
+      <div class="admin-list" id="adminList"></div>
+    </section>
+
     <!-- Yuqoridagi katta premyera slayderi -->
     <section class="premiere-wrap" id="premiereSection"></section>
 
     <!-- Pastki qatordagi kinolar -->
     <section>
       <div class="section-top">
-        <h2 class="section-heading" id="sectionTitle">Boshqa kinolar va qismlar</h2>
+        <h2 class="section-heading" id="sectionTitle">Boshqa kinolar</h2>
         <span class="section-sub" id="sectionCount"></span>
       </div>
       <div class="movies-row" id="moviesRow"></div>
@@ -411,9 +540,9 @@
   </div>
 
   <script>
-    // "video" maydoniga to'g'ridan-to'g'ri .mp4 havola yozsangiz haqiqiy video ochiladi.
-    // Bo'sh qoldirilsa, kodli simulyatsiya pleyeri ishlaydi.
-    const CATALOG = [
+    const STORAGE_KEY = "kino_net_catalog_v1";
+
+    const DEFAULT_CATALOG = [
       {
         id: "tungi-borilar-1",
         title: "Tungi Bo'rilar",
@@ -514,6 +643,24 @@
       }
     ];
 
+    function loadCatalog() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+    }
+
+    function saveCatalog() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(CATALOG));
+      } catch (e) {}
+    }
+
+    let CATALOG = loadCatalog();
     let activeCat = "all";
     let premiereIndex = 0;
     let currentMovie = null;
@@ -543,6 +690,167 @@
       const m = String(Math.floor(s / 60)).padStart(2, "0");
       const r = String(s % 60).padStart(2, "0");
       return `${m}:${r}`;
+    }
+
+    function toggleAdminPanel(forceState) {
+      const panel = document.getElementById("adminPanel");
+      const btn = document.getElementById("adminToggleBtn");
+      const nextOpen = typeof forceState === "boolean" ? forceState : !panel.classList.contains("open");
+      panel.classList.toggle("open", nextOpen);
+      btn.classList.toggle("active", nextOpen);
+      if (nextOpen) renderAdminList();
+    }
+
+    function clearAdminForm() {
+      document.getElementById("editId").value = "";
+      document.getElementById("fTitle").value = "";
+      document.getElementById("fCategory").value = "Serial";
+      document.getElementById("fGenre").value = "Fantastika, Jangari";
+      document.getElementById("fYear").value = "2025";
+      document.getElementById("fRating").value = "8.0";
+      document.getElementById("fQuality").value = "HD";
+      document.getElementById("fPoster").value = "tungi.webp";
+      document.getElementById("fVideo").value = "";
+      document.getElementById("fDuration").value = "2431";
+      document.getElementById("fDesc").value = "";
+      document.getElementById("fPremiere").checked = false;
+    }
+
+    function editMovieInAdmin(id) {
+      const m = CATALOG.find((x) => x.id === id);
+      if (!m) return;
+      const firstEp = (m.episodes && m.episodes[0]) || { durationSec: 2431, video: "" };
+      document.getElementById("editId").value = m.id;
+      document.getElementById("fTitle").value = m.title;
+      document.getElementById("fCategory").value = m.category || "Kino";
+      document.getElementById("fGenre").value = m.genre || "";
+      document.getElementById("fYear").value = m.year || 2025;
+      document.getElementById("fRating").value = m.rating || "8.0";
+      document.getElementById("fQuality").value = m.quality || "HD";
+      document.getElementById("fPoster").value = m.poster || "tungi.webp";
+      document.getElementById("fVideo").value = firstEp.video || "";
+      document.getElementById("fDuration").value = firstEp.durationSec || 2431;
+      document.getElementById("fDesc").value = m.description || "";
+      document.getElementById("fPremiere").checked = Boolean(m.isPremiere);
+      toggleAdminPanel(true);
+    }
+
+    function saveMovieFromAdmin() {
+      const title = document.getElementById("fTitle").value.trim();
+      if (!title) {
+        alert("Film yoki serial nomini kiriting.");
+        return;
+      }
+      const editId = document.getElementById("editId").value.trim();
+      const category = document.getElementById("fCategory").value;
+      const genre = document.getElementById("fGenre").value.trim() || "Drama";
+      const year = Number(document.getElementById("fYear").value) || 2025;
+      const rating = document.getElementById("fRating").value.trim() || "7.5";
+      const quality = document.getElementById("fQuality").value.trim() || "HD";
+      const poster = document.getElementById("fPoster").value.trim() || "tungi.webp";
+      const video = document.getElementById("fVideo").value.trim();
+      const durationSec = Number(document.getElementById("fDuration").value) || 2431;
+      const description = document.getElementById("fDesc").value.trim() || "Tavsif kiritilmagan.";
+      const isPremiere = document.getElementById("fPremiere").checked;
+
+      if (editId) {
+        const idx = CATALOG.findIndex((x) => x.id === editId);
+        if (idx !== -1) {
+          const existingEps = CATALOG[idx].episodes && CATALOG[idx].episodes.length
+            ? [...CATALOG[idx].episodes]
+            : [{ label: `1-qism (${fmt(durationSec)})`, durationSec, video }];
+          existingEps[0] = {
+            ...existingEps[0],
+            durationSec,
+            video
+          };
+          CATALOG[idx] = {
+            ...CATALOG[idx],
+            title,
+            subtitle: category,
+            category,
+            genre,
+            year,
+            rating,
+            quality,
+            poster,
+            description,
+            isPremiere,
+            episodes: existingEps
+          };
+        }
+      } else {
+        const newId = title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4);
+        CATALOG.unshift({
+          id: newId,
+          title,
+          subtitle: isPremiere ? `${category} • Premyera` : category,
+          category,
+          genre,
+          year,
+          rating,
+          quality,
+          isPremiere,
+          poster,
+          description,
+          episodes: [
+            { label: `1-qism (${fmt(durationSec)})`, durationSec, video }
+          ]
+        });
+      }
+
+      saveCatalog();
+      renderAll();
+      renderAdminList();
+      clearAdminForm();
+      alert("Saqlandi!");
+    }
+
+    function deleteMovieFromAdmin(id) {
+      if (CATALOG.length <= 1) {
+        alert("Kamida bitta film qolishi kerak.");
+        return;
+      }
+      CATALOG = CATALOG.filter((x) => x.id !== id);
+      premiereIndex = 0;
+      saveCatalog();
+      renderAll();
+      renderAdminList();
+    }
+
+    function resetDefaultCatalog() {
+      CATALOG = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+      premiereIndex = 0;
+      saveCatalog();
+      renderAll();
+      renderAdminList();
+    }
+
+    function exportJson() {
+      const txt = JSON.stringify(CATALOG, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => alert("JSON katalog buferga nusxalandi."));
+      } else {
+        prompt("JSON katalog:", txt);
+      }
+    }
+
+    function renderAdminList() {
+      document.getElementById("adminList").innerHTML = CATALOG.map((m) => {
+        const v = (m.episodes && m.episodes[0] && m.episodes[0].video) ? m.episodes[0].video : "Simulyatsiya (bo‘sh)";
+        return `
+          <div class="admin-row">
+            <div class="admin-row-info">
+              <strong>${m.title}</strong> (${m.category}, ${m.year}) ${m.isPremiere ? "• [Premyera]" : ""}
+              <small>Video: ${v}</small>
+            </div>
+            <div class="admin-row-btns">
+              <button type="button" class="btn-sm" onclick="editMovieInAdmin('${m.id}')">✎ Tahrirlash</button>
+              <button type="button" class="btn-sm danger" onclick="deleteMovieFromAdmin('${m.id}')">🗑 O‘chirish</button>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function selectCategory(cat) {
@@ -748,6 +1056,10 @@
     function renderAll() {
       renderPremiere();
       renderBottomMovies();
+    }
+
+    if (new URLSearchParams(window.location.search).get("admin") === "1") {
+      toggleAdminPanel(true);
     }
 
     renderAll();
