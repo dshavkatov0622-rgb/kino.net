@@ -3,402 +3,494 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KINO.NET — Premyeralar, Kinolar va Seriallar</title>
+  <title>KINO.NET — Tarjima Kinolar va Seriallar</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: #090c10; color: #f1f5f9; min-height: 100vh; }
+    body { background: #0c0d10; color: #f1f5f9; min-height: 100vh; }
 
     /* Top Header */
-    .topbar {
-      background: #0d1117;
-      border-bottom: 1px solid #1e2633;
+    .header {
+      background: #111318;
+      border-bottom: 1px solid #1e222b;
       position: sticky;
       top: 0;
       z-index: 40;
     }
-    .topbar-inner {
-      max-width: 1380px;
+    .header-top {
+      max-width: 1420px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 10px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
     }
-    .logo {
-      font-size: 25px;
+    .brand-group { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+    .brand {
+      font-size: 22px;
       font-weight: 900;
-      letter-spacing: 0.5px;
       color: #ffffff;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
+      letter-spacing: -0.3px;
     }
-    .logo .accent { color: #22c55e; }
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+    .brand .pill-net {
+      background: #76b900;
+      color: #0b0e05;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
     }
-    .nav-btn {
+    .icon-nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .icon-nav-item {
       background: transparent;
       border: none;
-      color: #cbd5e1;
-      font-size: 14px;
+      color: #9ca3af;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      padding: 6px 4px;
-      position: relative;
+      padding: 4px 6px;
+      transition: color 0.15s;
     }
-    .nav-btn:hover, .nav-btn.active { color: #ffffff; }
-    .nav-btn.active::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -2px;
-      height: 2px;
-      background: #22c55e;
-      border-radius: 2px;
+    .icon-nav-item svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .icon-nav-item:hover, .icon-nav-item.active { color: #84cc16; }
+
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .search-pill {
+      background: #191c24;
+      border: 1px solid #262b36;
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 290px;
     }
-    .right-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .search-box {
-      background: #141b24;
-      border: 1px solid #263244;
-      color: #fff;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      width: 190px;
+    .search-pill input {
+      background: transparent;
+      border: none;
+      color: #f8fafc;
+      font-size: 13px;
+      width: 100%;
       outline: none;
     }
-    .search-box:focus { border-color: #22c55e; }
-    .admin-pill-btn {
-      background: #172232;
-      color: #4ade80;
-      border: 1px solid rgba(74, 222, 128, 0.35);
+    .search-slash {
+      background: #252a36;
+      color: #9ca3af;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .admin-btn {
+      background: #191d26;
+      color: #a3e635;
+      border: 1px solid #2e3748;
       padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
-    .admin-pill-btn:hover, .admin-pill-btn.active { background: #22c55e; color: #07110a; }
+    .admin-btn.active, .admin-btn:hover { background: #76b900; color: #090c04; border-color: #76b900; }
 
-    .container { max-width: 1380px; margin: 0 auto; padding: 20px 24px 64px; }
+    /* Sub-tags bar */
+    .tags-bar {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 12px 22px 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tags-bar::-webkit-scrollbar { display: none; }
+    .tag-chip {
+      background: #161920;
+      border: 1px solid #232834;
+      color: #d1d5db;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tag-chip:hover, .tag-chip.active {
+      background: #222733;
+      border-color: #76b900;
+      color: #ffffff;
+    }
+
+    .main-wrap { max-width: 1420px; margin: 0 auto; padding: 14px 22px 60px; }
 
     /* Admin Panel */
     .admin-panel {
       display: none;
-      background: #111824;
-      border: 1px solid #28374d;
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 28px;
+      background: #14171f;
+      border: 1px solid #293040;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
     }
     .admin-panel.open { display: block; }
     .admin-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 1px solid #202c3d;
+      border-bottom: 1px solid #232836;
     }
-    .admin-title { font-size: 18px; font-weight: 800; color: #4ade80; }
+    .admin-head h3 { font-size: 16px; color: #a3e635; }
     .admin-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 12px; color: #94a3b8; font-weight: 600; }
-    .field input, .field select, .field textarea {
-      background: #090d14;
-      border: 1px solid #263347;
-      color: #f8fafc;
+    .f-group { display: flex; flex-direction: column; gap: 4px; }
+    .f-group label { font-size: 11.5px; color: #9ca3af; font-weight: 600; }
+    .f-group input, .f-group select, .f-group textarea {
+      background: #0d0f14;
+      border: 1px solid #272d3b;
+      color: #fff;
       border-radius: 8px;
       padding: 8px 10px;
-      font-size: 13.5px;
+      font-size: 13px;
       outline: none;
     }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: #22c55e; }
-    .field textarea { min-height: 68px; resize: vertical; }
-    .check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13.5px; color: #cbd5e1; }
-    .admin-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-    .admin-list { display: flex; flex-direction: column; gap: 8px; }
-    .admin-row {
-      background: #0b0f17;
-      border: 1px solid #1e293b;
-      border-radius: 10px;
-      padding: 10px 14px;
+    .f-group textarea { min-height: 60px; resize: vertical; }
+    .admin-btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
+    .btn-lime { background: #76b900; color: #090d03; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .btn-ghost { background: #1e232e; color: #e5e7eb; border: 1px solid #2f3646; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .admin-items { display: flex; flex-direction: column; gap: 6px; }
+    .admin-item-row {
+      background: #0e1015;
+      border: 1px solid #212633;
+      border-radius: 9px;
+      padding: 8px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      font-size: 13px;
     }
-    .admin-row-info { font-size: 13.5px; }
-    .admin-row-info small { color: #94a3b8; display: block; font-size: 12px; margin-top: 2px; }
-    .admin-row-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-sm {
-      padding: 6px 11px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid #334155;
-      background: #182232;
-      color: #f1f5f9;
-    }
-    .btn-sm.danger { border-color: #7f1d1d; background: #2a1215; color: #fca5a5; }
 
-    /* Big Premiere Banner */
-    .premiere-wrap {
-      position: relative;
-      margin-bottom: 34px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid #232d3d;
-      background: #111722;
-    }
-    .premiere-slide {
-      position: relative;
-      min-height: 410px;
+    /* Accordion Hero Slider (freekino-style) */
+    .accordion-hero {
       display: flex;
-      align-items: flex-end;
+      gap: 12px;
+      height: 390px;
+      margin-bottom: 18px;
+    }
+    .acc-slide {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
       background-size: cover;
       background-position: center;
-      padding: 36px 56px;
+      border: 1px solid #232834;
+      cursor: pointer;
+      transition: flex 0.35s ease;
+      flex: 0 0 86px;
+      display: flex;
+      align-items: flex-end;
     }
-    .premiere-slide::before {
+    .acc-slide.active {
+      flex: 1 1 auto;
+      cursor: default;
+    }
+    .acc-slide::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(7, 10, 15, 0.94) 0%, rgba(7, 10, 15, 0.72) 52%, rgba(7, 10, 15, 0.35) 100%),
-                  linear-gradient(0deg, rgba(7, 10, 15, 0.92) 0%, rgba(7, 10, 15, 0.15) 60%);
+      background: linear-gradient(180deg, rgba(10, 12, 16, 0.25) 0%, rgba(10, 12, 16, 0.92) 100%);
     }
-    .premiere-content { position: relative; z-index: 2; max-width: 580px; }
-    .prem-label {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #4ade80;
-      text-transform: uppercase;
-      margin-bottom: 8px;
+    .acc-slide.active::before {
+      background: linear-gradient(90deg, rgba(10, 12, 16, 0.88) 0%, rgba(10, 12, 16, 0.35) 55%, rgba(10, 12, 16, 0.72) 100%),
+                  linear-gradient(0deg, rgba(10, 12, 16, 0.95) 0%, rgba(10, 12, 16, 0.1) 50%);
     }
-    .prem-title {
-      font-size: 38px;
-      font-weight: 900;
-      line-height: 1.12;
-      color: #ffffff;
-      margin-bottom: 12px;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+
+    /* Collapsed vertical card */
+    .acc-collapsed {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 18px;
+      gap: 14px;
     }
-    .prem-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .meta-badge {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f8fafc;
+    .acc-slide.active .acc-collapsed { display: none; }
+    .acc-vert-title {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
       font-size: 12px;
       font-weight: 700;
-      padding: 3px 9px;
+      letter-spacing: 0.8px;
+      color: #e5e7eb;
+      text-transform: uppercase;
+      max-height: 240px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .acc-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: #9ca3af;
+    }
+
+    /* Expanded active slide */
+    .acc-expanded {
+      display: none;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 20px 24px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .acc-slide.active .acc-expanded { display: flex; }
+
+    .acc-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .imdb-badge {
+      background: #f5c518;
+      color: #0b0d10;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 3px 8px;
       border-radius: 6px;
     }
-    .meta-badge.rating {
-      background: rgba(234, 179, 8, 0.18);
-      border-color: rgba(234, 179, 8, 0.45);
-      color: #facc15;
+    .year-genre-badge {
+      background: rgba(20, 24, 32, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f3f4f6;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
     }
-    .prem-desc {
+
+    .acc-bottom-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .acc-left-info { display: flex; align-items: flex-end; gap: 14px; }
+    .mini-poster {
+      width: 82px;
+      height: 114px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      flex-shrink: 0;
+    }
+    .acc-title-box h2 {
+      font-size: 21px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .acc-title-box p {
+      font-size: 12.5px;
       color: #cbd5e1;
-      font-size: 14px;
-      line-height: 1.55;
-      margin-bottom: 18px;
+      max-width: 460px;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .prem-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .btn-watch {
-      background: #22c55e;
-      color: #07110a;
+    .btn-white-play {
+      background: #ffffff;
+      color: #0b0d10;
       border: none;
-      padding: 11px 22px;
-      border-radius: 8px;
-      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
-    .btn-watch:hover { background: #16a34a; color: #fff; }
-    .btn-ep {
-      background: rgba(20, 27, 36, 0.9);
-      color: #e2e8f0;
-      border: 1px solid #334155;
-      padding: 11px 16px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .btn-white-play:hover { background: #84cc16; color: #090d03; }
 
-    .arrow-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 4;
-      width: 40px;
-      height: 40px;
+    /* New Episodes Ticker Strip */
+    .episodes-strip {
+      background: #14171f;
+      border: 1px solid #212633;
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 26px;
+    }
+    .episodes-strip::-webkit-scrollbar { display: none; }
+    .strip-icon {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #fff;
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
+      background: rgba(118, 185, 0, 0.14);
+      color: #84cc16;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
     }
-    .arrow-btn:hover { background: #22c55e; color: #07110a; }
-    .arrow-prev { left: 14px; }
-    .arrow-next { right: 14px; }
+    .ep-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      background: #1a1e28;
+      border: 1px solid #262c3a;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.15s;
+    }
+    .ep-chip:hover { border-color: #84cc16; }
+    .ep-chip img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .ep-chip-text { display: flex; flex-direction: column; }
+    .ep-chip-title { font-size: 12.5px; font-weight: 700; color: #f3f4f6; }
+    .ep-chip-sub { font-size: 11px; color: #9ca3af; }
 
-    /* Section Header */
-    .section-top {
+    /* Bottom Section Header */
+    .bottom-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      flex-wrap: wrap;
       margin-bottom: 16px;
     }
-    .section-heading { font-size: 20px; font-weight: 800; color: #f8fafc; }
-    .section-sub { font-size: 13px; color: #94a3b8; }
-
-    /* Bottom Movies Row / Grid */
-    .movies-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
+    .bottom-left { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .bottom-title { font-size: 20px; font-weight: 800; color: #ffffff; }
+    .sub-tabs { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .sub-tab {
+      background: transparent;
+      border: none;
+      color: #9ca3af;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding-bottom: 3px;
     }
-    .card {
-      background: #121822;
-      border: 1px solid #202a3a;
-      border-radius: 12px;
+    .sub-tab.active, .sub-tab:hover { color: #ffffff; border-bottom: 2px solid #84cc16; }
+
+    /* Bottom Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 16px;
+    }
+    .m-card {
+      background: #14171f;
+      border: 1px solid #212633;
+      border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease;
-      display: flex;
-      flex-direction: column;
     }
-    .card:hover { transform: translateY(-4px); border-color: #22c55e; }
-    .poster-wrap { position: relative; aspect-ratio: 3 / 4; background: #0b0f17; overflow: hidden; }
-    .poster-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .top-quality {
+    .m-card:hover { transform: translateY(-4px); border-color: #84cc16; }
+    .m-poster { position: relative; aspect-ratio: 2 / 3; background: #0d0f14; overflow: hidden; }
+    .m-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .m-badge {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(9, 12, 16, 0.86);
-      color: #4ade80;
-      border: 1px solid rgba(74, 222, 128, 0.35);
+      top: 9px;
+      left: 9px;
+      background: rgba(12, 14, 18, 0.85);
+      color: #a3e635;
       font-size: 11px;
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 6px;
     }
-    .play-circle {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: #22c55e;
-      color: #07110a;
-      font-size: 15px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
-    }
-    .card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
-    .card-title {
-      font-size: 15px;
+    .m-body { padding: 11px 12px 13px; }
+    .m-name {
+      font-size: 14px;
       font-weight: 700;
-      color: #f8fafc;
+      color: #f9fafb;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      margin-bottom: 3px;
     }
-    .card-meta { font-size: 12.5px; color: #94a3b8; }
+    .m-meta { font-size: 12px; color: #9ca3af; }
 
     /* Modal Player */
-    .modal-backdrop {
+    .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 12, 0.9);
+      background: rgba(5, 7, 10, 0.9);
       z-index: 60;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-bg.open { display: flex; }
     .modal-box {
       width: 100%;
       max-width: 960px;
-      background: #121822;
-      border: 1px solid #263347;
-      border-radius: 14px;
-      padding: 20px;
+      background: #14171f;
+      border: 1px solid #282f3f;
+      border-radius: 16px;
+      padding: 18px;
       max-height: 92vh;
       overflow-y: auto;
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .modal-title { font-size: 20px; font-weight: 800; }
-    .close-btn {
-      background: #1e293b;
-      color: #fff;
-      border: 1px solid #334155;
+    .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .modal-title { font-size: 19px; font-weight: 800; }
+    .close-btn { background: #222734; color: #fff; border: 1px solid #32394a; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+    .ep-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .ep-pill {
+      background: #0e1016;
+      color: #d1d5db;
+      border: 1px solid #262c3a;
       padding: 6px 12px;
       border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .ep-list { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .ep-btn {
-      background: #0b0f17;
-      color: #cbd5e1;
-      border: 1px solid #263244;
-      padding: 6px 12px;
-      border-radius: 7px;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
-    .ep-btn.active { background: #22c55e; color: #07110a; border-color: #22c55e; }
-
-    video { width: 100%; max-height: 500px; border-radius: 10px; background: #000; }
+    .ep-pill.active { background: #76b900; color: #090d03; border-color: #76b900; }
+    video { width: 100%; max-height: 500px; border-radius: 12px; background: #000; }
 
     .sim-box {
       aspect-ratio: 16 / 9;
-      background: radial-gradient(circle at top, #1e293b 0%, #06090e 78%);
-      border: 1px solid #263449;
-      border-radius: 10px;
+      background: radial-gradient(circle at top, #1f2430 0%, #090b0f 80%);
+      border: 1px solid #272e3e;
+      border-radius: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -407,661 +499,608 @@
       padding: 20px;
       gap: 10px;
     }
-    .sim-badge { background: #22c55e; color: #07110a; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .sim-tag { background: #76b900; color: #090d03; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
     .sim-time { font-size: 36px; font-weight: 900; }
-    .sim-note { color: #94a3b8; font-size: 14px; max-width: 560px; }
+    .sim-note { color: #9ca3af; font-size: 13.5px; max-width: 540px; }
     .sim-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-    .sim-controls input[type="range"] { flex: 1; min-width: 160px; accent-color: #22c55e; }
-    .modal-desc { color: #94a3b8; font-size: 14px; line-height: 1.55; margin-top: 12px; }
+    .sim-controls input[type="range"] { flex: 1; min-width: 160px; accent-color: #76b900; }
+    .modal-desc { color: #9ca3af; font-size: 13.5px; line-height: 1.55; margin-top: 12px; }
 
-    @media (max-width: 1024px) {
-      .movies-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 900px) {
+      .accordion-hero { height: 340px; }
+      .acc-slide { flex: 0 0 54px; }
+      .search-pill { width: 210px; }
     }
     @media (max-width: 640px) {
-      .premiere-slide { padding: 24px 44px; min-height: 330px; }
-      .prem-title { font-size: 26px; }
-      .movies-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .search-box { width: 145px; }
+      .accordion-hero { flex-direction: column; height: auto; }
+      .acc-slide { flex: none; height: 54px; }
+      .acc-slide.active { height: 320px; }
+      .acc-collapsed { flex-direction: row; justify-content: space-between; padding: 0 16px; align-items: center; }
+      .acc-vert-title { writing-mode: horizontal-tb; transform: none; max-height: none; }
+      .mini-poster { display: none; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="logo" onclick="selectCategory('all')">KINO<span class="accent">.NET</span></div>
-      <nav class="nav">
-        <button class="nav-btn active" data-cat="all" onclick="selectCategory('all')">Bosh sahifa</button>
-        <button class="nav-btn" data-cat="Kino" onclick="selectCategory('Kino')">Kinolar</button>
-        <button class="nav-btn" data-cat="Serial" onclick="selectCategory('Serial')">Seriallar</button>
-        <button class="nav-btn" data-cat="Fantastika" onclick="selectCategory('Fantastika')">Fantastika</button>
-        <button class="nav-btn" data-cat="Komediya" onclick="selectCategory('Komediya')">Komediya</button>
-      </nav>
-      <div class="right-tools">
-        <input id="searchInput" class="search-box" type="search" placeholder="Qidirish..." oninput="renderAll()" />
-        <button type="button" class="admin-pill-btn" id="adminToggleBtn" onclick="toggleAdminPanel()">⚙ Admin</button>
+  <header class="header">
+    <div class="header-top">
+      <div class="brand-group">
+        <div class="brand" onclick="setMainFilter('all')">kino<span class="pill-net">.net</span></div>
+        <nav class="icon-nav">
+          <button class="icon-nav-item active" data-main="all" onclick="setMainFilter('all')">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+            Asosiy
+          </button>
+          <button class="icon-nav-item" data-main="Kino" onclick="setMainFilter('Kino')">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M17 9h4M3 15h4M17 15h4"/></svg>
+            Kino
+          </button>
+          <button class="icon-nav-item" data-main="Serial" onclick="setMainFilter('Serial')">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="m8 3 4 4 4-4"/></svg>
+            Serial
+          </button>
+          <button class="icon-nav-item" data-main="Qismlar" onclick="setMainFilter('Qismlar')">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Qismlar
+          </button>
+          <button class="icon-nav-item" data-main="Multfilm" onclick="setMainFilter('Multfilm')">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8.5 14.5c1 1.5 6 1.5 7 0"/></svg>
+            Multfilm
+          </button>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <div class="search-pill">
+          <span style="color:#9ca3af;font-size:13px;">🔍</span>
+          <input id="searchInput" type="search" placeholder="Kino yoki serial qidirish" oninput="renderAll()" />
+          <span class="search-slash">/</span>
+        </div>
+        <button type="button" class="admin-btn" id="adminToggleBtn" onclick="toggleAdmin()">⚙ Admin</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <!-- Quick Genre / Country Chips -->
+  <div class="tags-bar" id="tagsBar">
+    <button class="tag-chip active" data-tag="all" onclick="setTag('all')">Tarjima kinolar</button>
+    <button class="tag-chip" data-tag="Romantika" onclick="setTag('Romantika')">Romantika kinolar</button>
+    <button class="tag-chip" data-tag="Koreys" onclick="setTag('Koreys')">Koreys seriallari</button>
+    <button class="tag-chip" data-tag="AQSH" onclick="setTag('AQSH')">AQSH kinolari</button>
+    <button class="tag-chip" data-tag="Hind" onclick="setTag('Hind')">Hind kinolari</button>
+    <button class="tag-chip" data-tag="Jangari" onclick="setTag('Jangari')">Jangari</button>
+    <button class="tag-chip" data-tag="2026" onclick="setTag('2026')">2026-yil</button>
+    <button class="tag-chip" data-tag="Turk" onclick="setTag('Turk')">Turk seriallari</button>
+    <button class="tag-chip" data-tag="Multfilm" onclick="setTag('Multfilm')">Multfilmlar</button>
+  </div>
+
+  <main class="main-wrap">
     <!-- Admin Panel -->
     <section class="admin-panel" id="adminPanel">
       <div class="admin-head">
-        <div class="admin-title">KINO.NET — Admin Panel</div>
-        <button type="button" class="btn-sm" onclick="toggleAdminPanel()">✕ Panelni yopish</button>
+        <h3>KINO.NET — Admin Panel</h3>
+        <button type="button" class="btn-ghost" onclick="toggleAdmin(false)">✕ Yopish</button>
       </div>
-
       <input type="hidden" id="editId" />
       <div class="admin-grid">
-        <div class="field">
-          <label>Nomi</label>
-          <input id="fTitle" type="text" placeholder="Masalan: Tungi Bo'rilar" />
-        </div>
-        <div class="field">
+        <div class="f-group"><label>Nomi</label><input id="fTitle" type="text" placeholder="Tungi Bo'rilar" /></div>
+        <div class="f-group">
           <label>Turi</label>
           <select id="fCategory">
             <option value="Serial">Serial</option>
             <option value="Kino">Kino</option>
+            <option value="Multfilm">Multfilm</option>
           </select>
         </div>
-        <div class="field">
-          <label>Janr</label>
-          <input id="fGenre" type="text" placeholder="Fantastika, Jangari" />
-        </div>
-        <div class="field">
-          <label>Yil</label>
-          <input id="fYear" type="number" value="2012" />
-        </div>
-        <div class="field">
-          <label>Reyting</label>
-          <input id="fRating" type="text" value="8.0" />
-        </div>
-        <div class="field">
-          <label>Sifat</label>
-          <input id="fQuality" type="text" value="HD" />
-        </div>
-        <div class="field">
-          <label>Poster (rasm nomi yoki havola)</label>
-          <input id="fPoster" type="text" value="tungi.webp" />
-        </div>
-        <div class="field">
-          <label>MP4 havola yoki fayl nomi (bo‘sh = simulyatsiya)</label>
-          <input id="fVideo" type="text" placeholder="https://.../video.mp4" />
-        </div>
-        <div class="field">
-          <label>Davomiylik (soniyada, masalan 2431 = 40:31)</label>
-          <input id="fDuration" type="number" value="2431" />
-        </div>
+        <div class="f-group"><label>Janr / Mamlakat</label><input id="fGenre" type="text" placeholder="AQSH, Jangari, Fantastika" /></div>
+        <div class="f-group"><label>Yil</label><input id="fYear" type="number" value="2026" /></div>
+        <div class="f-group"><label>IMDb reyting</label><input id="fRating" type="text" value="8.1" /></div>
+        <div class="f-group"><label>Poster rasm</label><input id="fPoster" type="text" value="tungi.webp" /></div>
+        <div class="f-group"><label>MP4 havola (bo‘sh = simulyatsiya)</label><input id="fVideo" type="text" placeholder="https://.../video.mp4" /></div>
+        <div class="f-group"><label>Davomiylik (soniyada, 2431 = 40:31)</label><input id="fDuration" type="number" value="2431" /></div>
       </div>
-
-      <div class="field" style="margin-bottom: 12px;">
+      <div class="f-group" style="margin-bottom:10px;">
         <label>Tavsif</label>
-        <textarea id="fDesc" placeholder="Film yoki serial haqida qisqa ma'lumot..."></textarea>
+        <textarea id="fDesc" placeholder="Qisqacha mazmun..."></textarea>
       </div>
-
-      <label class="check-row">
-        <input type="checkbox" id="fPremiere" checked />
-        Yuqoridagi katta **Premyera** bannerida chiqsin
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#d1d5db;">
+        <input type="checkbox" id="fHero" checked /> Yuqori akkordeon-slayderda ko‘rinsin
       </label>
-
-      <div class="admin-actions">
-        <button type="button" class="btn-watch" onclick="saveMovieFromAdmin()">💾 Saqlash</button>
-        <button type="button" class="btn-ep" onclick="clearAdminForm()">↺ Tozalash</button>
-        <button type="button" class="btn-ep" onclick="exportJson()">⬇ JSON nusxalash</button>
-        <button type="button" class="btn-ep" onclick="resetDefaultCatalog()">Asl ro‘yxatga qaytarish</button>
+      <div class="admin-btns">
+        <button type="button" class="btn-lime" onclick="saveMovie()">💾 Saqlash</button>
+        <button type="button" class="btn-ghost" onclick="clearForm()">↺ Tozalash</button>
+        <button type="button" class="btn-ghost" onclick="resetCatalog()">Asl holatga qaytarish</button>
       </div>
-
-      <div class="admin-list" id="adminList"></div>
+      <div class="admin-items" id="adminItems"></div>
     </section>
 
-    <!-- Yuqoridagi katta premyera slayderi -->
-    <section class="premiere-wrap" id="premiereSection"></section>
+    <!-- Accordion Hero Slider -->
+    <section class="accordion-hero" id="accordionHero"></section>
 
-    <!-- Pastki qatordagi kinolar -->
+    <!-- Yangi qismlar lentasi -->
+    <section class="episodes-strip" id="episodesStrip"></section>
+
+    <!-- Pastki katalog -->
     <section>
-      <div class="section-top">
-        <h2 class="section-heading" id="sectionTitle">Boshqa kinolar</h2>
-        <span class="section-sub" id="sectionCount"></span>
+      <div class="bottom-head">
+        <div class="bottom-left">
+          <h2 class="bottom-title" id="bottomTitle">Yangi tarjima kinolar va seriallar</h2>
+          <div class="sub-tabs">
+            <button class="sub-tab active" data-sub="all" onclick="setSubTab('all')">Hammasi</button>
+            <button class="sub-tab" data-sub="Kino" onclick="setSubTab('Kino')">Kinolar</button>
+            <button class="sub-tab" data-sub="Serial" onclick="setSubTab('Serial')">Seriallar</button>
+            <button class="sub-tab" data-sub="Koreys" onclick="setSubTab('Koreys')">Doramalar</button>
+            <button class="sub-tab" data-sub="Hind" onclick="setSubTab('Hind')">Hind kinolari</button>
+          </div>
+        </div>
+        <span style="font-size:13px;color:#84cc16;font-weight:700;" id="totalLabel"></span>
       </div>
-      <div class="movies-row" id="moviesRow"></div>
+      <div class="cards-grid" id="cardsGrid"></div>
     </section>
   </main>
 
-  <div class="modal-backdrop" id="playerModal" onclick="backdropClose(event)">
+  <div class="modal-bg" id="playerModal" onclick="closeBg(event)">
     <div class="modal-box">
-      <div class="modal-head">
-        <div class="modal-title" id="modalTitle">Pleer</div>
+      <div class="modal-top">
+        <div class="modal-title" id="mTitle">Pleer</div>
         <button class="close-btn" onclick="closeModal()">✕ Yopish</button>
       </div>
-      <div class="ep-list" id="epList"></div>
-      <div id="playerArea"></div>
-      <p class="modal-desc" id="modalDesc"></p>
+      <div class="ep-pills" id="mEpPills"></div>
+      <div id="mPlayer"></div>
+      <p class="modal-desc" id="mDesc"></p>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "kino_net_catalog_v1";
+    const STORE_KEY = "kino_net_freekino_v1";
 
-    const DEFAULT_CATALOG = [
+    const DEFAULT_DATA = [
       {
-        id: "tungi-borilar-1",
+        id: "tungi-borilar",
         title: "Tungi Bo'rilar",
-        subtitle: "1-qism • Premyera",
         category: "Serial",
-        genre: "Fantastika, Jangari",
-        year: 2012,
+        genre: "AQSH, Jangari, Fantastika",
+        year: 2026,
         rating: "8.1",
-        quality: "HD",
-        isPremiere: true,
+        inHero: true,
         poster: "tungi.webp",
-        description: "Oddiy o'smir hayotida kutilmagan tungi voqealar va g'ayritabiiy kuchlar paydo bo'ladi; uning atrofidagi dunyo va do'stlari bilan munosabatlari butunlay o'zgaradi.",
+        description: "Oddiy o'smir kutilmagan tungi hodisalar va g'ayritabiiy kuchlar bilan to'qnashadi; uning hayoti va do'stlari bilan munosabatlari butunlay o'zgaradi.",
         episodes: [
-          { label: "1-qism (40:31)", durationSec: 2431, video: "" },
-          { label: "2-qism (40:31)", durationSec: 2431, video: "" }
+          { label: "1-qism • 40 daq", durationSec: 2431, video: "" },
+          { label: "2-qism • 40 daq", durationSec: 2431, video: "" }
         ]
       },
       {
-        id: "tungi-borilar-2",
-        title: "Tungi Bo'rilar: Yangi Tun",
-        subtitle: "Maxsus premyera",
+        id: "qayta-turmush-qurgan-qirolicha",
+        title: "Qayta turmush qurgan qirolicha",
         category: "Serial",
-        genre: "Fantastika, Drama",
-        year: 2012,
-        rating: "7.8",
-        quality: "HD",
-        isPremiere: true,
+        genre: "Koreys, Romantika",
+        year: 2026,
+        rating: "8.4",
+        inHero: true,
         poster: "tungi.webp",
-        description: "Tungi sirlarni yechish yo'lida yangi sinovlar boshlanadi va qahramonlar o'z kuchlarini boshqarishni o'rganishga majbur bo'lishadi.",
+        description: "Saroy ichidagi yashirin o'yinlar va yangi taqdir yo'lini tanlagan qirolicha haqidagi ta'sirli tarixiy drama.",
         episodes: [
-          { label: "1-qism (40:31)", durationSec: 2431, video: "" }
+          { label: "1-qism • 40 daq", durationSec: 2431, video: "" }
         ]
       },
       {
-        id: "soyadagi-ovchi",
-        title: "Soyadagi Ovchi",
-        subtitle: "Kino",
+        id: "ochlik",
+        title: "Ochlik",
         category: "Kino",
-        genre: "Fantastika, Jangari",
-        year: 2025,
-        rating: "7.6",
-        quality: "HD",
-        isPremiere: false,
+        genre: "Jangari, Drama",
+        year: 2026,
+        rating: "7.7",
+        inHero: true,
         poster: "tungi.webp",
-        description: "Shahar ko'chalarida yashirinib yurgan g'ayritabiiy kuchlarga qarshi kurashayotgan qahramon haqidagi keskin sarguzasht.",
+        description: "Omon qolish va o'z maqsadiga erishish yo'lida barcha qiyinchiliklarga qarshi kurashayotgan yosh qahramon hikoyasi.",
         episodes: [
-          { label: "To‘liq film (40:31)", durationSec: 2431, video: "" }
+          { label: "To'liq • 40 daq", durationSec: 2431, video: "" }
         ]
       },
       {
-        id: "tungi-shahar-siri",
-        title: "Tungi Shahar Siri",
-        subtitle: "Kino",
-        category: "Kino",
-        genre: "Komediya, Fantastika",
-        year: 2025,
-        rating: "7.4",
-        quality: "FULL HD",
-        isPremiere: false,
-        poster: "tungi.webp",
-        description: "Kutilmagan hodisalar girdobiga tushib qolgan qahramonlar kulgili va ayni paytda xavfli sarguzashtlarni boshdan kechiradi.",
-        episodes: [
-          { label: "To‘liq film (40:31)", durationSec: 2431, video: "" }
-        ]
-      },
-      {
-        id: "oxirgi-chegara",
-        title: "Oxirgi Chegara",
-        subtitle: "Serial",
+        id: "yuragimni-quvvatla",
+        title: "Yuragimni quvvatla",
         category: "Serial",
-        genre: "Fantastika, Jangari",
-        year: 2024,
-        rating: "8.0",
-        quality: "HD",
-        isPremiere: false,
-        poster: "tungi.webp",
-        description: "Ikki dunyo o'rtasidagi chegarani qo'riqlayotgan jamoa yangi tahdidga qarshi birlashadi.",
-        episodes: [
-          { label: "1-qism (40:31)", durationSec: 2431, video: "" },
-          { label: "2-qism (40:31)", durationSec: 2431, video: "" }
-        ]
-      },
-      {
-        id: "yarim-tun-mehmoni",
-        title: "Yarim Tun Mehmoni",
-        subtitle: "Kino",
-        category: "Kino",
-        genre: "Komediya, Drama",
-        year: 2025,
+        genre: "Koreys, Romantika",
+        year: 2026,
         rating: "7.9",
-        quality: "HD",
-        isPremiere: false,
+        inHero: true,
         poster: "tungi.webp",
-        description: "Tinch uyga yarim tunda kelgan kutilmagan mehmon barcha rejalarni ostin-ustun qilib yuboradi.",
+        description: "Kutilmagan uchrashuv ikki insonning hayotiga yangi mazmun va iliqlik olib kiradi.",
         episodes: [
-          { label: "To‘liq film (40:31)", durationSec: 2431, video: "" }
+          { label: "1-qism • 40 daq", durationSec: 2431, video: "" }
+        ]
+      },
+      {
+        id: "robin-gudning-olimi",
+        title: "Robin Gudning o'limi",
+        category: "Kino",
+        genre: "AQSH, Jangari",
+        year: 2026,
+        rating: "7.5",
+        inHero: true,
+        poster: "tungi.webp",
+        description: "Afsonaviy qahramonning so'nggi jangi va adolat yo'lidagi eng og'ir sinovi.",
+        episodes: [
+          { label: "To'liq • 40 daq", durationSec: 2431, video: "" }
+        ]
+      },
+      {
+        id: "alvidoyer",
+        title: "Alvido yer",
+        category: "Serial",
+        genre: "AQSH, Fantastika",
+        year: 2026,
+        rating: "7.8",
+        inHero: false,
+        poster: "tungi.webp",
+        description: "Yangi sayyora sari yo'l olgan ekspeditsiya kutilmagan sirlarga duch keladi.",
+        episodes: [
+          { label: "2-qism • 26 daq", durationSec: 1560, video: "" }
         ]
       }
     ];
 
-    function loadCatalog() {
+    function loadData() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
+        const s = localStorage.getItem(STORE_KEY);
+        if (s) {
+          const arr = JSON.parse(s);
+          if (Array.isArray(arr) && arr.length) return arr;
         }
       } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
     }
 
-    function saveCatalog() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(CATALOG));
-      } catch (e) {}
+    function saveData() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(MOVIES)); } catch (e) {}
     }
 
-    let CATALOG = loadCatalog();
-    let activeCat = "all";
-    let premiereIndex = 0;
-    let currentMovie = null;
-    let currentEpIndex = 0;
+    let MOVIES = loadData();
+    let activeHeroIdx = 0;
+    let mainFilter = "all";
+    let tagFilter = "all";
+    let subFilter = "all";
 
-    let timer = null;
-    let playing = false;
-    let curSec = 0;
-    let totalSec = 2431;
+    let curMovie = null;
+    let curEp = 0;
+    let simTimer = null;
+    let simPlaying = false;
+    let simSec = 0;
+    let simTotal = 2431;
 
-    const FALLBACK_POSTER = "data:image/svg+xml;utf8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="540" viewBox="0 0 400 540">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#142238"/>
-            <stop offset="100%" stop-color="#090d14"/>
-          </linearGradient>
-        </defs>
-        <rect width="400" height="540" fill="url(#g)"/>
-        <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold">KINO.NET</text>
-        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#4ade80" font-family="sans-serif" font-size="16">HD PREMYERA</text>
+    const FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="0 0 400 560">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1b2230"/><stop offset="100%" stop-color="#0b0d12"/></linearGradient></defs>
+        <rect width="400" height="560" fill="url(#g)"/>
+        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="26" font-weight="bold">KINO.NET</text>
+        <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#84cc16" font-family="sans-serif" font-size="14">HD PREMYERA</text>
       </svg>`
     );
 
     function fmt(sec) {
       const s = Math.max(0, Math.floor(sec));
-      const m = String(Math.floor(s / 60)).padStart(2, "0");
-      const r = String(s % 60).padStart(2, "0");
-      return `${m}:${r}`;
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     }
 
-    function toggleAdminPanel(forceState) {
-      const panel = document.getElementById("adminPanel");
-      const btn = document.getElementById("adminToggleBtn");
-      const nextOpen = typeof forceState === "boolean" ? forceState : !panel.classList.contains("open");
-      panel.classList.toggle("open", nextOpen);
-      btn.classList.toggle("active", nextOpen);
-      if (nextOpen) renderAdminList();
+    function toggleAdmin(force) {
+      const p = document.getElementById("adminPanel");
+      const b = document.getElementById("adminToggleBtn");
+      const open = typeof force === "boolean" ? force : !p.classList.contains("open");
+      p.classList.toggle("open", open);
+      b.classList.toggle("active", open);
+      if (open) renderAdminList();
     }
 
-    function clearAdminForm() {
+    function clearForm() {
       document.getElementById("editId").value = "";
       document.getElementById("fTitle").value = "";
       document.getElementById("fCategory").value = "Serial";
-      document.getElementById("fGenre").value = "Fantastika, Jangari";
-      document.getElementById("fYear").value = "2025";
+      document.getElementById("fGenre").value = "AQSH, Jangari";
+      document.getElementById("fYear").value = "2026";
       document.getElementById("fRating").value = "8.0";
-      document.getElementById("fQuality").value = "HD";
       document.getElementById("fPoster").value = "tungi.webp";
       document.getElementById("fVideo").value = "";
       document.getElementById("fDuration").value = "2431";
       document.getElementById("fDesc").value = "";
-      document.getElementById("fPremiere").checked = false;
+      document.getElementById("fHero").checked = true;
     }
 
-    function editMovieInAdmin(id) {
-      const m = CATALOG.find((x) => x.id === id);
+    function editMovie(id) {
+      const m = MOVIES.find((x) => x.id === id);
       if (!m) return;
-      const firstEp = (m.episodes && m.episodes[0]) || { durationSec: 2431, video: "" };
+      const ep = m.episodes[0] || { durationSec: 2431, video: "" };
       document.getElementById("editId").value = m.id;
       document.getElementById("fTitle").value = m.title;
-      document.getElementById("fCategory").value = m.category || "Kino";
-      document.getElementById("fGenre").value = m.genre || "";
-      document.getElementById("fYear").value = m.year || 2025;
-      document.getElementById("fRating").value = m.rating || "8.0";
-      document.getElementById("fQuality").value = m.quality || "HD";
-      document.getElementById("fPoster").value = m.poster || "tungi.webp";
-      document.getElementById("fVideo").value = firstEp.video || "";
-      document.getElementById("fDuration").value = firstEp.durationSec || 2431;
-      document.getElementById("fDesc").value = m.description || "";
-      document.getElementById("fPremiere").checked = Boolean(m.isPremiere);
-      toggleAdminPanel(true);
+      document.getElementById("fCategory").value = m.category;
+      document.getElementById("fGenre").value = m.genre;
+      document.getElementById("fYear").value = m.year;
+      document.getElementById("fRating").value = m.rating;
+      document.getElementById("fPoster").value = m.poster;
+      document.getElementById("fVideo").value = ep.video || "";
+      document.getElementById("fDuration").value = ep.durationSec || 2431;
+      document.getElementById("fDesc").value = m.description;
+      document.getElementById("fHero").checked = Boolean(m.inHero);
+      toggleAdmin(true);
     }
 
-    function saveMovieFromAdmin() {
+    function saveMovie() {
       const title = document.getElementById("fTitle").value.trim();
-      if (!title) {
-        alert("Film yoki serial nomini kiriting.");
-        return;
-      }
+      if (!title) { alert("Nomini kiriting."); return; }
       const editId = document.getElementById("editId").value.trim();
       const category = document.getElementById("fCategory").value;
-      const genre = document.getElementById("fGenre").value.trim() || "Drama";
-      const year = Number(document.getElementById("fYear").value) || 2025;
-      const rating = document.getElementById("fRating").value.trim() || "7.5";
-      const quality = document.getElementById("fQuality").value.trim() || "HD";
+      const genre = document.getElementById("fGenre").value.trim() || "Jangari";
+      const year = Number(document.getElementById("fYear").value) || 2026;
+      const rating = document.getElementById("fRating").value.trim() || "7.8";
       const poster = document.getElementById("fPoster").value.trim() || "tungi.webp";
       const video = document.getElementById("fVideo").value.trim();
       const durationSec = Number(document.getElementById("fDuration").value) || 2431;
       const description = document.getElementById("fDesc").value.trim() || "Tavsif kiritilmagan.";
-      const isPremiere = document.getElementById("fPremiere").checked;
+      const inHero = document.getElementById("fHero").checked;
 
       if (editId) {
-        const idx = CATALOG.findIndex((x) => x.id === editId);
-        if (idx !== -1) {
-          const existingEps = CATALOG[idx].episodes && CATALOG[idx].episodes.length
-            ? [...CATALOG[idx].episodes]
-            : [{ label: `1-qism (${fmt(durationSec)})`, durationSec, video }];
-          existingEps[0] = {
-            ...existingEps[0],
-            durationSec,
-            video
-          };
-          CATALOG[idx] = {
-            ...CATALOG[idx],
-            title,
-            subtitle: category,
-            category,
-            genre,
-            year,
-            rating,
-            quality,
-            poster,
-            description,
-            isPremiere,
-            episodes: existingEps
-          };
+        const i = MOVIES.findIndex((x) => x.id === editId);
+        if (i !== -1) {
+          const eps = [...MOVIES[i].episodes];
+          eps[0] = { ...eps[0], durationSec, video };
+          MOVIES[i] = { ...MOVIES[i], title, category, genre, year, rating, poster, description, inHero, episodes: eps };
         }
       } else {
-        const newId = title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4);
-        CATALOG.unshift({
-          id: newId,
-          title,
-          subtitle: isPremiere ? `${category} • Premyera` : category,
-          category,
-          genre,
-          year,
-          rating,
-          quality,
-          isPremiere,
-          poster,
-          description,
-          episodes: [
-            { label: `1-qism (${fmt(durationSec)})`, durationSec, video }
-          ]
+        MOVIES.unshift({
+          id: title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4),
+          title, category, genre, year, rating, inHero, poster, description,
+          episodes: [{ label: `1-qism • ${Math.round(durationSec / 60)} daq`, durationSec, video }]
         });
       }
-
-      saveCatalog();
+      saveData();
       renderAll();
       renderAdminList();
-      clearAdminForm();
-      alert("Saqlandi!");
+      clearForm();
     }
 
-    function deleteMovieFromAdmin(id) {
-      if (CATALOG.length <= 1) {
-        alert("Kamida bitta film qolishi kerak.");
-        return;
-      }
-      CATALOG = CATALOG.filter((x) => x.id !== id);
-      premiereIndex = 0;
-      saveCatalog();
+    function deleteMovie(id) {
+      if (MOVIES.length <= 1) return;
+      MOVIES = MOVIES.filter((x) => x.id !== id);
+      activeHeroIdx = 0;
+      saveData();
       renderAll();
       renderAdminList();
     }
 
-    function resetDefaultCatalog() {
-      CATALOG = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
-      premiereIndex = 0;
-      saveCatalog();
+    function resetCatalog() {
+      MOVIES = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      activeHeroIdx = 0;
+      saveData();
       renderAll();
       renderAdminList();
-    }
-
-    function exportJson() {
-      const txt = JSON.stringify(CATALOG, null, 2);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => alert("JSON katalog buferga nusxalandi."));
-      } else {
-        prompt("JSON katalog:", txt);
-      }
     }
 
     function renderAdminList() {
-      document.getElementById("adminList").innerHTML = CATALOG.map((m) => {
-        const v = (m.episodes && m.episodes[0] && m.episodes[0].video) ? m.episodes[0].video : "Simulyatsiya (bo‘sh)";
+      document.getElementById("adminItems").innerHTML = MOVIES.map((m) => `
+        <div class="admin-item-row">
+          <div><strong>${m.title}</strong> (${m.category}, ${m.year}) — ${m.episodes[0]?.video ? "MP4 ulangan" : "Simulyatsiya"}</div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn-ghost" style="padding:5px 10px;font-size:12px;" onclick="editMovie('${m.id}')">✎ Tahrirlash</button>
+            <button type="button" class="btn-ghost" style="padding:5px 10px;font-size:12px;color:#fca5a5;" onclick="deleteMovie('${m.id}')">🗑 O‘chirish</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setMainFilter(val) {
+      mainFilter = val;
+      document.querySelectorAll(".icon-nav-item").forEach((el) => el.classList.toggle("active", el.dataset.main === val));
+      renderAll();
+    }
+
+    function setTag(val) {
+      tagFilter = val;
+      document.querySelectorAll(".tag-chip").forEach((el) => el.classList.toggle("active", el.dataset.tag === val));
+      renderAll();
+    }
+
+    function setSubTab(val) {
+      subFilter = val;
+      document.querySelectorAll(".sub-tab").forEach((el) => el.classList.toggle("active", el.dataset.sub === val));
+      renderCards();
+    }
+
+    function activateHero(idx) {
+      activeHeroIdx = idx;
+      renderHero();
+    }
+
+    function renderHero() {
+      const heroes = MOVIES.filter((m) => m.inHero).slice(0, 5);
+      const list = heroes.length ? heroes : MOVIES.slice(0, 5);
+      if (activeHeroIdx >= list.length) activeHeroIdx = 0;
+
+      document.getElementById("accordionHero").innerHTML = list.map((item, idx) => {
+        const isActive = idx === activeHeroIdx;
+        const num = String(idx + 1).padStart(2, "0");
         return `
-          <div class="admin-row">
-            <div class="admin-row-info">
-              <strong>${m.title}</strong> (${m.category}, ${m.year}) ${m.isPremiere ? "• [Premyera]" : ""}
-              <small>Video: ${v}</small>
+          <div class="acc-slide ${isActive ? "active" : ""}"
+               style="background-image: url('${item.poster}'), url('${FALLBACK}');"
+               onclick="${isActive ? "" : `activateHero(${idx})`}">
+            <div class="acc-collapsed">
+              <div class="acc-vert-title">${item.title}</div>
+              <div class="acc-num">${num}</div>
             </div>
-            <div class="admin-row-btns">
-              <button type="button" class="btn-sm" onclick="editMovieInAdmin('${m.id}')">✎ Tahrirlash</button>
-              <button type="button" class="btn-sm danger" onclick="deleteMovieFromAdmin('${m.id}')">🗑 O‘chirish</button>
+            <div class="acc-expanded">
+              <div class="acc-badges">
+                <span class="imdb-badge">IMDb ${item.rating}</span>
+                <span class="year-genre-badge">${item.year} • ${item.genre.split(",")[0]}</span>
+              </div>
+              <div class="acc-bottom-bar">
+                <div class="acc-left-info">
+                  <img class="mini-poster" src="${item.poster}" alt="${item.title}" onerror="this.src='${FALLBACK}'" />
+                  <div class="acc-title-box">
+                    <h2>${item.title}</h2>
+                    <p>${item.description}</p>
+                  </div>
+                </div>
+                <button type="button" class="btn-white-play" onclick="openPlayer('${item.id}', 0)">▶ Tomosha</button>
+              </div>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    function selectCategory(cat) {
-      activeCat = cat;
-      document.querySelectorAll(".nav-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.cat === cat);
+    function renderStrip() {
+      const stripItems = [];
+      MOVIES.forEach((m) => {
+        m.episodes.forEach((ep, epIdx) => {
+          stripItems.push({ movie: m, ep, epIdx });
+        });
       });
-      renderAll();
-    }
 
-    function getPremieres() {
-      const prems = CATALOG.filter((m) => m.isPremiere);
-      return prems.length ? prems : [CATALOG[0]];
-    }
-
-    function prevPremiere() {
-      const list = getPremieres();
-      premiereIndex = (premiereIndex - 1 + list.length) % list.length;
-      renderPremiere();
-    }
-
-    function nextPremiere() {
-      const list = getPremieres();
-      premiereIndex = (premiereIndex + 1) % list.length;
-      renderPremiere();
-    }
-
-    function renderPremiere() {
-      const list = getPremieres();
-      const item = list[premiereIndex % list.length];
-
-      document.getElementById("premiereSection").innerHTML = `
-        <button type="button" class="arrow-btn arrow-prev" onclick="prevPremiere()">‹</button>
-        <div class="premiere-slide" style="background-image: url('${item.poster}'), url('${FALLBACK_POSTER}');">
-          <div class="premiere-content">
-            <div class="prem-label">YANGI PREMYERA • KINO.NET</div>
-            <h1 class="prem-title">${item.title}</h1>
-            <div class="prem-meta">
-              <span class="meta-badge">${item.genre}</span>
-              <span class="meta-badge">${item.year}</span>
-              <span class="meta-badge">${item.quality}</span>
-              <span class="meta-badge rating">Reyting ${item.rating}</span>
-            </div>
-            <p class="prem-desc">${item.description}</p>
-            <div class="prem-actions">
-              <button type="button" class="btn-watch" onclick="openPlayer('${item.id}', 0)">▶ Tomosha qilish</button>
-              ${item.episodes.length > 1 ? `<button type="button" class="btn-ep" onclick="openPlayer('${item.id}', 1)">2-qism</button>` : ""}
+      document.getElementById("episodesStrip").innerHTML =
+        `<div class="strip-icon">🕒</div>` +
+        stripItems.slice(0, 8).map(({ movie, ep, epIdx }) => `
+          <div class="ep-chip" onclick="openPlayer('${movie.id}', ${epIdx})">
+            <img src="${movie.poster}" alt="${movie.title}" onerror="this.src='${FALLBACK}'" />
+            <div class="ep-chip-text">
+              <div class="ep-chip-title">${movie.title}</div>
+              <div class="ep-chip-sub">${ep.label}</div>
             </div>
           </div>
-        </div>
-        <button type="button" class="arrow-btn arrow-next" onclick="nextPremiere()">›</button>
-      `;
+        `).join("");
     }
 
-    function renderBottomMovies() {
+    function renderCards() {
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const filtered = CATALOG.filter((item) => {
-        const catOk =
-          activeCat === "all" ||
-          item.category.toLowerCase() === activeCat.toLowerCase() ||
-          item.genre.toLowerCase().includes(activeCat.toLowerCase());
-        const qOk =
-          !q ||
-          item.title.toLowerCase().includes(q) ||
-          item.genre.toLowerCase().includes(q) ||
-          String(item.year).includes(q);
-        return catOk && qOk;
+      const filtered = MOVIES.filter((m) => {
+        const mOk = mainFilter === "all" || mainFilter === "Qismlar" || m.category.toLowerCase() === mainFilter.toLowerCase();
+        const tOk = tagFilter === "all" || m.genre.toLowerCase().includes(tagFilter.toLowerCase()) || String(m.year) === tagFilter || m.category.toLowerCase() === tagFilter.toLowerCase();
+        const sOk = subFilter === "all" || m.category.toLowerCase() === subFilter.toLowerCase() || m.genre.toLowerCase().includes(subFilter.toLowerCase());
+        const qOk = !q || m.title.toLowerCase().includes(q) || m.genre.toLowerCase().includes(q);
+        return mOk && tOk && sOk && qOk;
       });
 
-      document.getElementById("sectionTitle").textContent =
-        activeCat === "all" ? "Boshqa kinolar" : `${activeCat}lar`;
-      document.getElementById("sectionCount").textContent = `${filtered.length} ta film`;
-
-      document.getElementById("moviesRow").innerHTML = filtered.map((item) => `
-        <div class="card" onclick="openPlayer('${item.id}', 0)">
-          <div class="poster-wrap">
-            <span class="top-quality">${item.quality}</span>
-            <img src="${item.poster}" alt="${item.title}" onerror="this.src='${FALLBACK_POSTER}'" />
-            <div class="play-circle">▶</div>
+      document.getElementById("totalLabel").textContent = `Barchasi (${filtered.length})`;
+      document.getElementById("cardsGrid").innerHTML = filtered.map((m) => `
+        <div class="m-card" onclick="openPlayer('${m.id}', 0)">
+          <div class="m-poster">
+            <span class="m-badge">IMDb ${m.rating}</span>
+            <img src="${m.poster}" alt="${m.title}" onerror="this.src='${FALLBACK}'" />
           </div>
-          <div class="card-body">
-            <div class="card-title">${item.title}</div>
-            <div class="card-meta">${item.subtitle} • ${item.year}</div>
+          <div class="m-body">
+            <div class="m-name">${m.title}</div>
+            <div class="m-meta">${m.year} • ${m.genre}</div>
           </div>
         </div>
-      `).join("") || `<p style="color:#94a3b8">Hech qanday film topilmadi.</p>`;
+      `).join("") || `<p style="color:#9ca3af;">Mos kino topilmadi.</p>`;
     }
 
-    function stopTimer() {
-      playing = false;
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
+    function stopSim() {
+      simPlaying = false;
+      if (simTimer) { clearInterval(simTimer); simTimer = null; }
     }
 
-    function updateSimUI() {
-      const tEl = document.getElementById("simTime");
-      const rEl = document.getElementById("simRange");
-      const pEl = document.getElementById("simPct");
-      if (!tEl || !rEl || !pEl) return;
-      tEl.textContent = `${fmt(curSec)} / ${fmt(totalSec)}`;
-      rEl.value = curSec;
-      const pct = totalSec ? Math.floor((curSec / totalSec) * 100) : 0;
-      pEl.textContent = `Simulyatsiya jarayoni: ${pct}% (.mp4 havola qo‘shilsa, haqiqiy video ko‘rsatiladi)`;
+    function updateSim() {
+      const t = document.getElementById("sTime");
+      const r = document.getElementById("sRange");
+      const n = document.getElementById("sNote");
+      if (!t || !r || !n) return;
+      t.textContent = `${fmt(simSec)} / ${fmt(simTotal)}`;
+      r.value = simSec;
+      const pct = simTotal ? Math.floor((simSec / simTotal) * 100) : 0;
+      n.textContent = `Simulyatsiya: ${pct}% (Admin panelda MP4 havola qo'shilsa, real video chiqadi)`;
     }
 
-    function togglePlay() {
-      playing = !playing;
-      const btn = document.getElementById("simPlayBtn");
-      const badge = document.getElementById("simBadge");
-      if (btn) btn.textContent = playing ? "⏸ Pauza" : "▶ Boshlash";
-      if (badge) badge.textContent = playing ? "IJRO ETILMOQDA" : "PAUZADA";
-
-      if (timer) clearInterval(timer);
-      if (playing) {
-        timer = setInterval(() => {
-          if (curSec < totalSec) {
-            curSec++;
-            updateSimUI();
-          } else {
-            stopTimer();
-            if (btn) btn.textContent = "▶ Boshlash";
-            if (badge) badge.textContent = "TUGADI";
-          }
+    function toggleSimPlay() {
+      simPlaying = !simPlaying;
+      const btn = document.getElementById("sPlayBtn");
+      const tag = document.getElementById("sTag");
+      if (btn) btn.textContent = simPlaying ? "⏸ Pauza" : "▶ Boshlash";
+      if (tag) tag.textContent = simPlaying ? "IJRO ETILMOQDA" : "PAUZADA";
+      if (simTimer) clearInterval(simTimer);
+      if (simPlaying) {
+        simTimer = setInterval(() => {
+          if (simSec < simTotal) { simSec++; updateSim(); }
+          else { stopSim(); if (btn) btn.textContent = "▶ Boshlash"; if (tag) tag.textContent = "TUGADI"; }
         }, 1000);
       }
     }
 
     function resetSim() {
-      stopTimer();
-      curSec = 0;
-      const btn = document.getElementById("simPlayBtn");
-      const badge = document.getElementById("simBadge");
+      stopSim();
+      simSec = 0;
+      const btn = document.getElementById("sPlayBtn");
+      const tag = document.getElementById("sTag");
       if (btn) btn.textContent = "▶ Boshlash";
-      if (badge) badge.textContent = "TO‘XTATILGAN";
-      updateSimUI();
+      if (tag) tag.textContent = "TO'XTATILGAN";
+      updateSim();
     }
 
-    function seekSim(val) {
-      curSec = Number(val) || 0;
-      updateSimUI();
-    }
+    function seekSim(v) { simSec = Number(v) || 0; updateSim(); }
 
-    function renderEpisode(epIdx) {
-      if (!currentMovie) return;
-      stopTimer();
-      currentEpIndex = epIdx;
-      const ep = currentMovie.episodes[epIdx] || currentMovie.episodes[0];
+    function renderEp(epIdx) {
+      if (!curMovie) return;
+      stopSim();
+      curEp = epIdx;
+      const ep = curMovie.episodes[epIdx] || curMovie.episodes[0];
+      document.querySelectorAll(".ep-pill").forEach((b, i) => b.classList.toggle("active", i === curEp));
+      document.getElementById("mTitle").textContent = `${curMovie.title} — ${ep.label}`;
+      const area = document.getElementById("mPlayer");
 
-      document.querySelectorAll(".ep-btn").forEach((b, i) => {
-        b.classList.toggle("active", i === currentEpIndex);
-      });
-
-      document.getElementById("modalTitle").textContent = `${currentMovie.title} — ${ep.label}`;
-      const area = document.getElementById("playerArea");
-
-      if (ep.video && ep.video.trim() !== "") {
+      if (ep.video && ep.video.trim()) {
         area.innerHTML = `<video src="${ep.video.trim()}" controls autoplay playsinline></video>`;
       } else {
-        totalSec = ep.durationSec || 2431;
-        curSec = 0;
+        simTotal = ep.durationSec || 2431;
+        simSec = 0;
         area.innerHTML = `
           <div class="sim-box">
-            <span class="sim-badge" id="simBadge">TO‘XTATILGAN</span>
-            <div class="sim-time" id="simTime">00:00 / ${fmt(totalSec)}</div>
-            <p class="sim-note" id="simNote">Simulyatsiya jarayoni: 0% (.mp4 havola qo‘shilsa, haqiqiy video ko‘rsatiladi)</p>
+            <span class="sim-tag" id="sTag">TO'XTATILGAN</span>
+            <div class="sim-time" id="sTime">00:00 / ${fmt(simTotal)}</div>
+            <p class="sim-note" id="sNote">Simulyatsiya: 0% (Admin panelda MP4 havola qo'shilsa, real video chiqadi)</p>
           </div>
           <div class="sim-controls">
-            <button type="button" class="btn-watch" id="simPlayBtn" onclick="togglePlay()">▶ Boshlash</button>
-            <button type="button" class="btn-ep" onclick="resetSim()">↺ Boshiga</button>
-            <input type="range" id="simRange" min="0" max="${totalSec}" value="0" oninput="seekSim(this.value)" />
+            <button type="button" class="btn-lime" id="sPlayBtn" onclick="toggleSimPlay()">▶ Boshlash</button>
+            <button type="button" class="btn-ghost" onclick="resetSim()">↺ Boshiga</button>
+            <input type="range" id="sRange" min="0" max="${simTotal}" value="0" oninput="seekSim(this.value)" />
           </div>
         `;
-        updateSimUI();
+        updateSim();
       }
     }
 
     function openPlayer(id, epIdx = 0) {
-      const movie = CATALOG.find((m) => m.id === id);
-      if (!movie) return;
-      currentMovie = movie;
-      document.getElementById("modalDesc").textContent = movie.description;
-
-      document.getElementById("epList").innerHTML = movie.episodes.map((ep, idx) => `
-        <button type="button" class="ep-btn ${idx === epIdx ? "active" : ""}" onclick="renderEpisode(${idx})">${ep.label}</button>
+      const m = MOVIES.find((x) => x.id === id);
+      if (!m) return;
+      curMovie = m;
+      document.getElementById("mDesc").textContent = m.description;
+      document.getElementById("mEpPills").innerHTML = m.episodes.map((ep, i) => `
+        <button type="button" class="ep-pill ${i === epIdx ? "active" : ""}" onclick="renderEp(${i})">${ep.label}</button>
       `).join("");
-
-      renderEpisode(epIdx);
+      renderEp(epIdx);
       document.getElementById("playerModal").classList.add("open");
     }
 
     function closeModal() {
-      stopTimer();
-      document.getElementById("playerArea").innerHTML = "";
+      stopSim();
+      document.getElementById("mPlayer").innerHTML = "";
       document.getElementById("playerModal").classList.remove("open");
     }
 
-    function backdropClose(e) {
-      if (e.target.id === "playerModal") closeModal();
-    }
+    function closeBg(e) { if (e.target.id === "playerModal") closeModal(); }
 
     function renderAll() {
-      renderPremiere();
-      renderBottomMovies();
+      renderHero();
+      renderStrip();
+      renderCards();
     }
 
-    if (new URLSearchParams(window.location.search).get("admin") === "1") {
-      toggleAdminPanel(true);
-    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+        e.preventDefault();
+        document.getElementById("searchInput").focus();
+      }
+    });
 
+    if (new URLSearchParams(window.location.search).get("admin") === "1") toggleAdmin(true);
     renderAll();
   </script>
 </body>
