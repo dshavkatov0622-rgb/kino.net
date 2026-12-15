@@ -8,7 +8,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background: #0c0d10; color: #f1f5f9; min-height: 100vh; }
 
-    /* Top Header */
     .header {
       background: #111318;
       border-bottom: 1px solid #1e222b;
@@ -35,7 +34,6 @@
       display: flex;
       align-items: center;
       gap: 3px;
-      letter-spacing: -0.3px;
     }
     .brand .pill-net {
       background: #76b900;
@@ -58,7 +56,6 @@
       font-weight: 600;
       cursor: pointer;
       padding: 4px 6px;
-      transition: color 0.15s;
     }
     .icon-nav-item svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; }
     .icon-nav-item:hover, .icon-nav-item.active { color: #84cc16; }
@@ -82,13 +79,6 @@
       width: 100%;
       outline: none;
     }
-    .search-slash {
-      background: #252a36;
-      color: #9ca3af;
-      font-size: 11px;
-      padding: 2px 6px;
-      border-radius: 5px;
-    }
     .admin-badge-btn {
       display: none;
       background: #191d26;
@@ -103,7 +93,6 @@
     body.is-admin .admin-badge-btn { display: inline-flex; align-items: center; gap: 5px; }
     .admin-badge-btn.active, .admin-badge-btn:hover { background: #76b900; color: #090c04; border-color: #76b900; }
 
-    /* Sub-tags bar */
     .tags-bar {
       max-width: 1420px;
       margin: 0 auto;
@@ -125,7 +114,6 @@
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.15s;
     }
     .tag-chip:hover, .tag-chip.active {
       background: #222733;
@@ -135,7 +123,6 @@
 
     .main-wrap { max-width: 1420px; margin: 0 auto; padding: 14px 22px 60px; }
 
-    /* Admin Panel */
     .admin-panel {
       display: none;
       background: #14171f;
@@ -189,7 +176,6 @@
       font-size: 13px;
     }
 
-    /* Accordion Hero Slider */
     .accordion-hero {
       display: flex;
       gap: 12px;
@@ -209,10 +195,7 @@
       display: flex;
       align-items: flex-end;
     }
-    .acc-slide.active {
-      flex: 1 1 auto;
-      cursor: default;
-    }
+    .acc-slide.active { flex: 1 1 auto; cursor: default; }
     .acc-slide::before {
       content: "";
       position: absolute;
@@ -223,7 +206,6 @@
       background: linear-gradient(90deg, rgba(10, 12, 16, 0.88) 0%, rgba(10, 12, 16, 0.35) 55%, rgba(10, 12, 16, 0.72) 100%),
                   linear-gradient(0deg, rgba(10, 12, 16, 0.95) 0%, rgba(10, 12, 16, 0.1) 50%);
     }
-
     .acc-collapsed {
       position: relative;
       z-index: 2;
@@ -250,12 +232,7 @@
       white-space: nowrap;
       text-overflow: ellipsis;
     }
-    .acc-num {
-      font-size: 13px;
-      font-weight: 800;
-      color: #a3e635;
-    }
-
+    .acc-num { font-size: 13px; font-weight: 800; color: #a3e635; }
     .acc-expanded {
       display: none;
       position: relative;
@@ -267,7 +244,6 @@
       justify-content: space-between;
     }
     .acc-slide.active .acc-expanded { display: flex; }
-
     .acc-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .imdb-badge {
       background: #f5c518;
@@ -286,7 +262,6 @@
       padding: 3px 10px;
       border-radius: 6px;
     }
-
     .acc-bottom-bar {
       display: flex;
       align-items: flex-end;
@@ -301,15 +276,9 @@
       border-radius: 10px;
       object-fit: cover;
       border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
       flex-shrink: 0;
     }
-    .acc-title-box h2 {
-      font-size: 21px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
+    .acc-title-box h2 { font-size: 21px; font-weight: 800; color: #ffffff; margin-bottom: 4px; }
     .acc-title-box p {
       font-size: 12.5px;
       color: #cbd5e1;
@@ -331,11 +300,9 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
     .btn-white-play:hover { background: #84cc16; color: #090d03; }
 
-    /* New Episodes Ticker Strip */
     .episodes-strip {
       background: #14171f;
       border: 1px solid #212633;
@@ -371,20 +338,13 @@
       border: 1px solid #262c3a;
       cursor: pointer;
       flex-shrink: 0;
-      transition: border-color 0.15s;
     }
     .ep-chip:hover { border-color: #84cc16; }
-    .ep-chip img {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
+    .ep-chip img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
     .ep-chip-text { display: flex; flex-direction: column; }
     .ep-chip-title { font-size: 12.5px; font-weight: 700; color: #f3f4f6; }
     .ep-chip-sub { font-size: 11px; color: #9ca3af; }
 
-    /* Bottom Section Header */
     .bottom-head {
       display: flex;
       align-items: center;
@@ -407,7 +367,6 @@
     }
     .sub-tab.active, .sub-tab:hover { color: #ffffff; border-bottom: 2px solid #84cc16; }
 
-    /* Bottom Cards Grid */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
@@ -447,7 +406,6 @@
     }
     .m-meta { font-size: 12px; color: #9ca3af; }
 
-    /* Modal Player */
     .modal-bg {
       display: none;
       position: fixed;
@@ -513,7 +471,6 @@
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
     }
     .canvas-controls {
       position: absolute;
@@ -587,7 +544,7 @@
         <div class="search-pill">
           <span style="color:#9ca3af;font-size:13px;">🔍</span>
           <input id="searchInput" type="search" placeholder="Kino yoki serial qidirish" oninput="renderAll()" />
-          <span class="search-slash">/</span>
+          <span style="background:#252a36;color:#9ca3af;font-size:11px;padding:2px 6px;border-radius:5px;">/</span>
         </div>
         <button type="button" class="admin-badge-btn" id="adminToggleBtn" onclick="toggleAdmin()">⚙ Admin</button>
       </div>
@@ -607,7 +564,6 @@
   </div>
 
   <main class="main-wrap">
-    <!-- Admin Panel (faqat ?admin=1 bilan kirganda ochiladi) -->
     <section class="admin-panel" id="adminPanel">
       <div class="admin-head">
         <h3>KINO.NET — Admin Panel (faqat sizga ko‘rinadi)</h3>
@@ -615,7 +571,7 @@
       </div>
       <input type="hidden" id="editId" />
       <div class="admin-grid">
-        <div class="f-group"><label>Nomi</label><input id="fTitle" type="text" placeholder="Tungi Bo'rilar" /></div>
+        <div class="f-group"><label>Nomi</label><input id="fTitle" type="text" placeholder="Kino nomi" /></div>
         <div class="f-group">
           <label>Turi</label>
           <select id="fCategory">
@@ -624,11 +580,11 @@
             <option value="Multfilm">Multfilm</option>
           </select>
         </div>
-        <div class="f-group"><label>Janr / Mamlakat</label><input id="fGenre" type="text" placeholder="AQSH, Jangari, Fantastika" /></div>
+        <div class="f-group"><label>Janr / Mamlakat</label><input id="fGenre" type="text" placeholder="AQSH, Jangari" /></div>
         <div class="f-group"><label>Yil</label><input id="fYear" type="number" value="2026" /></div>
         <div class="f-group"><label>IMDb reyting</label><input id="fRating" type="text" value="8.1" /></div>
         <div class="f-group"><label>Poster rasm</label><input id="fPoster" type="text" value="tungi.webp" /></div>
-        <div class="f-group"><label>MP4 havola</label><input id="fVideo" type="text" placeholder="https://.../video.mp4" /></div>
+        <div class="f-group"><label>MP4 havola (https://...mp4)</label><input id="fVideo" type="text" placeholder="https://.../video.mp4" /></div>
         <div class="f-group"><label>Davomiylik (soniyada, 2431 = 40:31)</label><input id="fDuration" type="number" value="2431" /></div>
       </div>
       <div class="f-group" style="margin-bottom:10px;">
@@ -677,7 +633,7 @@
       <div class="ep-pills" id="mEpPills"></div>
       <div id="mPlayer"></div>
       <div class="player-info-bar">
-        <span id="mSourceNote">HD 1080p • O‘zbek tilida</span>
+        <span id="mSourceNote">MP4 oqim</span>
         <span id="mDurationNote">Davomiyligi: 40:31</span>
       </div>
       <p class="modal-desc" id="mDesc"></p>
@@ -685,15 +641,7 @@
   </div>
 
   <script>
-    const STORE_KEY = "kino_net_cinema_v4";
-
-    const STREAM_POOL = [
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
-      "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
-    ];
+    const STORE_KEY = "kino_net_exact_mp4_v5";
 
     const DEFAULT_DATA = [
       {
@@ -705,10 +653,10 @@
         rating: "8.1",
         inHero: true,
         poster: "tungi.webp",
-        description: "Oddiy o'smir kutilmagan tungi hodisalar va g'ayritabiiy kuchlar bilan to'qnashadi; uning hayoti va do'stlari bilan munosabatlari butunlay o'zgaradi.",
+        description: "Oddiy o'smir kutilmagan tungi hodisalar va g'ayritabiiy kuchlar bilan to'qnashadi.",
         episodes: [
-          { label: "1-qism • 40:31", durationSec: 2431, video: STREAM_POOL[0] },
-          { label: "2-qism • 40:31", durationSec: 2431, video: STREAM_POOL[1] }
+          { label: "1-qism • 40:31", durationSec: 2431, video: "" },
+          { label: "2-qism • 40:31", durationSec: 2431, video: "" }
         ]
       },
       {
@@ -720,9 +668,9 @@
         rating: "8.4",
         inHero: true,
         poster: "tungi.webp",
-        description: "Saroy ichidagi yashirin o'yinlar va yangi taqdir yo'lini tanlagan qirolicha haqidagi ta'sirli tarixiy drama.",
+        description: "Saroy ichidagi yashirin o'yinlar va yangi taqdir yo'lini tanlagan qirolicha haqidagi drama.",
         episodes: [
-          { label: "1-qism • 40:31", durationSec: 2431, video: STREAM_POOL[2] }
+          { label: "1-qism • 40:31", durationSec: 2431, video: "" }
         ]
       },
       {
@@ -734,9 +682,9 @@
         rating: "7.7",
         inHero: true,
         poster: "tungi.webp",
-        description: "Omon qolish va o'z maqsadiga erishish yo'lida barcha qiyinchiliklarga qarshi kurashayotgan yosh qahramon hikoyasi.",
+        description: "Omon qolish va o'z maqsadiga erishish yo'lidagi kurash hikoyasi.",
         episodes: [
-          { label: "To'liq • 40:31", durationSec: 2431, video: STREAM_POOL[3] }
+          { label: "To'liq • 40:31", durationSec: 2431, video: "" }
         ]
       },
       {
@@ -748,37 +696,9 @@
         rating: "7.9",
         inHero: true,
         poster: "tungi.webp",
-        description: "Kutilmagan uchrashuv ikki insonning hayotiga yangi mazmun va iliqlik olib kiradi.",
+        description: "Kutilmagan uchrashuv ikki insonning hayotiga yangi mazmun olib kiradi.",
         episodes: [
-          { label: "1-qism • 40:31", durationSec: 2431, video: STREAM_POOL[0] }
-        ]
-      },
-      {
-        id: "robin-gudning-olimi",
-        title: "Robin Gudning o'limi",
-        category: "Kino",
-        genre: "AQSH, Jangari",
-        year: 2026,
-        rating: "7.5",
-        inHero: true,
-        poster: "tungi.webp",
-        description: "Afsonaviy qahramonning so'nggi jangi va adolat yo'lidagi eng og'ir sinovi.",
-        episodes: [
-          { label: "To'liq • 40:31", durationSec: 2431, video: STREAM_POOL[2] }
-        ]
-      },
-      {
-        id: "alvidoyer",
-        title: "Alvido yer",
-        category: "Serial",
-        genre: "AQSH, Fantastika",
-        year: 2026,
-        rating: "7.8",
-        inHero: false,
-        poster: "tungi.webp",
-        description: "Yangi sayyora sari yo'l olgan ekspeditsiya kutilmagan sirlarga duch keladi.",
-        episodes: [
-          { label: "1-qism • 40:31", durationSec: 2431, video: STREAM_POOL[3] }
+          { label: "1-qism • 40:31", durationSec: 2431, video: "" }
         ]
       }
     ];
@@ -852,7 +772,7 @@
       document.getElementById("fYear").value = "2026";
       document.getElementById("fRating").value = "8.1";
       document.getElementById("fPoster").value = "tungi.webp";
-      document.getElementById("fVideo").value = STREAM_POOL[0];
+      document.getElementById("fVideo").value = "";
       document.getElementById("fDuration").value = "2431";
       document.getElementById("fDesc").value = "";
       document.getElementById("fHero").checked = true;
@@ -862,7 +782,7 @@
       if (!isAdminMode) return;
       const m = MOVIES.find((x) => x.id === id);
       if (!m) return;
-      const ep = m.episodes[0] || { durationSec: 2431, video: STREAM_POOL[0] };
+      const ep = m.episodes[0] || { durationSec: 2431, video: "" };
       document.getElementById("editId").value = m.id;
       document.getElementById("fTitle").value = m.title;
       document.getElementById("fCategory").value = m.category;
@@ -870,7 +790,7 @@
       document.getElementById("fYear").value = m.year;
       document.getElementById("fRating").value = m.rating;
       document.getElementById("fPoster").value = m.poster;
-      document.getElementById("fVideo").value = ep.video || STREAM_POOL[0];
+      document.getElementById("fVideo").value = ep.video || "";
       document.getElementById("fDuration").value = ep.durationSec || 2431;
       document.getElementById("fDesc").value = m.description;
       document.getElementById("fHero").checked = Boolean(m.inHero);
@@ -887,7 +807,7 @@
       const year = Number(document.getElementById("fYear").value) || 2026;
       const rating = document.getElementById("fRating").value.trim() || "8.0";
       const poster = document.getElementById("fPoster").value.trim() || "tungi.webp";
-      const video = document.getElementById("fVideo").value.trim() || STREAM_POOL[0];
+      const video = document.getElementById("fVideo").value.trim();
       const durationSec = Number(document.getElementById("fDuration").value) || 2431;
       const description = document.getElementById("fDesc").value.trim() || "Tarjima kino / serial.";
       const inHero = document.getElementById("fHero").checked;
@@ -944,7 +864,7 @@
       if (!isAdminMode) return;
       document.getElementById("adminItems").innerHTML = MOVIES.map((m) => `
         <div class="admin-item-row">
-          <div><strong>${m.title}</strong> (${m.category}, ${m.year}) — ${fmtClock(m.episodes[0]?.durationSec || 2431)}</div>
+          <div><strong>${m.title}</strong> (${m.category}, ${m.year}) — ${m.episodes[0]?.video ? "MP4 ulangan" : "MP4 kiritilmagan"}</div>
           <div style="display:flex;gap:6px;">
             <button type="button" class="btn-ghost" style="padding:5px 10px;font-size:12px;" onclick="editMovie('${m.id}')">✎ Tahrirlash</button>
             <button type="button" class="btn-ghost" style="padding:5px 10px;font-size:12px;color:#fca5a5;" onclick="deleteMovie('${m.id}')">🗑 O‘chirish</button>
@@ -1059,11 +979,12 @@
       `).join("") || `<p style="color:#9ca3af;">Mos kino topilmadi.</p>`;
     }
 
-    function startCanvasCinema(area, movie, ep) {
+    function startMovieScreen(area, movie, ep) {
       stopCanvasStream();
       canvasTotal = ep.durationSec || 2431;
       canvasSec = 0;
       canvasPaused = false;
+      document.getElementById("mSourceNote").textContent = `${movie.title} • ${ep.label}`;
 
       area.innerHTML = `
         <div class="video-stage">
@@ -1122,35 +1043,26 @@
           const dx = (w - dw) / 2 + Math.cos(frame * 0.008) * 14;
           const dy = (h - dh) / 2 + Math.sin(frame * 0.008) * 10;
           ctx.save();
-          ctx.globalAlpha = 0.42;
+          ctx.globalAlpha = 0.45;
           ctx.drawImage(posterImg, dx, dy, dw, dh);
           ctx.restore();
         }
 
-        for (let i = 0; i < 18; i++) {
-          const px = ((i * 67 + frame * (0.7 + (i % 3) * 0.4)) % (w + 40)) - 20;
-          const py = ((i * 43 + Math.sin(frame * 0.02 + i) * 35 + h) % h);
-          ctx.fillStyle = "rgba(132, 204, 22, 0.22)";
-          ctx.beginPath();
-          ctx.arc(px, py, 2 + (i % 3), 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.fillStyle = "rgba(0,0,0,0.45)";
+        ctx.fillStyle = "rgba(0,0,0,0.5)";
         ctx.fillRect(0, 0, w, 46);
-        ctx.fillRect(0, h - 76, w, 76);
+        ctx.fillRect(0, h - 115, w, 115);
 
         ctx.fillStyle = "#84cc16";
         ctx.font = "bold 14px sans-serif";
-        ctx.fillText("● KINO.NET HD 1080p • O‘ZBEK TILIDA", 24, 30);
+        ctx.fillText(`● ${movie.category.toUpperCase()} • ${movie.year}`, 24, 30);
 
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold 28px sans-serif";
-        ctx.fillText(movie.title, 24, h - 98);
+        ctx.fillText(movie.title, 24, h - 78);
 
         ctx.fillStyle = "#cbd5e1";
         ctx.font = "15px sans-serif";
-        ctx.fillText(`${ep.label}  •  ${movie.genre}  •  IMDb ${movie.rating}`, 24, h - 72);
+        ctx.fillText(`${ep.label}  •  ${movie.genre}`, 24, h - 52);
 
         canvasAnimId = requestAnimationFrame(draw);
       }
@@ -1173,52 +1085,32 @@
       curEp = epIdx;
       const ep = curMovie.episodes[epIdx] || curMovie.episodes[0];
       const dur = ep.durationSec || 2431;
+      const customUrl = (ep.video || "").trim();
 
       document.querySelectorAll(".ep-pill").forEach((b, i) => b.classList.toggle("active", i === curEp));
       document.getElementById("mTitle").textContent = `${curMovie.title} — ${ep.label}`;
       document.getElementById("mDurationNote").textContent = `Davomiyligi: ${fmtClock(dur)}`;
-      document.getElementById("mSourceNote").textContent = "HD 1080p • O‘zbek tilida";
 
       const area = document.getElementById("mPlayer");
-      const sources = [];
-      if (ep.video && ep.video.trim()) sources.push(ep.video.trim());
-      STREAM_POOL.forEach((u) => { if (!sources.includes(u)) sources.push(u); });
 
+      if (!customUrl) {
+        startMovieScreen(area, curMovie, ep);
+        return;
+      }
+
+      document.getElementById("mSourceNote").textContent = `MP4: ${customUrl}`;
       area.innerHTML = `
         <div class="video-stage">
-          <video id="kinoVideo" controls autoplay muted playsinline preload="auto"></video>
+          <video id="kinoVideo" controls autoplay muted playsinline preload="metadata" src="${customUrl}"></video>
           <button type="button" class="unmute-overlay" id="unmuteBtn" onclick="unmuteVideo()">🔊 Ovozni yoqish</button>
         </div>
       `;
 
       const vid = document.getElementById("kinoVideo");
-      let idx = 0;
-      let started = false;
-
-      const loadTimeout = setTimeout(() => {
-        if (!started) {
-          startCanvasCinema(area, curMovie, ep);
-        }
-      }, 4500);
-
-      const tryNextSource = () => {
-        if (idx < sources.length) {
-          vid.src = sources[idx++];
-          vid.load();
-          vid.play().catch(() => {});
-        } else {
-          clearTimeout(loadTimeout);
-          startCanvasCinema(area, curMovie, ep);
-        }
-      };
-
-      vid.addEventListener("playing", () => {
-        started = true;
-        clearTimeout(loadTimeout);
+      vid.play().catch(() => {});
+      vid.addEventListener("error", () => {
+        startMovieScreen(area, curMovie, ep);
       }, { once: true });
-
-      vid.addEventListener("error", tryNextSource);
-      tryNextSource();
     }
 
     function openPlayer(id, epIdx = 0) {
