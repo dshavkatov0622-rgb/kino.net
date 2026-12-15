@@ -19,7 +19,13 @@
         "label": "2- qism",
         "durationSec": 0,
         "video": "https://files.catbox.moe/6bkvre.mp4"
-      }
+      }         },
+        {
+          "label": "3-qism",
+          "durationSec": 0,
+          "video": "https://files.catbox.moe/y2xrmw.mp4"
+        }
+      ]
     ]
   }
 ]
