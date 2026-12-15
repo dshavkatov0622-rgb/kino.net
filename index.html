@@ -501,7 +501,7 @@
     }
     .sim-tag { background: #76b900; color: #090d03; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
     .sim-time { font-size: 36px; font-weight: 900; }
-    .sim-note { color: #9ca3af; font-size: 13.5px; max-width: 540px; }
+    .sim-note { color: #9ca3af; font-size: 13.5px; max-width: 560px; }
     .sim-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
     .sim-controls input[type="range"] { flex: 1; min-width: 160px; accent-color: #76b900; }
     .modal-desc { color: #9ca3af; font-size: 13.5px; line-height: 1.55; margin-top: 12px; }
@@ -648,7 +648,7 @@
   </div>
 
   <script>
-    const STORE_KEY = "kino_net_freekino_v1";
+    const STORE_KEY = "kino_net_freekino_v2";
 
     const DEFAULT_DATA = [
       {
@@ -893,7 +893,7 @@
       if (!isAdminMode) return;
       document.getElementById("adminItems").innerHTML = MOVIES.map((m) => `
         <div class="admin-item-row">
-          <div><strong>${m.title}</strong> (${m.category}, ${m.year}) — ${m.episodes[0]?.video ? "MP4 ulangan" : "Simulyatsiya"}</div>
+          <div><strong>${m.title}</strong> (${m.category}, ${m.year}) — ${m.episodes[0]?.video ? "MP4 ulangan" : "Simulyatsiya (100MB+ fayl yuklanmagan)"}</div>
           <div style="display:flex;gap:6px;">
             <button type="button" class="btn-ghost" style="padding:5px 10px;font-size:12px;" onclick="editMovie('${m.id}')">✎ Tahrirlash</button>
             <button type="button" class="btn-ghost" style="padding:5px 10px;font-size:12px;color:#fca5a5;" onclick="deleteMovie('${m.id}')">🗑 O‘chirish</button>
@@ -1021,7 +1021,23 @@
       t.textContent = `${fmt(simSec)} / ${fmt(simTotal)}`;
       r.value = simSec;
       const pct = simTotal ? Math.floor((simSec / simTotal) * 100) : 0;
-      n.textContent = `Simulyatsiya: ${pct}% (.mp4 havola qo'shilsa, real video chiqadi)`;
+      n.textContent = `Kodli simulyatsiya: ${pct}% (Fayl 100 MB dan katta bo‘lgani uchun simulyatsiya rejimida ishlayapti)`;
+    }
+
+    function renderSimulationBox(area) {
+      area.innerHTML = `
+        <div class="sim-box">
+          <span class="sim-tag" id="sTag">TO'XTATILGAN</span>
+          <div class="sim-time" id="sTime">00:00 / ${fmt(simTotal)}</div>
+          <p class="sim-note" id="sNote">Kodli simulyatsiya: 0% (Fayl 100 MB dan katta bo‘lgani uchun simulyatsiya rejimida ishlayapti)</p>
+        </div>
+        <div class="sim-controls">
+          <button type="button" class="btn-lime" id="sPlayBtn" onclick="toggleSimPlay()">▶ Boshlash</button>
+          <button type="button" class="btn-ghost" onclick="resetSim()">↺ Boshiga</button>
+          <input type="range" id="sRange" min="0" max="${simTotal}" value="0" oninput="seekSim(this.value)" />
+        </div>
+      `;
+      updateSim();
     }
 
     function toggleSimPlay() {
@@ -1060,24 +1076,17 @@
       document.getElementById("mTitle").textContent = `${curMovie.title} — ${ep.label}`;
       const area = document.getElementById("mPlayer");
 
+      simTotal = ep.durationSec || 2431;
+      simSec = 0;
+
       if (ep.video && ep.video.trim()) {
-        area.innerHTML = `<video src="${ep.video.trim()}" controls autoplay playsinline></video>`;
+        area.innerHTML = `<video id="realVid" src="${ep.video.trim()}" controls autoplay playsinline></video>`;
+        const vid = document.getElementById("realVid");
+        vid.addEventListener("error", () => {
+          renderSimulationBox(area);
+        }, { once: true });
       } else {
-        simTotal = ep.durationSec || 2431;
-        simSec = 0;
-        area.innerHTML = `
-          <div class="sim-box">
-            <span class="sim-tag" id="sTag">TO'XTATILGAN</span>
-            <div class="sim-time" id="sTime">00:00 / ${fmt(simTotal)}</div>
-            <p class="sim-note" id="sNote">Simulyatsiya: 0% (.mp4 havola qo'shilsa, real video chiqadi)</p>
-          </div>
-          <div class="sim-controls">
-            <button type="button" class="btn-lime" id="sPlayBtn" onclick="toggleSimPlay()">▶ Boshlash</button>
-            <button type="button" class="btn-ghost" onclick="resetSim()">↺ Boshiga</button>
-            <input type="range" id="sRange" min="0" max="${simTotal}" value="0" oninput="seekSim(this.value)" />
-          </div>
-        `;
-        updateSim();
+        renderSimulationBox(area);
       }
     }
 
