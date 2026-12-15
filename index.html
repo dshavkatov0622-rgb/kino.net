@@ -14,6 +14,7 @@
       --muted: #9aa5b8;
       --accent: #22c55e;
       --accent-dark: #07140c;
+      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
@@ -30,14 +31,32 @@
     .nav-btn:hover, .nav-btn.active { background: #191e2b; color: #fff; border-color: var(--border); }
     .nav-btn.active { border-color: var(--accent); color: var(--accent); }
 
-    .search-box { flex: 1; min-width: 210px; max-width: 340px; position: relative; }
+    .search-box { flex: 1; min-width: 210px; max-width: 340px; }
     .search-input { width: 100%; background: #161b26; border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 10px; font-size: 14px; outline: none; }
     .search-input:focus { border-color: var(--accent); }
 
     .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 20px 18px; flex: 1; }
 
-    /* Quick filter pills */
-    .pills-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 20px; scrollbar-width: thin; }
+    /* Admin Panel */
+    .admin-panel { display: none; background: #111622; border: 1px solid #2b354b; border-radius: 16px; padding: 20px; margin-bottom: 24px; }
+    .admin-panel.active { display: block; }
+    .admin-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .admin-title { font-size: 18px; font-weight: 800; color: var(--accent); }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .field input, .field select, .field textarea { background: #171d2b; border: 1px solid var(--border); color: var(--text); padding: 9px 12px; border-radius: 9px; font-size: 14px; outline: none; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .field-full { grid-column: 1 / -1; }
+    .admin-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+    .btn-primary { background: var(--accent); color: var(--accent-dark); border: none; padding: 10px 16px; border-radius: 9px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .btn-secondary { background: #1b2232; color: var(--text); border: 1px solid var(--border); padding: 10px 14px; border-radius: 9px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    .btn-danger { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); padding: 6px 10px; border-radius: 7px; cursor: pointer; font-size: 12px; }
+    .admin-list { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .admin-row { background: #161b27; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+
+    /* Pills */
+    .pills-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 20px; }
     .pill { background: #151924; color: #cbd5e1; border: 1px solid var(--border); padding: 7px 13px; border-radius: 999px; font-size: 13px; cursor: pointer; white-space: nowrap; transition: 0.15s; }
     .pill:hover, .pill.active { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); font-weight: 700; }
 
@@ -56,7 +75,6 @@
     .hero-title { font-size: 26px; font-weight: 800; margin-bottom: 8px; line-height: 1.2; }
     .hero-desc { font-size: 14px; color: #cbd5e1; line-height: 1.5; margin-bottom: 14px; max-width: 580px; }
     .btn-watch { background: var(--accent); color: var(--accent-dark); border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .btn-watch:hover { filter: brightness(1.06); }
 
     .hero-side { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .side-card { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #141923; cursor: pointer; min-height: 170px; display: flex; align-items: flex-end; }
@@ -74,7 +92,7 @@
     .strip-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .strip-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* Section Header & Grid */
+    /* Grid */
     .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
     .sec-title { font-size: 20px; font-weight: 800; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 16px; }
@@ -121,6 +139,77 @@
   </header>
 
   <main class="container">
+    <!-- ADMIN PANEL (?admin=1 orqali ko'rinadi) -->
+    <section class="admin-panel" id="adminPanel">
+      <div class="admin-head">
+        <h2 class="admin-title">⚙ Admin Panel — Kino va Serial boshqaruvi</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-secondary" id="exportJsonBtn" type="button">⬇ movies.json yuklab olish</button>
+          <button class="btn-secondary" id="resetLocalBtn" type="button">↺ Brauzer keshini tozalash</button>
+        </div>
+      </div>
+
+      <form id="adminForm" class="admin-grid">
+        <div class="field">
+          <label for="admTitle">Nomi (serialda bir xil yozilsa, qism ichiga qo‘shiladi)</label>
+          <input id="admTitle" type="text" placeholder="Masalan: Tungi Bo'rilar" required />
+        </div>
+
+        <div class="field">
+          <label for="admCategory">Bo‘lim</label>
+          <select id="admCategory">
+            <option value="Serial">Serial</option>
+            <option value="Kino">Kino</option>
+            <option value="Multfilm">Multfilm</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="admYear">Yili</label>
+          <input id="admYear" type="number" value="2026" />
+        </div>
+
+        <div class="field">
+          <label for="admRating">Reyting</label>
+          <input id="admRating" type="text" value="8.1" />
+        </div>
+
+        <div class="field">
+          <label for="admGenre">Janr / Davlat</label>
+          <input id="admGenre" type="text" value="AQSH, Jangari, Fantastika, Tarjima" />
+        </div>
+
+        <div class="field">
+          <label for="admPoster">Poster rasm fayli</label>
+          <input id="admPoster" type="text" value="tungi.webp" />
+        </div>
+
+        <div class="field">
+          <label for="admEpLabel">Qism nomi / davomiyligi</label>
+          <input id="admEpLabel" type="text" placeholder="Masalan: 2-qism • 41:00" />
+        </div>
+
+        <div class="field">
+          <label for="admVideo">Video havolasi (.mp4 / Catbox)</label>
+          <input id="admVideo" type="url" placeholder="https://files.catbox.moe/..." />
+        </div>
+
+        <div class="field field-full">
+          <label for="admDesc">Qisqacha tavsifi</label>
+          <textarea id="admDesc" rows="2" placeholder="Kino yoki serial haqida qisqacha ma'lumot..."></textarea>
+        </div>
+
+        <div class="field field-full">
+          <div class="admin-actions">
+            <button class="btn-primary" type="submit">+ Saqlash / Qism qo‘shish</button>
+            <span id="adminMsg" style="font-size:13px; color:#86efac;"></span>
+          </div>
+        </div>
+      </form>
+
+      <div class="admin-list" id="adminItemsList"></div>
+    </section>
+
     <div class="pills-bar" id="quickPills">
       <button class="pill active" data-pill="all">Barchasi</button>
       <button class="pill" data-pill="Tarjima">Tarjima kinolar</button>
@@ -166,6 +255,8 @@
   </footer>
 
   <script>
+    const STORAGE_KEY = "kino_net_items_v1";
+
     const DEFAULT_DATA = [
       {
         id: "tungi-borilar",
@@ -192,6 +283,10 @@
       }
     ];
 
+    const isAdmin = new URLSearchParams(window.location.search).get("admin") === "1";
+    const adminPanelEl = document.getElementById("adminPanel");
+    if (isAdmin) adminPanelEl.classList.add("active");
+
     const heroEl = document.getElementById("heroSection");
     const stripListEl = document.getElementById("stripList");
     const gridEl = document.getElementById("catalogGrid");
@@ -203,17 +298,26 @@
     const episodeListEl = document.getElementById("episodeList");
     const videoEl = document.getElementById("videoPlayer");
     const statusEl = document.getElementById("playerStatus");
+    const adminItemsListEl = document.getElementById("adminItemsList");
+    const adminMsgEl = document.getElementById("adminMsg");
 
     let items = DEFAULT_DATA.slice();
     let activeCategory = "all";
     let activePill = "all";
     let searchQuery = "";
 
+    function slugify(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || ("item-" + Date.now());
+    }
+
     function normalizeAndDedupe(rawList) {
       const map = new Map();
       for (const raw of rawList) {
         if (!raw || !raw.title) continue;
-        const key = (raw.id || raw.title).toString().trim().toLowerCase();
+        const key = raw.title.toString().trim().toLowerCase();
         const incomingEps = Array.isArray(raw.episodes) && raw.episodes.length > 0
           ? raw.episodes
           : [{ label: "1-qism", video: raw.video || "" }];
@@ -221,7 +325,8 @@
         if (!map.has(key)) {
           map.set(key, {
             ...raw,
-            id: raw.id || key,
+            id: raw.id || slugify(raw.title),
+            title: raw.title.toString().trim(),
             poster: raw.poster || "tungi.webp",
             episodes: incomingEps.slice()
           });
@@ -236,23 +341,42 @@
       return Array.from(map.values());
     }
 
+    function saveToLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (_) {}
+    }
+
     async function loadMovies() {
+      let loaded = null;
+
       try {
         const res = await fetch("./movies.json?v=" + Date.now(), { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            items = normalizeAndDedupe(data);
-          } else {
-            items = normalizeAndDedupe(DEFAULT_DATA);
-          }
+          if (Array.isArray(data) && data.length > 0) loaded = data;
         }
-      } catch (_) {
-        items = normalizeAndDedupe(DEFAULT_DATA);
+      } catch (_) {}
+
+      if (!loaded) {
+        try {
+          const rawLocal = localStorage.getItem(STORAGE_KEY);
+          if (rawLocal) {
+            const parsed = JSON.parse(rawLocal);
+            if (Array.isArray(parsed) && parsed.length > 0) loaded = parsed;
+          }
+        } catch (_) {}
       }
+
+      items = normalizeAndDedupe(loaded || DEFAULT_DATA);
+      renderAll();
+    }
+
+    function renderAll() {
       renderHero();
       renderStrip();
       renderGrid();
+      if (isAdmin) renderAdminList();
     }
 
     function renderHero() {
@@ -273,7 +397,7 @@
               </div>
               <h2 class="hero-title">${mainItem.title}</h2>
               <p class="hero-desc">${mainItem.description || ""}</p>
-              <button class="btn-watch" id="heroWatchBtn">▶ Tomosha qilish</button>
+              <button class="btn-watch" id="heroWatchBtn" type="button">▶ Tomosha qilish</button>
             </div>
           </div>
         </div>
@@ -403,6 +527,93 @@
         statusEl.textContent = `${label} tayyor — boshlash uchun Play tugmasini bosing.`;
       });
     }
+
+    function renderAdminList() {
+      adminItemsListEl.innerHTML = "";
+      items.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "admin-row";
+        const epSummary = (item.episodes || []).map(e => e.label).join(", ");
+        row.innerHTML = `
+          <div>
+            <strong>${item.title}</strong> (${item.category}, ${item.year || ""}) —
+            <span style="color:var(--muted);">Qismlar: ${epSummary || "1-qism"}</span>
+          </div>
+          <button class="btn-danger" type="button" data-del="${idx}">O‘chirish</button>
+        `;
+        row.querySelector("[data-del]").addEventListener("click", () => {
+          items.splice(idx, 1);
+          saveToLocal();
+          renderAll();
+          adminMsgEl.textContent = "O‘chirildi.";
+        });
+        adminItemsListEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("adminForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("admTitle").value.trim();
+      const category = document.getElementById("admCategory").value;
+      const year = Number(document.getElementById("admYear").value) || 2026;
+      const rating = document.getElementById("admRating").value.trim() || "8.0";
+      const genre = document.getElementById("admGenre").value.trim() || "Tarjima";
+      const poster = document.getElementById("admPoster").value.trim() || "tungi.webp";
+      const epLabel = document.getElementById("admEpLabel").value.trim() || "1-qism";
+      const video = document.getElementById("admVideo").value.trim();
+      const description = document.getElementById("admDesc").value.trim();
+
+      if (!title) return;
+
+      const existing = items.find(x => x.title.toLowerCase() === title.toLowerCase());
+      const newEp = { label: epLabel, durationSec: 0, video };
+
+      if (existing && category === "Serial") {
+        existing.episodes = existing.episodes || [];
+        existing.episodes.push(newEp);
+        if (poster) existing.poster = poster;
+        if (description) existing.description = description;
+        adminMsgEl.textContent = `"${title}" serialiga "${epLabel}" qo‘shildi!`;
+      } else {
+        items.unshift({
+          id: slugify(title),
+          title,
+          category,
+          genre,
+          year,
+          rating,
+          inHero: items.length === 0,
+          poster,
+          description,
+          episodes: [newEp]
+        });
+        adminMsgEl.textContent = `"${title}" qo‘shildi!`;
+      }
+
+      items = normalizeAndDedupe(items);
+      saveToLocal();
+      renderAll();
+      document.getElementById("admEpLabel").value = "";
+      document.getElementById("admVideo").value = "";
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "movies.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      adminMsgEl.textContent = "movies.json yuklab olindi — GitHub omboriga tashlang.";
+    });
+
+    document.getElementById("resetLocalBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      items = normalizeAndDedupe(DEFAULT_DATA);
+      renderAll();
+      adminMsgEl.textContent = "Kesh tozalandi.";
+    });
 
     document.getElementById("closePlayerBtn").addEventListener("click", () => {
       videoEl.pause();
