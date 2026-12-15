@@ -59,9 +59,9 @@
     .pill { background: #151924; color: #cbd5e1; border: 1px solid var(--border); padding: 7px 13px; border-radius: 999px; font-size: 13px; cursor: pointer; white-space: nowrap; transition: 0.15s; }
     .pill:hover, .pill.active { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); font-weight: 700; }
 
-    /* Player Box */
-    .player-box { display: none; margin-bottom: 26px; background: var(--panel); border: 1px solid #2b354b; border-radius: 16px; padding: 20px; }
-    .player-box.is-open { display: block; }
+    /* Player Box: boshida har doim yopiq */
+    #playerBox { display: none; margin-bottom: 26px; background: var(--panel); border: 1px solid #2b354b; border-radius: 16px; padding: 20px; }
+    #playerBox.is-open { display: block; }
     .player-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .close-btn { background: #1c2230; color: #e2e8f0; border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; }
     .episodes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
@@ -217,7 +217,7 @@
       <button class="pill" data-pill="2026">2026-yil</button>
     </div>
 
-    <section class="player-box" id="playerBox">
+    <section id="playerBox">
       <div class="player-top">
         <div>
           <h2 id="playerTitle"></h2>
@@ -299,9 +299,6 @@
     const statusEl = document.getElementById("playerStatus");
     const adminItemsListEl = document.getElementById("adminItemsList");
     const adminMsgEl = document.getElementById("adminMsg");
-
-    // Sahifa ochilganda pleyer har doim yopiq turadi
-    playerBoxEl.classList.remove("is-open");
 
     let items = DEFAULT_DATA.slice();
     let activeCategory = "all";
@@ -575,7 +572,7 @@
         existing.episodes.push(newEp);
         if (poster) existing.poster = poster;
         if (description) existing.description = description;
-        adminMsgEl.textContent = `"${title}" serialiga "${epLabel}" qo‘shildi!`;
+        adminMsgEl.textContent = `"${title}" serialiga "${epLabel}" qo‘shildi! Boshqalarga ko‘rinishi uchun movies.json yuklab olib GitHub’ga tashlang.`;
       } else {
         items.unshift({
           id: slugify(title),
@@ -589,7 +586,7 @@
           description,
           episodes: [newEp]
         });
-        adminMsgEl.textContent = `"${title}" qo‘shildi!`;
+        adminMsgEl.textContent = `"${title}" qo‘shildi! Boshqalarga ko‘rinishi uchun movies.json yuklab olib GitHub’ga tashlang.`;
       }
 
       items = normalizeAndDedupe(items);
@@ -607,7 +604,7 @@
       a.download = "movies.json";
       a.click();
       URL.revokeObjectURL(url);
-      adminMsgEl.textContent = "movies.json yuklab olindi — GitHub omboriga tashlang.";
+      adminMsgEl.textContent = "movies.json yuklab olindi — endi uni GitHub’dagi kino.net omboriga tashlang.";
     });
 
     document.getElementById("resetLocalBtn").addEventListener("click", () => {
