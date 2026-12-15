@@ -328,4 +328,277 @@
           <h4>Seriallar yillari</h4>
           <div class="year-grid">
             <button class="year-chip" type="button" data-fcat="Serial" data-fpill="2026">2026</button>
-            <button class="year-chip" type="button" data-fcat="Serial
+            <button class="year-chip" type="button" data-fcat="Serial" data-fpill="2025">2025</button>
+            <button class="year-chip" type="button" data-fcat="Serial" data-fpill="2024">2024</button>
+            <button class="year-chip" type="button" data-fcat="Serial" data-fpill="2023">2023</button>
+            <button class="year-chip" type="button" data-fcat="Serial" data-fpill="2022">2022</button>
+            <button class="year-chip" type="button" data-fcat="Serial" data-fpill="2021">2021</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-countries">
+        <div class="country-group">
+          <span class="country-label">Kinolar</span>
+          <button class="country-chip" type="button" data-fcat="Kino" data-fpill="Tarjima">
+            <span class="flag-icon">🇺🇿</span> O‘zbek tilida
+          </button>
+          <button class="country-chip" type="button" data-fcat="Kino" data-fpill="Hind">
+            <span class="flag-icon">🇮🇳</span> Hindiston
+          </button>
+          <button class="country-chip" type="button" data-fcat="Kino" data-fpill="AQSH">
+            <span class="flag-icon">🇺🇸</span> AQSH
+          </button>
+          <button class="country-chip" type="button" data-fcat="Kino" data-fpill="Turk">
+            <span class="flag-icon">🇹🇷</span> Turk
+          </button>
+          <button class="country-chip" type="button" data-fcat="Kino" data-fpill="Koreya">
+            <span class="flag-icon">🇰🇷</span> Janubiy Koreya
+          </button>
+        </div>
+
+        <div class="country-group">
+          <span class="country-label">Seriallar</span>
+          <button class="country-chip" type="button" data-fcat="Serial" data-fpill="AQSH">
+            <span class="flag-icon">🇺🇸</span> AQSH
+          </button>
+          <button class="country-chip" type="button" data-fcat="Serial" data-fpill="Turk">
+            <span class="flag-icon">🇹🇷</span> Turk
+          </button>
+          <button class="country-chip" type="button" data-fcat="Serial" data-fpill="Koreya">
+            <span class="flag-icon">🇰🇷</span> Janubiy Koreya
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2021–2026 KINO.NET — Barcha huquqlar himoyalangan</div>
+        <div class="footer-legal">
+          <a href="#terms">Foydalanish shartlari</a>
+          <a href="#privacy">Maxfiylik</a>
+          <a href="#ads">Reklama</a>
+          <a href="#dmca">DMCA</a>
+          <span class="footer-badge" title="KINO.NET">↗</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "kino_net_items_v1";
+
+    const DEFAULT_DATA = [
+      {
+        id: "tungi-borilar",
+        title: "Tungi Bo'rilar",
+        category: "Serial",
+        genre: "AQSH, Jangari, Fantastika, Tarjima",
+        year: 2026,
+        rating: "8.1",
+        inHero: true,
+        poster: "tungi.webp",
+        description: "Oddiy o'smir kutilmagan tungi hodisalar va g'ayritabiiy kuchlar bilan to'qnashadi.",
+        episodes: [
+          {
+            label: "1-qism • 40:31",
+            durationSec: 2431,
+            video: "https://files.catbox.moe/8wvj0m.mp4"
+          },
+          {
+            label: "2-qism • 41:00",
+            durationSec: 2460,
+            video: ""
+          }
+        ]
+      }
+    ];
+
+    const isAdmin = new URLSearchParams(window.location.search).get("admin") === "1";
+    const adminPanelEl = document.getElementById("adminPanel");
+    if (isAdmin) adminPanelEl.classList.add("active");
+
+    const heroEl = document.getElementById("heroSection");
+    const stripListEl = document.getElementById("stripList");
+    const gridEl = document.getElementById("catalogGrid");
+    const headingEl = document.getElementById("catalogHeading");
+    const searchEl = document.getElementById("searchInput");
+    const playerBoxEl = document.getElementById("playerBox");
+    const playerTitleEl = document.getElementById("playerTitle");
+    const playerDescEl = document.getElementById("playerDesc");
+    const episodeListEl = document.getElementById("episodeList");
+    const videoEl = document.getElementById("videoPlayer");
+    const statusEl = document.getElementById("playerStatus");
+    const adminItemsListEl = document.getElementById("adminItemsList");
+    const adminMsgEl = document.getElementById("adminMsg");
+
+    let items = DEFAULT_DATA.slice();
+    let activeCategory = "all";
+    let activePill = "all";
+    let searchQuery = "";
+
+    function slugify(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || ("item-" + Date.now());
+    }
+
+    function normalizeAndDedupe(rawList) {
+      if (!Array.isArray(rawList)) return [];
+      const map = new Map();
+      for (const raw of rawList) {
+        if (!raw || !raw.title) continue;
+        const key = raw.title.toString().trim().toLowerCase();
+        const incomingEps = Array.isArray(raw.episodes) && raw.episodes.length > 0
+          ? raw.episodes
+          : [{ label: "1-qism", video: raw.video || "" }];
+
+        if (!map.has(key)) {
+          map.set(key, {
+            ...raw,
+            id: raw.id || slugify(raw.title),
+            title: raw.title.toString().trim(),
+            poster: raw.poster || "tungi.webp",
+            episodes: incomingEps.slice()
+          });
+        } else {
+          const existing = map.get(key);
+          for (const ep of incomingEps) {
+            const exists = existing.episodes.some(e => e.label === ep.label && e.video === ep.video);
+            if (!exists) existing.episodes.push(ep);
+          }
+        }
+      }
+      return Array.from(map.values());
+    }
+
+    function saveToLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (_) {}
+    }
+
+    async function loadMovies() {
+      let loaded = null;
+
+      try {
+        const res = await fetch("./movies.json?v=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          const text = await res.text();
+          const data = JSON.parse(text);
+          if (Array.isArray(data) && data.length > 0) loaded = data;
+        }
+      } catch (_) {}
+
+      if (!loaded) {
+        try {
+          const rawLocal = localStorage.getItem(STORAGE_KEY);
+          if (rawLocal) {
+            const parsed = JSON.parse(rawLocal);
+            if (Array.isArray(parsed) && parsed.length > 0) loaded = parsed;
+          }
+        } catch (_) {}
+      }
+
+      const normalized = normalizeAndDedupe(loaded || DEFAULT_DATA);
+      items = normalized.length > 0 ? normalized : DEFAULT_DATA.slice();
+      playerBoxEl.classList.remove("is-open");
+      renderAll();
+    }
+
+    function renderAll() {
+      renderHero();
+      renderStrip();
+      renderGrid();
+      if (isAdmin) renderAdminList();
+    }
+
+    function renderHero() {
+      const mainItem = items.find(i => i.inHero) || items[0];
+      if (!mainItem) return;
+
+      const sideItems = items.slice(0, 4);
+      heroEl.innerHTML = `
+        <div class="hero-main">
+          <img class="bg-poster" src="${mainItem.poster}" alt="${mainItem.title}" onerror="this.style.display='none'">
+          <div class="hero-overlay">
+            <img class="hero-thumb" src="${mainItem.poster}" alt="${mainItem.title}" onerror="this.style.display='none'">
+            <div class="hero-info">
+              <div class="hero-badges">
+                <span class="badge rate">★ ${mainItem.rating || "8.0"}</span>
+                <span class="badge">${mainItem.year || "2026"}</span>
+                <span class="badge">${mainItem.genre || mainItem.category}</span>
+              </div>
+              <h2 class="hero-title">${mainItem.title}</h2>
+              <p class="hero-desc">${mainItem.description || ""}</p>
+              <button class="btn-watch" id="heroWatchBtn" type="button">▶ Tomosha qilish</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-side">
+          ${sideItems.map((s, idx) => `
+            <div class="side-card" data-side-id="${s.id}">
+              <img src="${s.poster}" alt="${s.title}" onerror="this.style.display='none'">
+              <div class="side-card-label">0${idx + 1} • ${s.title}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      document.getElementById("heroWatchBtn").addEventListener("click", () => openPlayer(mainItem, 0));
+      heroEl.querySelectorAll(".side-card").forEach(el => {
+        el.addEventListener("click", () => {
+          const found = items.find(x => x.id === el.dataset.sideId);
+          if (found) openPlayer(found, 0);
+        });
+      });
+    }
+
+    function renderStrip() {
+      stripListEl.innerHTML = "";
+      items.forEach(item => {
+        const eps = item.episodes || [];
+        eps.forEach((ep, epIdx) => {
+          const card = document.createElement("div");
+          card.className = "strip-item";
+          card.innerHTML = `
+            <img src="${item.poster}" alt="${item.title}" onerror="this.style.display='none'">
+            <div style="min-width:0;">
+              <div class="strip-name">${item.title}</div>
+              <div class="strip-sub">${ep.label || (epIdx + 1) + "-qism"}</div>
+            </div>
+          `;
+          card.addEventListener("click", () => openPlayer(item, epIdx));
+          stripListEl.appendChild(card);
+        });
+      });
+    }
+
+    function getFilteredItems() {
+      return items.filter(item => {
+        const catMatch = activeCategory === "all" || item.category === activeCategory;
+        const pillMatch = activePill === "all"
+          || String(item.year) === activePill
+          || (item.genre && item.genre.toLowerCase().includes(activePill.toLowerCase()));
+        const q = searchQuery.trim().toLowerCase();
+        const searchMatch = !q
+          || (item.title && item.title.toLowerCase().includes(q))
+          || (item.genre && item.genre.toLowerCase().includes(q));
+        return catMatch && pillMatch && searchMatch;
+      });
+    }
+
+    function renderGrid() {
+      const list = getFilteredItems();
+      headingEl.textContent = activeCategory === "all"
+        ? "Yangi tarjima kino va seriallar"
+        : activeCategory + "lar";
+
+      gridEl.innerHTML = "";
+      if (list.length === 0) {
+        gridEl.innerHTML = `<p style="color:var(--muted);">Mos natija topilmadi.</p>`;
+        return;
+      }
+
+      list.forEach(item => {
+        const card = document.createElement("div");
