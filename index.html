@@ -16,8 +16,7 @@
       --accent-dark: #07140c;
     }
 
-
-- { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
 
     /* Topbar */
@@ -60,7 +59,7 @@
     .pill { background: #151924; color: #cbd5e1; border: 1px solid var(--border); padding: 7px 13px; border-radius: 999px; font-size: 13px; cursor: pointer; white-space: nowrap; transition: 0.15s; }
     .pill:hover, .pill.active { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); font-weight: 700; }
 
-    /* Player Box: boshida har doim yopiq */
+    /* Player Box */
     #playerBox { display: none; margin-bottom: 26px; background: var(--panel); border: 1px solid #2b354b; border-radius: 16px; padding: 20px; }
     #playerBox.is-open { display: block; }
     .player-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
@@ -602,3 +601,216 @@
 
       list.forEach(item => {
         const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${item.poster}" alt="${item.title}" onerror="this.style.display='none'">
+          <div class="card-body">
+            <div class="card-title">${item.title}</div>
+            <div class="card-meta">${item.category} • ${item.year || ""} • ★ ${item.rating || "8.0"}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => openPlayer(item, 0));
+        gridEl.appendChild(card);
+      });
+    }
+
+    function openPlayer(item, epIndex = 0) {
+      if (!item) return;
+      const eps = Array.isArray(item.episodes) && item.episodes.length > 0
+        ? item.episodes
+        : [{ label: "1-qism", video: item.video || "" }];
+
+      const safeIdx = Math.max(0, Math.min(epIndex, eps.length - 1));
+      playerTitleEl.textContent = item.title;
+      playerDescEl.textContent = item.description || item.genre || "";
+      episodeListEl.innerHTML = "";
+
+      eps.forEach((ep, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ep-btn" + (idx === safeIdx ? " active" : "");
+        btn.textContent = ep.label || ((idx + 1) + "-qism");
+        btn.addEventListener("click", () => selectEpisode(item, idx));
+        episodeListEl.appendChild(btn);
+      });
+
+      playerBoxEl.classList.add("is-open");
+      selectEpisode(item, safeIdx);
+      playerBoxEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function selectEpisode(item, idx) {
+      const eps = item.episodes || [];
+      const ep = eps[idx] || {};
+      episodeListEl.querySelectorAll(".ep-btn").forEach((b, i) => {
+        b.classList.toggle("active", i === idx);
+      });
+
+      const url = (ep.video || "").trim();
+      if (!url) {
+        videoEl.removeAttribute("src");
+        videoEl.load();
+        statusEl.textContent = "Bu qism uchun video havolasi hali qo‘shilmagan.";
+        return;
+      }
+
+      statusEl.textContent = "Video yuklanmoqda: " + (ep.label || ((idx + 1) + "-qism"));
+      videoEl.src = url;
+      videoEl.load();
+      videoEl.play().catch(() => {
+        statusEl.textContent = "Ijroni boshlash uchun pleyerdagi Play tugmasini bosing.";
+      });
+    }
+
+    videoEl.addEventListener("playing", () => {
+      statusEl.textContent = "Ijro etilmoqda.";
+    });
+
+    videoEl.addEventListener("error", () => {
+      statusEl.textContent = "Videoni ochib bo‘lmadi. Havola yoki format (.mp4) tekshirilishi kerak.";
+    });
+
+    document.getElementById("closePlayerBtn").addEventListener("click", () => {
+      videoEl.pause();
+      videoEl.removeAttribute("src");
+      videoEl.load();
+      playerBoxEl.classList.remove("is-open");
+    });
+
+    /* Navigation, Pills, Search & Footer filters */
+    function setActiveCategory(cat) {
+      activeCategory = cat || "all";
+      document.querySelectorAll("#mainNav .nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === activeCategory);
+      });
+      renderGrid();
+    }
+
+    function setActivePill(pill) {
+      activePill = pill || "all";
+      document.querySelectorAll("#quickPills .pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.pill === activePill);
+      });
+      renderGrid();
+    }
+
+    document.querySelectorAll("#mainNav .nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => setActiveCategory(btn.dataset.filter));
+    });
+
+    document.querySelectorAll("#quickPills .pill").forEach(btn => {
+      btn.addEventListener("click", () => setActivePill(btn.dataset.pill));
+    });
+
+    searchEl.addEventListener("input", e => {
+      searchQuery = e.target.value || "";
+      renderGrid();
+    });
+
+    document.querySelectorAll(".site-footer [data-fcat], .site-footer [data-fpill]").forEach(el => {
+      el.addEventListener("click", () => {
+        if (el.dataset.fcat) setActiveCategory(el.dataset.fcat);
+        if (el.dataset.fpill) setActivePill(el.dataset.fpill);
+        headingEl.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    /* Admin Panel logic */
+    function renderAdminList() {
+      adminItemsListEl.innerHTML = "";
+      items.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "admin-row";
+        const epCount = (item.episodes || []).length;
+        row.innerHTML = `
+          <div>
+            <strong>${item.title}</strong>
+            <span style="color:var(--muted);"> (${item.category}, ${item.year || ""}, ${epCount} qism)</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-secondary" type="button" data-open-idx="${idx}">Ochish</button>
+            <button class="btn-danger" type="button" data-del-idx="${idx}">O‘chirish</button>
+          </div>
+        `;
+        adminItemsListEl.appendChild(row);
+      });
+
+      adminItemsListEl.querySelectorAll("[data-open-idx]").forEach(btn => {
+        btn.addEventListener("click", () => openPlayer(items[Number(btn.dataset.openIdx)], 0));
+      });
+
+      adminItemsListEl.querySelectorAll("[data-del-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.delIdx);
+          items.splice(i, 1);
+          saveToLocal();
+          renderAll();
+          adminMsgEl.textContent = "O‘chirildi. Yangilangan faylni yuklab olishni unutmang.";
+        });
+      });
+    }
+
+    document.getElementById("adminForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const title = document.getElementById("admTitle").value.trim();
+      if (!title) return;
+
+      const category = document.getElementById("admCategory").value;
+      const year = Number(document.getElementById("admYear").value) || 2026;
+      const rating = document.getElementById("admRating").value.trim() || "8.0";
+      const genre = document.getElementById("admGenre").value.trim();
+      const poster = document.getElementById("admPoster").value.trim() || "tungi.webp";
+      const epLabel = document.getElementById("admEpLabel").value.trim() || "1-qism";
+      const video = document.getElementById("admVideo").value.trim();
+      const description = document.getElementById("admDesc").value.trim();
+
+      const existing = items.find(i => i.title.toLowerCase() === title.toLowerCase());
+      if (existing) {
+        existing.episodes = existing.episodes || [];
+        existing.episodes.push({ label: epLabel, video });
+        if (description) existing.description = description;
+        if (poster) existing.poster = poster;
+        if (genre) existing.genre = genre;
+        adminMsgEl.textContent = `"${title}" serialiga "${epLabel}" qo‘shildi!`;
+      } else {
+        items.unshift({
+          id: slugify(title),
+          title,
+          category,
+          genre,
+          year,
+          rating,
+          inHero: items.length === 0,
+          poster,
+          description,
+          episodes: [{ label: epLabel, video }]
+        });
+        adminMsgEl.textContent = `"${title}" saqlandi!`;
+      }
+
+      saveToLocal();
+      renderAll();
+      document.getElementById("admEpLabel").value = "";
+      document.getElementById("admVideo").value = "";
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "movies.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      adminMsgEl.textContent = "movies.json yuklab olindi — GitHub’dagi movies.json o‘rniga yuklang.";
+    });
+
+    document.getElementById("resetLocalBtn").addEventListener("click", () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      loadMovies();
+      adminMsgEl.textContent = "Brauzer keshi tozalandi.";
+    });
+
+    loadMovies();
+  </script>
+</body>
+</html>
