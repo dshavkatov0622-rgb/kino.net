@@ -313,6 +313,7 @@
     }
 
     function normalizeAndDedupe(rawList) {
+      if (!Array.isArray(rawList)) return [];
       const map = new Map();
       for (const raw of rawList) {
         if (!raw || !raw.title) continue;
@@ -352,7 +353,8 @@
       try {
         const res = await fetch("./movies.json?v=" + Date.now(), { cache: "no-store" });
         if (res.ok) {
-          const data = await res.json();
+          const text = await res.text();
+          const data = JSON.parse(text);
           if (Array.isArray(data) && data.length > 0) loaded = data;
         }
       } catch (_) {}
@@ -367,7 +369,9 @@
         } catch (_) {}
       }
 
-      items = normalizeAndDedupe(loaded || DEFAULT_DATA);
+      const normalized = normalizeAndDedupe(loaded || DEFAULT_DATA);
+      items = normalized.length > 0 ? normalized : DEFAULT_DATA.slice();
+      playerBoxEl.classList.remove("is-open");
       renderAll();
     }
 
@@ -589,7 +593,8 @@
         adminMsgEl.textContent = `"${title}" qo‘shildi! Boshqalarga ko‘rinishi uchun movies.json yuklab olib GitHub’ga tashlang.`;
       }
 
-      items = normalizeAndDedupe(items);
+      const normalized = normalizeAndDedupe(items);
+      if (normalized.length > 0) items = normalized;
       saveToLocal();
       renderAll();
       document.getElementById("admEpLabel").value = "";
@@ -609,7 +614,7 @@
 
     document.getElementById("resetLocalBtn").addEventListener("click", () => {
       localStorage.removeItem(STORAGE_KEY);
-      items = normalizeAndDedupe(DEFAULT_DATA);
+      items = DEFAULT_DATA.slice();
       renderAll();
       adminMsgEl.textContent = "Kesh tozalandi.";
     });
@@ -642,6 +647,7 @@
       renderGrid();
     });
 
+    playerBoxEl.classList.remove("is-open");
     loadMovies();
   </script>
 </body>
