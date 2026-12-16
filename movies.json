@@ -1,23 +1,5 @@
 [
   {
-    "id": "suvsiz-yoz",
-    "title": "Suvsiz yoz",
-    "category": "Serial",
-    "genre": "Turkiya melodrama",
-    "year": 2026,
-    "rating": "8.1",
-    "inHero": false,
-    "poster": "suv.jfif",
-    "description": "",
-    "episodes": [
-      {
-        "label": "1 qism",
-        "video": "https://files.catbox.moe/sqsa6r.mp4"
-      }
-    ],
-    "video": "https://files.catbox.moe/sqsa6r.mp4"
-  },
-  {
     "id": "tungi-borilar",
     "title": "tungi borilar",
     "category": "Serial",
