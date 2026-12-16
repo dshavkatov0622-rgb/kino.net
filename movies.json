@@ -1,5 +1,22 @@
 [
   {
+    "id": "makston-holl",
+    "title": "makston holl",
+    "category": "Serial",
+    "genre": "Turkiya melodrama",
+    "year": 2026,
+    "rating": "8.1",
+    "inHero": false,
+    "poster": "maston.webp",
+    "description": "",
+    "episodes": [
+      {
+        "label": "1 qism",
+        "video": "https://files.catbox.moe/4zdibc.mp4"
+      }
+    ]
+  },
+  {
     "id": "suvsiz-yoz",
     "title": "Suvsiz yoz",
     "category": "Serial",
