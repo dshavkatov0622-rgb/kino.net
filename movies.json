@@ -7,12 +7,16 @@
     "year": 2026,
     "rating": "8.1",
     "inHero": false,
-    "poster": "suv.jfif.webp",
+    "poster": "suv.jfif",
     "description": "",
     "episodes": [
       {
         "label": "1 qsim",
         "video": "https://files.catbox.moe/sqsa6r.mp4"
+      },
+      {
+        "label": "1-qism",
+        "video": ""
       }
     ]
   },
