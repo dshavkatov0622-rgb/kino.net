@@ -4,7 +4,7 @@
     "title": "tungi borilar",
     "category": "Serial",
     "genre": "AQSH, Jangari, Fantastika, Tarjima",
-    "year": 2018,
+    "year": 2026,
     "rating": "8.1",
     "inHero": true,
     "poster": "tungi.webp",
@@ -13,19 +13,18 @@
       {
         "label": "1-qism",
         "durationSec": 0,
-        "video": "https://files.catbox.moe/8vvj0m.mp4"
+        "video": "https://files.catbox.moe/8wvj0m.mp4"
       },
       {
-        "label": "2- qism",
+        "label": "2-qism",
         "durationSec": 0,
         "video": "https://files.catbox.moe/6bkvre.mp4"
-      }         
-        {
-          "label": "3-qism",
-          "durationSec": 0,
-          "video": "https://files.catbox.moe/y2xrmw.mp4"
-        }
-      ]
+      },
+      {
+        "label": "3-qism",
+        "durationSec": 0,
+        "video": "https://files.catbox.moe/y2xrmw.mp4"
+      }
     ]
   }
 ]
