@@ -225,7 +225,7 @@
           <input id="admPoster" type="text" value="tungi.webp" />
         </div>
 
-        <div class="field">
+        <div class="field" id="epLabelField">
           <label for="admEpLabel">Qism nomi / davomiyligi</label>
           <input id="admEpLabel" type="text" placeholder="Masalan: 2-qism • 41:00" />
         </div>
@@ -242,7 +242,7 @@
 
         <div class="field field-full">
           <div class="admin-actions">
-            <button class="btn-primary" type="submit">+ Saqlash / Qism qo‘shish</button>
+            <button class="btn-primary" id="adminSubmitBtn" type="submit">+ Saqlash / Qism qo‘shish</button>
             <span id="adminMsg" style="font-size:13px; color:#86efac;"></span>
           </div>
         </div>
@@ -432,6 +432,7 @@
     if (isAdmin) adminPanelEl.classList.add("active");
 
     const heroEl = document.getElementById("heroSection");
+    const episodesStripEl = document.getElementById("episodesStrip");
     const stripListEl = document.getElementById("stripList");
     const gridEl = document.getElementById("catalogGrid");
     const headingEl = document.getElementById("catalogHeading");
@@ -446,11 +447,28 @@
     const adminMsgEl = document.getElementById("adminMsg");
     const ghTokenInputEl = document.getElementById("ghTokenInput");
     const tokenStatusEl = document.getElementById("tokenStatus");
+    const admCategoryEl = document.getElementById("admCategory");
+    const epLabelFieldEl = document.getElementById("epLabelField");
+    const adminSubmitBtnEl = document.getElementById("adminSubmitBtn");
 
     let items = DEFAULT_DATA.slice();
     let activeCategory = "all";
     let activePill = "all";
     let searchQuery = "";
+
+    function syncAdminCategoryUI() {
+      if (!admCategoryEl) return;
+      const isSerial = admCategoryEl.value === "Serial";
+      if (epLabelFieldEl) epLabelFieldEl.style.display = isSerial ? "flex" : "none";
+      if (adminSubmitBtnEl) {
+        adminSubmitBtnEl.textContent = isSerial ? "+ Saqlash / Qism qo‘shish" : "+ Kinoni saqlash";
+      }
+    }
+
+    if (admCategoryEl) {
+      admCategoryEl.addEventListener("change", syncAdminCategoryUI);
+      syncAdminCategoryUI();
+    }
 
     function getToken() {
       try {
@@ -559,9 +577,10 @@
       for (const raw of rawList) {
         if (!raw || !raw.title) continue;
         const key = raw.title.toString().trim().toLowerCase();
+        const isSerial = raw.category === "Serial";
         const incomingEps = Array.isArray(raw.episodes) && raw.episodes.length > 0
           ? raw.episodes
-          : [{ label: "1-qism", video: raw.video || "" }];
+          : (isSerial ? [{ label: "1-qism", video: raw.video || "" }] : []);
 
         if (!map.has(key)) {
           map.set(key, {
@@ -569,13 +588,18 @@
             id: raw.id || slugify(raw.title),
             title: raw.title.toString().trim(),
             poster: raw.poster || "tungi.webp",
-            episodes: incomingEps.slice()
+            video: raw.video || (incomingEps[0] && incomingEps[0].video) || "",
+            episodes: isSerial ? incomingEps.slice() : []
           });
         } else {
           const existing = map.get(key);
-          for (const ep of incomingEps) {
-            const exists = existing.episodes.some(e => e.label === ep.label && e.video === ep.video);
-            if (!exists) existing.episodes.push(ep);
+          if (isSerial) {
+            for (const ep of incomingEps) {
+              const exists = existing.episodes.some(e => e.label === ep.label && e.video === ep.video);
+              if (!exists) existing.episodes.push(ep);
+            }
+          } else if (raw.video) {
+            existing.video = raw.video;
           }
         }
       }
@@ -669,7 +693,11 @@
 
     function renderStrip() {
       stripListEl.innerHTML = "";
-      items.forEach(item => {
+      const serials = items.filter(item => item.category === "Serial");
+      if (episodesStripEl) {
+        episodesStripEl.style.display = serials.length > 0 ? "block" : "none";
+      }
+      serials.forEach(item => {
         const eps = item.episodes || [];
         eps.forEach((ep, epIdx) => {
           const card = document.createElement("div");
@@ -730,27 +758,52 @@
 
     function openPlayer(item, epIndex = 0) {
       if (!item) return;
-      const eps = Array.isArray(item.episodes) && item.episodes.length > 0
+      const isSerial = item.category === "Serial";
+      const eps = isSerial && Array.isArray(item.episodes) && item.episodes.length > 0
         ? item.episodes
-        : [{ label: "1-qism", video: item.video || "" }];
+        : [];
 
-      const safeIdx = Math.max(0, Math.min(epIndex, eps.length - 1));
       playerTitleEl.textContent = item.title;
       playerDescEl.textContent = item.description || item.genre || "";
       episodeListEl.innerHTML = "";
 
-      eps.forEach((ep, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "ep-btn" + (idx === safeIdx ? " active" : "");
-        btn.textContent = ep.label || ((idx + 1) + "-qism");
-        btn.addEventListener("click", () => selectEpisode(item, idx));
-        episodeListEl.appendChild(btn);
-      });
+      if (eps.length > 0) {
+        episodeListEl.style.display = "flex";
+        const safeIdx = Math.max(0, Math.min(epIndex, eps.length - 1));
+        eps.forEach((ep, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ep-btn" + (idx === safeIdx ? " active" : "");
+          btn.textContent = ep.label || ((idx + 1) + "-qism");
+          btn.addEventListener("click", () => selectEpisode(item, idx));
+          episodeListEl.appendChild(btn);
+        });
+        playerBoxEl.classList.add("is-open");
+        selectEpisode(item, safeIdx);
+      } else {
+        episodeListEl.style.display = "none";
+        playerBoxEl.classList.add("is-open");
+        const directUrl = (item.video || (item.episodes && item.episodes[0] && item.episodes[0].video) || "").trim();
+        playVideoUrl(directUrl, item.title);
+      }
 
-      playerBoxEl.classList.add("is-open");
-      selectEpisode(item, safeIdx);
       playerBoxEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function playVideoUrl(url, labelText) {
+      if (!url) {
+        videoEl.removeAttribute("src");
+        videoEl.load();
+        statusEl.textContent = "Bu film/qism uchun video havolasi hali qo‘shilmagan.";
+        return;
+      }
+
+      statusEl.textContent = "Video yuklanmoqda: " + labelText;
+      videoEl.src = url;
+      videoEl.load();
+      videoEl.play().catch(() => {
+        statusEl.textContent = "Ijroni boshlash uchun pleyerdagi Play tugmasini bosing.";
+      });
     }
 
     function selectEpisode(item, idx) {
@@ -760,20 +813,7 @@
         b.classList.toggle("active", i === idx);
       });
 
-      const url = (ep.video || "").trim();
-      if (!url) {
-        videoEl.removeAttribute("src");
-        videoEl.load();
-        statusEl.textContent = "Bu qism uchun video havolasi hali qo‘shilmagan.";
-        return;
-      }
-
-      statusEl.textContent = "Video yuklanmoqda: " + (ep.label || ((idx + 1) + "-qism"));
-      videoEl.src = url;
-      videoEl.load();
-      videoEl.play().catch(() => {
-        statusEl.textContent = "Ijroni boshlash uchun pleyerdagi Play tugmasini bosing.";
-      });
+      playVideoUrl((ep.video || "").trim(), ep.label || ((idx + 1) + "-qism"));
     }
 
     videoEl.addEventListener("playing", () => {
@@ -835,11 +875,13 @@
       items.forEach((item, idx) => {
         const row = document.createElement("div");
         row.className = "admin-row";
-        const epCount = (item.episodes || []).length;
+        const metaExtra = item.category === "Serial"
+          ? `${(item.episodes || []).length} qism`
+          : "To‘liq film";
         row.innerHTML = `
           <div>
             <strong>${item.title}</strong>
-            <span style="color:var(--muted);"> (${item.category}, ${item.year || ""}, ${epCount} qism)</span>
+            <span style="color:var(--muted);"> (${item.category}, ${item.year || ""}, ${metaExtra})</span>
           </div>
           <div style="display:flex; gap:8px;">
             <button class="btn-secondary" type="button" data-open-idx="${idx}">Ochish</button>
@@ -901,34 +943,67 @@
       const description = document.getElementById("admDesc").value.trim();
 
       let msg = "";
+      let commitMsg = "";
       const existing = items.find(i => i.title.toLowerCase() === title.toLowerCase());
-      if (existing) {
-        existing.episodes = existing.episodes || [];
-        existing.episodes.push({ label: epLabel, video });
-        if (description) existing.description = description;
-        if (poster) existing.poster = poster;
-        if (genre) existing.genre = genre;
-        msg = `"${title}" serialiga "${epLabel}" qo‘shildi!`;
+
+      if (category === "Serial") {
+        if (existing) {
+          existing.episodes = existing.episodes || [];
+          existing.episodes.push({ label: epLabel, video });
+          if (description) existing.description = description;
+          if (poster) existing.poster = poster;
+          if (genre) existing.genre = genre;
+          msg = `"${title}" serialiga "${epLabel}" qo‘shildi!`;
+        } else {
+          items.unshift({
+            id: slugify(title),
+            title,
+            category: "Serial",
+            genre,
+            year,
+            rating,
+            inHero: items.length === 0,
+            poster,
+            description,
+            episodes: [{ label: epLabel, video }]
+          });
+          msg = `"${title}" seriali saqlandi!`;
+        }
+        commitMsg = `Add/Update ${title} (${epLabel}) in movies.json`;
       } else {
-        items.unshift({
-          id: slugify(title),
-          title,
-          category,
-          genre,
-          year,
-          rating,
-          inHero: items.length === 0,
-          poster,
-          description,
-          episodes: [{ label: epLabel, video }]
-        });
-        msg = `"${title}" saqlandi!`;
+        if (existing) {
+          existing.category = category;
+          existing.year = year;
+          existing.rating = rating;
+          if (genre) existing.genre = genre;
+          if (poster) existing.poster = poster;
+          if (description) existing.description = description;
+          if (video) existing.video = video;
+          existing.episodes = [];
+          msg = `"${title}" (${category}) yangilandi!`;
+        } else {
+          items.unshift({
+            id: slugify(title),
+            title,
+            category,
+            genre,
+            year,
+            rating,
+            inHero: items.length === 0,
+            poster,
+            description,
+            video,
+            episodes: []
+          });
+          msg = `"${title}" (${category}) saqlandi!`;
+        }
+        commitMsg = `Add/Update movie ${title} in movies.json`;
       }
 
       document.getElementById("admEpLabel").value = "";
       document.getElementById("admVideo").value = "";
 
-      await persistChanges(`Add/Update ${title} (${epLabel}) in movies.json`, msg);
+      await persistChanges(commitMsg, msg);
     });
 
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
