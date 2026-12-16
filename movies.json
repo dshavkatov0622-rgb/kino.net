@@ -1,5 +1,22 @@
 [
   {
+    "id": "suvsiz-yoz",
+    "title": "Suvsiz yoz",
+    "category": "Serial",
+    "genre": "Turkiya melodrama",
+    "year": 2026,
+    "rating": "8.1",
+    "inHero": false,
+    "poster": "suv.jfif.webp",
+    "description": "",
+    "episodes": [
+      {
+        "label": "1 qsim",
+        "video": "https://files.catbox.moe/sqsa6r.mp4"
+      }
+    ]
+  },
+  {
     "id": "sevgi-tariqi",
     "title": "sevgi tariqi",
     "category": "Serial",
