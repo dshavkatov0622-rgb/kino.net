@@ -15,28 +15,5 @@
         "video": "https://files.catbox.moe/qdwtos.mp4"
       }
     ]
-  },
-  {
-    "id": "tungi-borilar",
-    "title": "Tungi Bo'rilar",
-    "category": "Serial",
-    "genre": "AQSH, Jangari, Fantastika, Tarjima",
-    "year": 2026,
-    "rating": "8.1",
-    "inHero": true,
-    "poster": "tungi.webp",
-    "description": "Oddiy o'smir kutilmagan tungi hodisalar va g'ayritabiiy kuchlar bilan to'qnashadi.",
-    "episodes": [
-      {
-        "label": "1-qism • 40:31",
-        "durationSec": 2431,
-        "video": "https://files.catbox.moe/8wvj0m.mp4"
-      },
-      {
-        "label": "2-qism • 41:00",
-        "durationSec": 2460,
-        "video": ""
-      }
-    ]
   }
 ]
