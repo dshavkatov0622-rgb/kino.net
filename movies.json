@@ -8,11 +8,15 @@
     "rating": "8.1",
     "inHero": true,
     "poster": "tungi.webp",
-    "description": "",
+    "description": "Serial Scott McCall ismli yosh lakroschi atrofida aylanadi. Bir kuni kechasi u o'rmon bo'ylab murdani qidirib yurgan edi va unga bo'ri hujum qildi. U bir oz tishlash bilan qutulishga muvaffaq bo'ldi. Ammo birozdan keyin u o'zida qandaydir o'zgarishlarni seza boshladi.",
     "episodes": [
       {
         "label": "3- qism",
         "video": "https://files.catbox.moe/y2xrnw.mp4"
+      },
+      {
+        "label": "1- qism",
+        "video": "https://files.catbox.moe/8vvj0m.mp4"
       }
     ]
   }
