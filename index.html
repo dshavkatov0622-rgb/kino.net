@@ -41,6 +41,9 @@
     .admin-panel.active { display: block; }
     .admin-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
     .admin-title { font-size: 18px; font-weight: 800; color: var(--accent); }
+    .token-box { background: #151b28; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .token-box input { flex: 1; min-width: 240px; background: #0e131d; border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 8px; font-size: 13px; outline: none; }
+    .token-box input:focus { border-color: var(--accent); }
     .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field label { font-size: 12px; color: var(--muted); font-weight: 600; }
@@ -177,6 +180,14 @@
           <button class="btn-secondary" id="exportJsonBtn" type="button">⬇ movies.json yuklab olish</button>
           <button class="btn-secondary" id="resetLocalBtn" type="button">↺ Brauzer keshini tozalash</button>
         </div>
+      </div>
+
+      <div class="token-box">
+        <span style="font-size:13px; font-weight:700; color:#cbd5e1;">🔑 GitHub Token:</span>
+        <input id="ghTokenInput" type="password" placeholder="github_pat_... (faqat shu brauzerda saqlanadi)" />
+        <button class="btn-secondary" id="saveTokenBtn" type="button">Tokenni saqlash</button>
+        <button class="btn-secondary" id="clearTokenBtn" type="button">O‘chirish</button>
+        <span id="tokenStatus" style="font-size:12px; color:var(--muted);"></span>
       </div>
 
       <form id="adminForm" class="admin-grid">
@@ -385,6 +396,10 @@
 
   <script>
     const STORAGE_KEY = "kino_net_items_v1";
+    const GH_TOKEN_KEY = "kino_net_gh_token_v1";
+    const GH_OWNER = "dshavkatov0622-rgb";
+    const GH_REPO = "kino.net";
+    const GH_FILE_PATH = "movies.json";
 
     const DEFAULT_DATA = [
       {
@@ -429,11 +444,107 @@
     const statusEl = document.getElementById("playerStatus");
     const adminItemsListEl = document.getElementById("adminItemsList");
     const adminMsgEl = document.getElementById("adminMsg");
+    const ghTokenInputEl = document.getElementById("ghTokenInput");
+    const tokenStatusEl = document.getElementById("tokenStatus");
 
     let items = DEFAULT_DATA.slice();
     let activeCategory = "all";
     let activePill = "all";
     let searchQuery = "";
+
+    function getToken() {
+      try {
+        return (localStorage.getItem(GH_TOKEN_KEY) || "").trim();
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function updateTokenUI() {
+      if (!tokenStatusEl) return;
+      const t = getToken();
+      if (t) {
+        tokenStatusEl.textContent = "✓ Token saqlangan (Auto-Save faol)";
+        tokenStatusEl.style.color = "#86efac";
+      } else {
+        tokenStatusEl.textContent = "Token kiritilmagan (faqat brauzerda saqlanadi)";
+        tokenStatusEl.style.color = "var(--muted)";
+      }
+    }
+
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    async function pushMoviesToGitHub(commitMessage = "Update movies.json via KINO.NET Admin") {
+      const token = getToken();
+      if (!token) return { ok: false, reason: "no-token" };
+
+      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE_PATH}`;
+      const headers = {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      let sha = null;
+      const getRes = await fetch(apiUrl, { headers, cache: "no-store" });
+      if (getRes.ok) {
+        const fileData = await getRes.json();
+        sha = fileData.sha;
+      } else if (getRes.status !== 404) {
+        const err = await getRes.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub GET xatosi (${getRes.status})`);
+      }
+
+      const contentJson = JSON.stringify(items, null, 2) + "\n";
+      const body = {
+        message: commitMessage,
+        content: toBase64Utf8(contentJson)
+      };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify(body)
+      });
+
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub PUT xatosi (${putRes.status})`);
+      }
+
+      return { ok: true };
+    }
+
+    async function persistChanges(commitMessage, fallbackSuccessText) {
+      saveToLocal();
+      renderAll();
+
+      if (!getToken()) {
+        adminMsgEl.style.color = "#86efac";
+        adminMsgEl.textContent = fallbackSuccessText || "Brauzerda saqlandi. Yangilangan faylni yuklab olishni unutmang.";
+        return;
+      }
+
+      adminMsgEl.style.color = "#93c5fd";
+      adminMsgEl.textContent = "GitHub'dagi movies.json yangilanmoqda...";
+
+      try {
+        await pushMoviesToGitHub(commitMessage);
+        adminMsgEl.style.color = "#86efac";
+        adminMsgEl.textContent = "✓ GitHub'dagi movies.json avtomatik yangilandi!";
+      } catch (err) {
+        adminMsgEl.style.color = "#fca5a5";
+        adminMsgEl.textContent = "GitHub xatosi: " + err.message + " (Brauzerda saqlandi)";
+      }
+    }
 
     function slugify(str) {
       return (str || "")
@@ -509,7 +620,10 @@
       renderHero();
       renderStrip();
       renderGrid();
-      if (isAdmin) renderAdminList();
+      if (isAdmin) {
+        updateTokenUI();
+        renderAdminList();
+      }
     }
 
     function renderHero() {
@@ -740,17 +854,39 @@
       });
 
       adminItemsListEl.querySelectorAll("[data-del-idx]").forEach(btn => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async () => {
           const i = Number(btn.dataset.delIdx);
+          const removedTitle = items[i]?.title || "item";
           items.splice(i, 1);
-          saveToLocal();
-          renderAll();
-          adminMsgEl.textContent = "O‘chirildi. Yangilangan faylni yuklab olishni unutmang.";
+          await persistChanges(
+            `Delete ${removedTitle} from movies.json`,
+            "O‘chirildi. Yangilangan faylni yuklab olishni unutmang."
+          );
         });
       });
     }
 
-    document.getElementById("adminForm").addEventListener("submit", e => {
+    document.getElementById("saveTokenBtn").addEventListener("click", () => {
+      const val = ghTokenInputEl.value.trim();
+      if (!val) {
+        tokenStatusEl.textContent = "Avval tokenni kiriting!";
+        tokenStatusEl.style.color = "#fca5a5";
+        return;
+      }
+      try {
+        localStorage.setItem(GH_TOKEN_KEY, val);
+        ghTokenInputEl.value = "";
+        updateTokenUI();
+      } catch (_) {}
+    });
+
+    document.getElementById("clearTokenBtn").addEventListener("click", () => {
+      try { localStorage.removeItem(GH_TOKEN_KEY); } catch (_) {}
+      ghTokenInputEl.value = "";
+      updateTokenUI();
+    });
+
+    document.getElementById("adminForm").addEventListener("submit", async e => {
       e.preventDefault();
       const title = document.getElementById("admTitle").value.trim();
       if (!title) return;
@@ -764,6 +900,7 @@
       const video = document.getElementById("admVideo").value.trim();
       const description = document.getElementById("admDesc").value.trim();
 
+      let msg = "";
       const existing = items.find(i => i.title.toLowerCase() === title.toLowerCase());
       if (existing) {
         existing.episodes = existing.episodes || [];
@@ -771,7 +908,7 @@
         if (description) existing.description = description;
         if (poster) existing.poster = poster;
         if (genre) existing.genre = genre;
-        adminMsgEl.textContent = `"${title}" serialiga "${epLabel}" qo‘shildi!`;
+        msg = `"${title}" serialiga "${epLabel}" qo‘shildi!`;
       } else {
         items.unshift({
           id: slugify(title),
@@ -785,13 +922,13 @@
           description,
           episodes: [{ label: epLabel, video }]
         });
-        adminMsgEl.textContent = `"${title}" saqlandi!`;
+        msg = `"${title}" saqlandi!`;
       }
 
-      saveToLocal();
-      renderAll();
       document.getElementById("admEpLabel").value = "";
       document.getElementById("admVideo").value = "";
+
+      await persistChanges(`Add/Update ${title} (${epLabel}) in movies.json`, msg);
     });
 
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
@@ -801,12 +938,14 @@
       a.download = "movies.json";
       a.click();
       URL.revokeObjectURL(a.href);
+      adminMsgEl.style.color = "#86efac";
       adminMsgEl.textContent = "movies.json yuklab olindi — GitHub’dagi movies.json o‘rniga yuklang.";
     });
 
     document.getElementById("resetLocalBtn").addEventListener("click", () => {
       try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
       loadMovies();
+      adminMsgEl.style.color = "#86efac";
       adminMsgEl.textContent = "Brauzer keshi tozalandi.";
     });
 
