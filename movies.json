@@ -1,5 +1,18 @@
 [
   {
+    "id": "qorong-ulikdan-qorq",
+    "title": "qorong'ulikdan qorq",
+    "category": "Kino",
+    "genre": "AQSH, Jangari, Fantastika, Tarjima melodrama",
+    "year": 2025,
+    "rating": "8.1",
+    "inHero": false,
+    "poster": "qoroqngu.webp",
+    "description": "Sevgi tarixi turli qahramonlarning chin muhabbat haqidagi hikoyalarini bir to'plamda jamlaydi. Har bir voqea butun dunyo e'tiborini tortgan sevgi sinovlariga bag'ishlangan bo'lib, serialda ana shu munosabatlar qanday shakllangani va odamlar ularni qanday boshdan kechirgani ko'rsatiladi. AQSHda yaratilgan bu drama antologiya ko'rinishida suratga olingan. Connor Hines tomonidan yaratilgan serialda Sarah Pidgeon, Paul Anthony Kelly va Grace Gummer ishtirok etadi; undagi hikoyalar haqiqiy sevgiga bag'ishlangan.",
+    "video": "https://files.catbox.moe/ct24cg.mp4",
+    "episodes": []
+  },
+  {
     "id": "sevgi-tariqi",
     "title": "sevgi tariqi",
     "category": "Serial",
