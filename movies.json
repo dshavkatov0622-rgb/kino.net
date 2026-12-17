@@ -1,5 +1,27 @@
 [
   {
+    "id": "makston-holl",
+    "title": "makston holl",
+    "category": "Serial",
+    "genre": "Germaniya, melordama, drama",
+    "year": 2025,
+    "rating": "8.1",
+    "inHero": false,
+    "poster": "maston.webp",
+    "description": "Ruby Maxton Holl xususiy maktabida tasodifan sirli voqeaga guvoh bo'lib qoladi. Shundan keyin millioner merosxo'r James Beaufort uni jim tutishga urinadi. Aql-zakovati o'tkir Ruby esa unga bo'ysunmaydi va ular o'rtasidagi keskin munosabat yashirin bosimni kuchaytiradi. Germaniyada suratga olingan bu drama seriyasi Damian Hardung, Harriet Herbig-Matten, Sonja Weißer va Fedja van Huêt ishtirokida yaratilgan. Hikoya Maxton Holldagi yopiq muhitda kechadi va Ruby bilan",
+    "episodes": [
+      {
+        "label": "1 qism",
+        "video": "https://files.catbox.moe/u0ttxy.mp4"
+      },
+      {
+        "label": "1 qism",
+        "video": "https://files.catbox.moe/u0ttxy.mp4"
+      }
+    ],
+    "video": "https://files.catbox.moe/u0ttxy.mp4"
+  },
+  {
     "id": "tungi-borilar",
     "title": "tungi borilar",
     "category": "Serial",
