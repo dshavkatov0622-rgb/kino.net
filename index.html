@@ -59,10 +59,11 @@
     /* Episode editor inside Admin */
     .ep-editor-box { margin-top: 14px; background: #151b28; border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: none; }
     .ep-editor-box.active { display: block; }
-    .ep-editor-title { font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 10px; }
+    .ep-editor-title { font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .ep-editor-list { display: flex; flex-direction: column; gap: 8px; }
-    .ep-edit-row { display: grid; grid-template-columns: 170px 1fr auto; gap: 8px; align-items: center; }
-    @media (max-width: 640px) { .ep-edit-row { grid-template-columns: 1fr; } }
+    .ep-edit-row { display: grid; grid-template-columns: 95px 150px 1fr 95px 1fr auto; gap: 8px; align-items: center; }
+    @media (max-width: 900px) { .ep-edit-row { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .ep-edit-row { grid-template-columns: 1fr; } }
     .ep-edit-row input { background: #0e131d; border: 1px solid var(--border); color: var(--text); padding: 7px 10px; border-radius: 8px; font-size: 13px; }
 
     .admin-list { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
@@ -86,10 +87,34 @@
     .detail-desc { color: #cbd5e1; font-size: 14px; line-height: 1.6; }
 
     .close-btn { background: #1c2230; color: #e2e8f0; border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; flex-shrink: 0; }
-    .episodes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-    .ep-btn { background: #191e2b; color: #e2e8f0; border: 1px solid var(--border); padding: 8px 13px; border-radius: 8px; cursor: pointer; font-size: 13px; }
-    .ep-btn.active { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); font-weight: 700; }
-    video { width: 100%; max-height: 540px; border-radius: 12px; background: #000; margin-top: 14px; }
+
+    /* Season Tabs & 12-Episode 3-Column Grid */
+    .seasons-wrap { margin-top: 18px; }
+    .season-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .season-tab-btn { background: #181e2c; color: #cbd5e1; border: 1px solid var(--border); padding: 7px 14px; border-radius: 9px; cursor: pointer; font-size: 13px; font-weight: 700; transition: 0.15s; }
+    .season-tab-btn:hover { border-color: var(--accent); color: #fff; }
+    .season-tab-btn.active { background: #e2e8f0; color: #0b0d11; border-color: #e2e8f0; }
+
+    .season-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 15px; font-weight: 800; color: #fff; }
+    .season-heading span.ep-count { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+
+    .episodes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 900px) { .episodes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .episodes-grid { grid-template-columns: 1fr; } }
+
+    .ep-card { background: #151a24; border: 1px solid #242b3b; border-radius: 10px; padding: 11px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; text-align: left; color: var(--text); transition: 0.15s; min-width: 0; }
+    .ep-card:hover { border-color: #3b465e; background: #19202d; }
+    .ep-card.active { background: #183624; border-color: var(--accent); }
+    .ep-num-box { min-width: 38px; text-align: center; flex-shrink: 0; }
+    .ep-num { font-size: 17px; font-weight: 800; line-height: 1.05; color: #fff; }
+    .ep-card.active .ep-num { color: var(--accent); }
+    .ep-word { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .ep-divider { width: 1px; height: 28px; background: var(--border); flex-shrink: 0; }
+    .ep-info { min-width: 0; flex: 1; }
+    .ep-name { font-size: 13.5px; font-weight: 700; color: #f3f6fb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ep-dur { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    video { width: 100%; max-height: 540px; border-radius: 12px; background: #000; margin-top: 16px; }
     .player-status { margin-top: 8px; font-size: 13px; color: var(--muted); }
 
     /* Hero + Side Rail */
@@ -244,9 +269,14 @@
           <input id="admPoster" type="text" value="tungi.webp" />
         </div>
 
+        <div class="field" id="epSeasonField">
+          <label for="admSeason">Fasl raqami</label>
+          <input id="admSeason" type="number" min="1" value="1" />
+        </div>
+
         <div class="field" id="epLabelField">
-          <label for="admEpLabel">Qism nomi / davomiyligi</label>
-          <input id="admEpLabel" type="text" placeholder="Masalan: 2-qism • 41:00" />
+          <label for="admEpLabel">Qism nomi • davomiyligi</label>
+          <input id="admEpLabel" type="text" placeholder="Masalan: Bo'rining oyisi • 41 min" />
         </div>
 
         <div class="field">
@@ -260,7 +290,13 @@
         </div>
 
         <div class="ep-editor-box field-full" id="epEditorBox">
-          <div class="ep-editor-title">🎬 Serial qismlarini tahrirlash / ortiqchasini o‘chirish:</div>
+          <div class="ep-editor-title">
+            <span>🎬 Serial qismlarini tahrirlash (1-fasl ichida 12 ta qism):</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-secondary" id="addSingleEpBtn">+ 1 ta qism qo‘shish</button>
+              <button type="button" class="btn-secondary" id="fill12EpsBtn">+ 12 qism shablonini to‘ldirish</button>
+            </div>
+          </div>
           <div class="ep-editor-list" id="epEditorList"></div>
         </div>
 
@@ -296,7 +332,13 @@
         </div>
         <button class="close-btn" id="closePlayerBtn" type="button">Yopish ✕</button>
       </div>
-      <div class="episodes" id="episodeList"></div>
+
+      <div class="seasons-wrap" id="seasonsWrap" style="display:none;">
+        <div class="season-tabs" id="seasonTabs"></div>
+        <div class="season-heading" id="seasonHeading"></div>
+        <div class="episodes-grid" id="episodeList"></div>
+      </div>
+
       <video id="videoPlayer" controls playsinline preload="metadata"></video>
       <div class="player-status" id="playerStatus"></div>
     </section>
@@ -442,16 +484,18 @@
         poster: "tungi.webp",
         description: "Oddiy o'smir kutilmagan tungi hodisalar va g'ayritabiiy kuchlar bilan to'qnashadi.",
         episodes: [
-          {
-            label: "1-qism • 40:31",
-            durationSec: 2431,
-            video: "https://files.catbox.moe/8wvj0m.mp4"
-          },
-          {
-            label: "2-qism • 41:00",
-            durationSec: 2460,
-            video: ""
-          }
+          { season: 1, number: 1, title: "Bo'rining oyisi", duration: "41 min", label: "1-qism • 40:31", durationSec: 2431, video: "https://files.catbox.moe/8wvj0m.mp4" },
+          { season: 1, number: 2, title: "Ikkinchi imkoniyat", duration: "41 min", label: "2-qism • 41:00", durationSec: 2460, video: "" },
+          { season: 1, number: 3, title: "Guruh ruhi", duration: "42 min", label: "3-qism • 42 min", video: "" },
+          { season: 1, number: 4, title: "Sehrli o'q", duration: "41 min", label: "4-qism • 41 min", video: "" },
+          { season: 1, number: 5, title: "Sir ochilishi", duration: "41 min", label: "5-qism • 41 min", video: "" },
+          { season: 1, number: 6, title: "Yurak urishi", duration: "41 min", label: "6-qism • 41 min", video: "" },
+          { season: 1, number: 7, title: "Tun maktabi", duration: "42 min", label: "7-qism • 42 min", video: "" },
+          { season: 1, number: 8, title: "Aqlsiz", duration: "41 min", label: "8-qism • 41 min", video: "" },
+          { season: 1, number: 9, title: "Bo'rining dushmani", duration: "42 min", label: "9-qism • 42 min", video: "" },
+          { season: 1, number: 10, title: "Hamkapitan", duration: "42 min", label: "10-qism • 42 min", video: "" },
+          { season: 1, number: 11, title: "Rasmiylik", duration: "42 min", label: "11-qism • 42 min", video: "" },
+          { season: 1, number: 12, title: "Kod buzuvchi", duration: "43 min", label: "12-qism • 43 min", video: "" }
         ]
       }
     ];
@@ -471,6 +515,9 @@
     const detailMetaRowEl = document.getElementById("detailMetaRow");
     const playerTitleEl = document.getElementById("playerTitle");
     const playerDescEl = document.getElementById("playerDesc");
+    const seasonsWrapEl = document.getElementById("seasonsWrap");
+    const seasonTabsEl = document.getElementById("seasonTabs");
+    const seasonHeadingEl = document.getElementById("seasonHeading");
     const episodeListEl = document.getElementById("episodeList");
     const videoEl = document.getElementById("videoPlayer");
     const statusEl = document.getElementById("playerStatus");
@@ -479,6 +526,7 @@
     const ghTokenInputEl = document.getElementById("ghTokenInput");
     const tokenStatusEl = document.getElementById("tokenStatus");
     const admCategoryEl = document.getElementById("admCategory");
+    const epSeasonFieldEl = document.getElementById("epSeasonField");
     const epLabelFieldEl = document.getElementById("epLabelField");
     const adminSubmitBtnEl = document.getElementById("adminSubmitBtn");
     const cancelEditBtnEl = document.getElementById("cancelEditBtn");
@@ -492,9 +540,51 @@
     let editingIndex = null;
     let draftEpisodes = [];
 
+    // Pleyerda joriy ochilgan serial, fasl va qism indeksi
+    let currentOpenedItem = null;
+    let activeSeasonNum = 1;
+    let activeGlobalEpIdx = 0;
+
+    function parseEpisodeFields(rawEp, fallbackNum = 1) {
+      const season = Number(rawEp?.season) > 0 ? Number(rawEp.season) : 1;
+      let number = Number(rawEp?.number) > 0 ? Number(rawEp.number) : 0;
+      let title = (rawEp?.title || "").trim();
+      let duration = (rawEp?.duration || "").trim();
+      const rawLabel = (rawEp?.label || "").trim();
+
+      if (!number) {
+        const numMatch = rawLabel.match(/(\d+)\s*-?\s*qism/i);
+        number = numMatch ? Number(numMatch[1]) : fallbackNum;
+      }
+
+      if (!title || !duration) {
+        const parts = rawLabel.split("•").map(s => s.trim()).filter(Boolean);
+        if (parts.length >= 2) {
+          if (!title && !/^\d+\s*-?\s*qism$/i.test(parts[0])) title = parts[0];
+          if (!duration) duration = parts.slice(1).join(" • ");
+        } else if (parts.length === 1 && !title && !/^\d+\s*-?\s*qism$/i.test(parts[0])) {
+          title = parts[0];
+        }
+      }
+
+      if (!title) title = `${number}-qism`;
+      const label = rawLabel || (duration ? `${number}-qism • ${duration}` : `${number}-qism`);
+
+      return {
+        ...rawEp,
+        season,
+        number,
+        title,
+        duration,
+        label,
+        video: (rawEp?.video || "").trim()
+      };
+    }
+
     function syncAdminCategoryUI() {
       if (!admCategoryEl) return;
       const isSerial = admCategoryEl.value === "Serial";
+      if (epSeasonFieldEl) epSeasonFieldEl.style.display = isSerial ? "flex" : "none";
       if (epLabelFieldEl) epLabelFieldEl.style.display = isSerial ? "flex" : "none";
       if (epEditorBoxEl) {
         epEditorBoxEl.classList.toggle("active", editingIndex !== null && isSerial);
@@ -517,18 +607,54 @@
       if (!epEditorListEl) return;
       epEditorListEl.innerHTML = "";
       if (!draftEpisodes.length) {
-        epEditorListEl.innerHTML = `<p style="font-size:12.5px; color:var(--muted);">Hali qismlar yo‘q. Yuqoridagi maydon orqali yangi qism qo‘shishingiz mumkin.</p>`;
+        epEditorListEl.innerHTML = `<p style="font-size:12.5px; color:var(--muted);">Hali qismlar yo‘q. Yuqoridagi maydon yoki tugmalar orqali qism qo‘shishingiz mumkin.</p>`;
         return;
       }
       draftEpisodes.forEach((ep, idx) => {
+        const norm = parseEpisodeFields(ep, idx + 1);
+        draftEpisodes[idx] = norm;
         const row = document.createElement("div");
         row.className = "ep-edit-row";
         row.innerHTML = `
-          <input type="text" data-ep-label="${idx}" value="${(ep.label || "").replace(/"/g, "&quot;")}" placeholder="Qism nomi" />
-          <input type="url" data-ep-video="${idx}" value="${(ep.video || "").replace(/"/g, "&quot;")}" placeholder="https://files.catbox.moe/..." />
+          <input type="number" min="1" data-ep-season="${idx}" value="${norm.season}" placeholder="Fasl" title="Fasl raqami" />
+          <input type="text" data-ep-title="${idx}" value="${norm.title.replace(/"/g, "&quot;")}" placeholder="Qism nomi" />
+          <input type="text" data-ep-dur="${idx}" value="${norm.duration.replace(/"/g, "&quot;")}" placeholder="Davomiyligi (mas: 41 min)" />
+          <input type="url" data-ep-video="${idx}" value="${norm.video.replace(/"/g, "&quot;")}" placeholder="https://files.catbox.moe/..." />
+          <input type="text" data-ep-label="${idx}" value="${norm.label.replace(/"/g, "&quot;")}" placeholder="To‘liq yorliq" />
           <button type="button" class="btn-danger" data-ep-del="${idx}" title="Qismni o‘chirish">✕</button>
         `;
         epEditorListEl.appendChild(row);
+      });
+
+      epEditorListEl.querySelectorAll("[data-ep-season]").forEach(inp => {
+        inp.addEventListener("input", e => {
+          const i = Number(e.target.dataset.epSeason);
+          if (draftEpisodes[i]) draftEpisodes[i].season = Math.max(1, Number(e.target.value) || 1);
+        });
+      });
+
+      epEditorListEl.querySelectorAll("[data-ep-title]").forEach(inp => {
+        inp.addEventListener("input", e => {
+          const i = Number(e.target.dataset.epTitle);
+          if (draftEpisodes[i]) {
+            draftEpisodes[i].title = e.target.value;
+            const n = draftEpisodes[i].number || (i + 1);
+            const d = (draftEpisodes[i].duration || "").trim();
+            draftEpisodes[i].label = d ? `${n}-qism • ${d}` : `${n}-qism`;
+          }
+        });
+      });
+
+      epEditorListEl.querySelectorAll("[data-ep-dur]").forEach(inp => {
+        inp.addEventListener("input", e => {
+          const i = Number(e.target.dataset.epDur);
+          if (draftEpisodes[i]) {
+            draftEpisodes[i].duration = e.target.value;
+            const n = draftEpisodes[i].number || (i + 1);
+            const d = e.target.value.trim();
+            draftEpisodes[i].label = d ? `${n}-qism • ${d}` : `${n}-qism`;
+          }
+        });
       });
 
       epEditorListEl.querySelectorAll("[data-ep-label]").forEach(inp => {
@@ -549,17 +675,58 @@
         btn.addEventListener("click", e => {
           const i = Number(e.target.dataset.epDel);
           draftEpisodes.splice(i, 1);
+          draftEpisodes.forEach((ep, k) => {
+            if (ep.season === 1) ep.number = k + 1;
+          });
           renderEpisodeEditor();
         });
       });
     }
+
+    document.getElementById("addSingleEpBtn").addEventListener("click", () => {
+      const season = Math.max(1, Number(document.getElementById("admSeason").value) || 1);
+      const nextNum = draftEpisodes.filter(ep => (ep.season || 1) === season).length + 1;
+      draftEpisodes.push(parseEpisodeFields({
+        season,
+        number: nextNum,
+        title: `${nextNum}-qism`,
+        duration: "41 min",
+        label: `${nextNum}-qism • 41 min`,
+        video: ""
+      }, nextNum));
+      renderEpisodeEditor();
+    });
+
+    document.getElementById("fill12EpsBtn").addEventListener("click", () => {
+      const season = Math.max(1, Number(document.getElementById("admSeason").value) || 1);
+      const existingByNum = new Map();
+      draftEpisodes.forEach((ep, i) => {
+        const p = parseEpisodeFields(ep, i + 1);
+        if (p.season === season) existingByNum.set(p.number, p);
+      });
+      const otherSeasons = draftEpisodes.filter((ep, i) => parseEpisodeFields(ep, i + 1).season !== season);
+      const twelve = [];
+      for (let n = 1; n <= 12; n++) {
+        const prev = existingByNum.get(n);
+        twelve.push(prev ? { ...prev, season, number: n } : parseEpisodeFields({
+          season,
+          number: n,
+          title: `${n}-qism`,
+          duration: "41 min",
+          label: `${n}-qism • 41 min`,
+          video: ""
+        }, n));
+      }
+      draftEpisodes = otherSeasons.concat(twelve);
+      renderEpisodeEditor();
+    });
 
     function startEditItem(idx) {
       const target = items[idx];
       if (!target) return;
       editingIndex = idx;
       draftEpisodes = Array.isArray(target.episodes)
-        ? target.episodes.map(ep => ({ ...ep }))
+        ? target.episodes.map((ep, i) => parseEpisodeFields(ep, i + 1))
         : [];
 
       document.getElementById("admTitle").value = target.title || "";
@@ -568,6 +735,7 @@
       document.getElementById("admRating").value = target.rating || "8.0";
       document.getElementById("admGenre").value = target.genre || "";
       document.getElementById("admPoster").value = target.poster || "tungi.webp";
+      document.getElementById("admSeason").value = 1;
       document.getElementById("admEpLabel").value = "";
       document.getElementById("admVideo").value = target.category !== "Serial" ? (target.video || "") : "";
       document.getElementById("admDesc").value = target.description || "";
@@ -585,6 +753,7 @@
       draftEpisodes = [];
       cancelEditBtnEl.style.display = "none";
       document.getElementById("admTitle").value = "";
+      document.getElementById("admSeason").value = 1;
       document.getElementById("admEpLabel").value = "";
       document.getElementById("admVideo").value = "";
       document.getElementById("admDesc").value = "";
@@ -706,8 +875,8 @@
         const key = raw.title.toString().trim().toLowerCase();
         const isSerial = raw.category === "Serial";
         const incomingEps = Array.isArray(raw.episodes) && raw.episodes.length > 0
-          ? raw.episodes
-          : (isSerial ? [{ label: "1-qism", video: raw.video || "" }] : []);
+          ? raw.episodes.map((ep, idx) => parseEpisodeFields(ep, idx + 1))
+          : (isSerial ? [parseEpisodeFields({ season: 1, number: 1, label: "1-qism", video: raw.video || "" }, 1)] : []);
 
         if (!map.has(key)) {
           map.set(key, {
@@ -722,7 +891,11 @@
           const existing = map.get(key);
           if (isSerial) {
             for (const ep of incomingEps) {
-              const exists = existing.episodes.some(e => e.label === ep.label && e.video === ep.video);
+              const exists = existing.episodes.some(e =>
+                (e.season || 1) === (ep.season || 1)
+                && e.label === ep.label
+                && e.video === ep.video
+              );
               if (!exists) existing.episodes.push(ep);
             }
           } else if (raw.video) {
@@ -829,13 +1002,14 @@
       serials.forEach(item => {
         const eps = item.episodes || [];
         eps.forEach((ep, epIdx) => {
+          const norm = parseEpisodeFields(ep, epIdx + 1);
           const card = document.createElement("div");
           card.className = "strip-item";
           card.innerHTML = `
             <img src="${item.poster}" alt="${item.title}" onerror="this.style.display='none'">
             <div style="min-width:0;">
               <div class="strip-name">${item.title}</div>
-              <div class="strip-sub">${ep.label || (epIdx + 1) + "-qism"}</div>
+              <div class="strip-sub">${norm.season}-fasl • ${norm.number}-qism</div>
             </div>
           `;
           card.addEventListener("click", () => openPlayer(item, epIdx));
@@ -885,8 +1059,74 @@
       });
     }
 
+    function getSeasonsMap(eps) {
+      const map = new Map();
+      eps.forEach((rawEp, globalIdx) => {
+        const norm = parseEpisodeFields(rawEp, globalIdx + 1);
+        const sNum = norm.season || 1;
+        if (!map.has(sNum)) map.set(sNum, []);
+        map.get(sNum).push({ ep: norm, globalIdx });
+      });
+      return new Map([...map.entries()].sort((a, b) => a[0] - b[0]));
+    }
+
+    function renderSeasonEpisodesUI(item, seasonNum, selectedGlobalIdx) {
+      const eps = Array.isArray(item.episodes) ? item.episodes : [];
+      const seasonsMap = getSeasonsMap(eps);
+      const seasonNumbers = Array.from(seasonsMap.keys());
+      const activeS = seasonsMap.has(seasonNum) ? seasonNum : (seasonNumbers[0] || 1);
+      activeSeasonNum = activeS;
+
+      seasonTabsEl.innerHTML = "";
+      seasonNumbers.forEach(sNum => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "season-tab-btn" + (sNum === activeS ? " active" : "");
+        btn.textContent = `${sNum}-fasl`;
+        btn.addEventListener("click", () => {
+          const listInSeason = seasonsMap.get(sNum) || [];
+          const firstIdx = listInSeason.length ? listInSeason[0].globalIdx : 0;
+          renderSeasonEpisodesUI(item, sNum, selectedGlobalIdx);
+          if (listInSeason.some(x => x.globalIdx === selectedGlobalIdx)) {
+            selectEpisode(item, selectedGlobalIdx);
+          } else if (listInSeason.length) {
+            selectEpisode(item, firstIdx);
+          }
+        });
+        seasonTabsEl.appendChild(btn);
+      });
+
+      const currentSeasonEps = seasonsMap.get(activeS) || [];
+      seasonHeadingEl.innerHTML = `
+        <span>${activeS}-fasl</span>
+        <span class="ep-count">${currentSeasonEps.length} qism</span>
+      `;
+
+      episodeListEl.innerHTML = "";
+      currentSeasonEps.forEach(({ ep, globalIdx }, idxInSeason) => {
+        const epNum = ep.number || (idxInSeason + 1);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "ep-card" + (globalIdx === selectedGlobalIdx ? " active" : "");
+        card.innerHTML = `
+          <div class="ep-num-box">
+            <div class="ep-num">${epNum}</div>
+            <div class="ep-word">qism</div>
+          </div>
+          <div class="ep-divider"></div>
+          <div class="ep-info">
+            <div class="ep-name">${ep.title}</div>
+            <div class="ep-dur">${ep.duration || "41 min"}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => selectEpisode(item, globalIdx));
+        episodeListEl.appendChild(card);
+      });
+    }
+
     function openPlayer(item, epIndex = 0) {
       if (!item) return;
+      currentOpenedItem = item;
       const isSerial = item.category === "Serial";
       const eps = isSerial && Array.isArray(item.episodes) && item.episodes.length > 0
         ? item.episodes
@@ -911,23 +1151,17 @@
       ].filter(Boolean);
       detailMetaRowEl.innerHTML = chips.join("");
 
-      episodeListEl.innerHTML = "";
-
       if (eps.length > 0) {
-        episodeListEl.style.display = "flex";
+        seasonsWrapEl.style.display = "block";
         const safeIdx = Math.max(0, Math.min(epIndex, eps.length - 1));
-        eps.forEach((ep, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "ep-btn" + (idx === safeIdx ? " active" : "");
-          btn.textContent = ep.label || ((idx + 1) + "-qism");
-          btn.addEventListener("click", () => selectEpisode(item, idx));
-          episodeListEl.appendChild(btn);
-        });
+        const targetEp = parseEpisodeFields(eps[safeIdx], safeIdx + 1);
+        activeSeasonNum = targetEp.season || 1;
+        activeGlobalEpIdx = safeIdx;
         playerBoxEl.classList.add("is-open");
         selectEpisode(item, safeIdx);
       } else {
-        episodeListEl.style.display = "none";
+        seasonsWrapEl.style.display = "none";
+        episodeListEl.innerHTML = "";
         playerBoxEl.classList.add("is-open");
         const directUrl = (item.video || (item.episodes && item.episodes[0] && item.episodes[0].video) || "").trim();
         playVideoUrl(directUrl, item.title);
@@ -954,12 +1188,14 @@
 
     function selectEpisode(item, idx) {
       const eps = item.episodes || [];
-      const ep = eps[idx] || {};
-      episodeListEl.querySelectorAll(".ep-btn").forEach((b, i) => {
-        b.classList.toggle("active", i === idx);
-      });
+      const norm = parseEpisodeFields(eps[idx] || {}, idx + 1);
+      activeGlobalEpIdx = idx;
+      activeSeasonNum = norm.season || 1;
 
-      playVideoUrl((ep.video || "").trim(), ep.label || ((idx + 1) + "-qism"));
+      renderSeasonEpisodesUI(item, activeSeasonNum, activeGlobalEpIdx);
+
+      const displayText = `${norm.season}-fasl • ${norm.number}-qism (${norm.title})`;
+      playVideoUrl(norm.video, displayText);
     }
 
     videoEl.addEventListener("playing", () => {
@@ -1090,6 +1326,7 @@
       const rating = document.getElementById("admRating").value.trim() || "8.0";
       const genre = document.getElementById("admGenre").value.trim();
       const poster = document.getElementById("admPoster").value.trim() || "tungi.webp";
+      const season = Math.max(1, Number(document.getElementById("admSeason").value) || 1);
       const epLabel = document.getElementById("admEpLabel").value.trim();
       const video = document.getElementById("admVideo").value.trim();
       const description = document.getElementById("admDesc").value.trim();
@@ -1109,15 +1346,15 @@
         current.description = description;
 
         if (category === "Serial") {
-          const updatedEps = draftEpisodes.map(ep => ({
-            label: (ep.label || "").trim() || "Qism",
-            video: (ep.video || "").trim()
-          }));
+          const updatedEps = draftEpisodes.map((ep, i) => parseEpisodeFields(ep, i + 1));
           if (epLabel || video) {
-            updatedEps.push({
-              label: epLabel || ((updatedEps.length + 1) + "-qism"),
+            const nextNum = updatedEps.filter(x => x.season === season).length + 1;
+            updatedEps.push(parseEpisodeFields({
+              season,
+              number: nextNum,
+              label: epLabel || `${nextNum}-qism`,
               video
-            });
+            }, nextNum));
           }
           current.episodes = updatedEps;
           current.video = (updatedEps[0] && updatedEps[0].video) || "";
@@ -1131,17 +1368,29 @@
         resetEditMode();
       } else {
         const existing = items.find(i => i.title.toLowerCase() === title.toLowerCase());
-        const resolvedEpLabel = epLabel || "1-qism";
 
         if (category === "Serial") {
           if (existing) {
             existing.episodes = existing.episodes || [];
-            existing.episodes.push({ label: resolvedEpLabel, video });
+            const nextNum = existing.episodes.filter(ep => (ep.season || 1) === season).length + 1;
+            const newEp = parseEpisodeFields({
+              season,
+              number: nextNum,
+              label: epLabel || `${nextNum}-qism`,
+              video
+            }, nextNum);
+            existing.episodes.push(newEp);
             if (description) existing.description = description;
             if (poster) existing.poster = poster;
             if (genre) existing.genre = genre;
-            msg = `"${title}" serialiga "${resolvedEpLabel}" qo‘shildi!`;
+            msg = `"${title}" (${season}-fasl) serialiga ${nextNum}-qism qo‘shildi!`;
           } else {
+            const firstEp = parseEpisodeFields({
+              season,
+              number: 1,
+              label: epLabel || "1-qism",
+              video
+            }, 1);
             items.unshift({
               id: slugify(title),
               title,
@@ -1152,11 +1401,11 @@
               inHero: items.length === 0,
               poster,
               description,
-              episodes: [{ label: resolvedEpLabel, video }]
+              episodes: [firstEp]
             });
             msg = `"${title}" seriali saqlandi!`;
           }
-          commitMsg = `Add/Update ${title} (${resolvedEpLabel}) in movies.json`;
+          commitMsg = `Add/Update ${title} (${season}-fasl) in movies.json`;
         } else {
           if (existing) {
             existing.category = category;
