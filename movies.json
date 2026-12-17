@@ -209,7 +209,7 @@
     "id": "makston-holl",
     "title": "Makston Holl",
     "category": "Serial",
-    "genre": "Germaniya, meoldrama, drama",
+    "genre": "AQSH, Jangari, Fantastika, Tarjima",
     "year": 2025,
     "rating": "8.1",
     "inHero": false,
@@ -230,6 +230,14 @@
         "season": 1,
         "number": 2,
         "title": "2-qism",
+        "duration": ""
+      },
+      {
+        "season": 1,
+        "number": 3,
+        "label": "3 qism",
+        "video": "https://files.catbox.moe/sw81n2.mp4",
+        "title": "3-qism",
         "duration": ""
       }
     ],
