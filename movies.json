@@ -3,7 +3,7 @@
     "id": "tungi-borilar",
     "title": "tungi borilar",
     "category": "Serial",
-    "genre": "AQSH, Jangari, Fantastika, melodrama",
+    "genre": "AQSH, Jangari, Fantastika, Tarjima",
     "year": 2018,
     "rating": "8.1",
     "inHero": false,
@@ -12,37 +12,78 @@
     "episodes": [
       {
         "label": "1 qism",
-        "video": "https://files.catbox.moe/8vvj0m.mp4"
+        "video": "https://files.catbox.moe/8vvj0m.mp4",
+        "season": 1,
+        "number": 1,
+        "title": "1-qism",
+        "duration": ""
       },
       {
         "label": "2 qism",
-        "video": "https://files.catbox.moe/6bkvre.mp4"
+        "video": "https://files.catbox.moe/6bkvre.mp4",
+        "season": 1,
+        "number": 2,
+        "title": "2-qism",
+        "duration": ""
       },
       {
         "label": "3 qism",
-        "video": "https://files.catbox.moe/y2xrnw.mp4"
+        "video": "https://files.catbox.moe/y2xrnw.mp4",
+        "season": 1,
+        "number": 3,
+        "title": "3-qism",
+        "duration": ""
       },
       {
         "label": "4 qism",
-        "video": "https://files.catbox.moe/qdwtos.mp4"
+        "video": "https://files.catbox.moe/qdwtos.mp4",
+        "season": 1,
+        "number": 4,
+        "title": "4-qism",
+        "duration": ""
       },
       {
         "label": "5 qism",
-        "video": "https://files.catbox.moe/3law1x.mp4"
+        "video": "https://files.catbox.moe/3law1x.mp4",
+        "season": 1,
+        "number": 5,
+        "title": "5-qism",
+        "duration": ""
       },
       {
         "label": "6 qism",
-        "video": "https://files.catbox.moe/wv8dly.mp4"
+        "video": "https://files.catbox.moe/wv8dly.mp4",
+        "season": 1,
+        "number": 6,
+        "title": "6-qism",
+        "duration": ""
       },
       {
         "label": "7 qism",
-        "video": "https://files.catbox.moe/g2nev4.mp4"
+        "video": "https://files.catbox.moe/g2nev4.mp4",
+        "season": 1,
+        "number": 7,
+        "title": "7-qism",
+        "duration": ""
       },
       {
         "label": "8 qism",
-        "video": "https://files.catbox.moe/itfpgl.mp4"
+        "video": "https://files.catbox.moe/itfpgl.mp4",
+        "season": 1,
+        "number": 8,
+        "title": "8-qism",
+        "duration": ""
+      },
+      {
+        "season": 1,
+        "number": 9,
+        "label": "9 qism",
+        "video": "https://files.catbox.moe/9k07eb.mp4",
+        "title": "9-qism",
+        "duration": ""
       }
-    ]
+    ],
+    "video": "https://files.catbox.moe/8vvj0m.mp4"
   },
   {
     "id": "makston-holl",
@@ -57,11 +98,19 @@
     "episodes": [
       {
         "label": "1 qism",
-        "video": "https://files.catbox.moe/u0ttxy.mp4"
+        "video": "https://files.catbox.moe/u0ttxy.mp4",
+        "season": 1,
+        "number": 1,
+        "title": "1-qism",
+        "duration": ""
       },
       {
         "label": "2 qism",
-        "video": "https://files.catbox.moe/25b0yu.mp4"
+        "video": "https://files.catbox.moe/25b0yu.mp4",
+        "season": 1,
+        "number": 2,
+        "title": "2-qism",
+        "duration": ""
       }
     ],
     "video": "https://files.catbox.moe/u0ttxy.mp4"
