@@ -1,18 +1,5 @@
 [
   {
-    "id": "tungi-borilar",
-    "title": "tungi borilar",
-    "category": "Serial",
-    "genre": "AQSH, Jangari, Fantastika, Tarjima",
-    "year": 2018,
-    "rating": "8.1",
-    "inHero": false,
-    "poster": "tungi.webp",
-    "description": "",
-    "episodes": [],
-    "video": ""
-  },
-  {
     "id": "makston-holl",
     "title": "Makston Holl",
     "category": "Serial",
