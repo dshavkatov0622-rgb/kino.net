@@ -1,1 +1,43 @@
-[]
+[
+  {
+    "id": "makston-holl",
+    "title": "Makston Holl",
+    "category": "Serial",
+    "genre": "Germaniya, melodrama, drama",
+    "year": 2026,
+    "rating": "8.1",
+    "inHero": false,
+    "poster": "maston.webp",
+    "description": "Ruby Maxton Holl xususiy maktabida tasodifan sirli voqeaga guvoh bo'lib qoladi. Shundan keyin millioner merosxo'r James Beaufort uni jim tutishga urinadi. Aql-zakovati o'tkir Ruby esa unga bo'ysunmaydi va ular o'rtasidagi keskin munosabat yashirin bosimni kuchaytiradi. Germaniyada suratga olingan bu drama seriyasi Damian Hardung, Harriet Herbig-Matten, Sonja Weißer va Fedja van Huêt ishtirokida yaratilgan. Hikoya Maxton Holldagi yopiq muhitda kechadi va Ruby bilan",
+    "episodes": [
+      {
+        "label": "1 qism",
+        "video": "https://files.catbox.moe/u0ttxy.mp4"
+      }
+    ]
+  },
+  {
+    "id": "tungi-borilar",
+    "title": "Tungi Bo'rilar",
+    "category": "Serial",
+    "genre": "AQSH, Jangari, Fantastika, Tarjima",
+    "year": 2026,
+    "rating": "8.1",
+    "inHero": true,
+    "poster": "tungi.webp",
+    "description": "Oddiy o'smir kutilmagan tungi hodisalar va g'ayritabiiy kuchlar bilan to'qnashadi.",
+    "episodes": [
+      {
+        "label": "1-qism • 40:31",
+        "durationSec": 2431,
+        "video": "https://files.catbox.moe/8wvj0m.mp4"
+      },
+      {
+        "label": "2-qism • 41:00",
+        "durationSec": 2460,
+        "video": ""
+      }
+    ],
+    "video": "https://files.catbox.moe/8wvj0m.mp4"
+  }
+]
