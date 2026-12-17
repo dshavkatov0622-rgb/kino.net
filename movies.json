@@ -9,29 +9,8 @@
     "inHero": false,
     "poster": "tungi.webp",
     "description": "",
-    "episodes": [
-      {
-        "label": "1 qism",
-        "video": "https://files.catbox.moe/8vvj0m.mp4"
-      },
-      {
-        "label": "2 qism",
-        "video": "https://files.catbox.moe/6bkvre.mp4"
-      },
-      {
-        "label": "3 qism",
-        "video": "https://files.catbox.moe/y2xrnw.mp4"
-      },
-      {
-        "label": "4 qism",
-        "video": "https://files.catbox.moe/qdwtos.mp4"
-      },
-      {
-        "label": "5 qism",
-        "video": "https://files.catbox.moe/3law1x.mp4"
-      }
-    ],
-    "video": "https://files.catbox.moe/8vvj0m.mp4"
+    "episodes": [],
+    "video": ""
   },
   {
     "id": "makston-holl",
